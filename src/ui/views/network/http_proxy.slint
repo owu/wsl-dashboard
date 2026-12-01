@@ -35,7 +35,7 @@ export component HttpProxyView inherits Rectangle {
             clip: true;
 
             Flickable {
-                viewport-height: proxy_content.preferred-height;
+                content-height: proxy_content.preferred-height;
                 proxy_content := VerticalLayout {
                     padding-left: AppI18n.is-rtl ? 16px : 4px;
                     padding-right: AppI18n.is-rtl ? 4px : 16px;
@@ -329,6 +329,7 @@ export component HttpProxyView inherits Rectangle {
                                     if (AppI18n.is-rtl): Rectangle { horizontal-stretch: 1; }
                                     CustomButton {
                                         text: AppI18n.t("network.proxy_check_btn", [AppI18n.version]);
+                                        outline: true;
                                         height: 32px;
                                         enabled: root.proxy_is_enabled && root.proxy_host != "" && root.proxy_port != "";
                                         clicked => { root.open_check_proxy_dialog(); }

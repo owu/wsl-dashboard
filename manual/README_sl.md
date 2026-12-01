@@ -94,7 +94,7 @@ Angleščina, poenostavljena kitajščina, tradicionalna kitajščina, hindijš�
 ## 🚀 Ključne lastnosti in uporaba
 
 - **Sodoben izvorni uporabniški vmesnik**: Intuitiven GUI s podporo za temni/svetli način, gladkimi animacijami in visoko zmogljivim upodabljanjem, ki ga poganja **Skia**.
-- **Integracija v sistemsko vrstico (Tray)**: Popolna podpora za zmanjšanje v sistemsko vrstico (poraba RAM-a ~10 MB), dvojni klik za preklop in funkcionalen meni na desni klik.
+- **Integracija v sistemsko vrstico (Tray)**: Popolna podpora za zmanjšanje v sistemsko vrstico, dvojni klik za preklop in funkcionalen meni na desni klik.
 - **Inteligentni zagon**: Konfigurirajte nadzorno ploščo za zagon z Windows, zmanjšanje v sistemsko vrstico (tihi način s parametrom `/silent`) in samodejni izklop distribucij ob izhodu.
 - **Načrtovanje opravil**: Prožno upravljanje načrtovanja opravil, ki podpira samodejno izvajanje skript in ukazov v instancah WSL ob določenih časih ali intervalih za avtomatizirane operacije.
 - **Celovit nadzor instanc**: Zagon, ustavitev, prekinitev in preklic registracije z enim klikom. Spremljanje stanja v realnem času in podrobni vpogledi v porabo diska in lokacije datotek.
@@ -103,7 +103,7 @@ Angleščina, poenostavljena kitajščina, tradicionalna kitajščina, hindijš�
 - **Hitra integracija**: Takojšen zagon v Terminal, VS Code ali Raziskovalec s prilagodljivimi delovnimi imeniki in kavlji za zagonske skripte.
 - **Namestitev distribucije**: Namestite Linux distribucije prek Microsoft Store, GitHub, lokalnih datotek (RootFS/VHDX) ali spletnih zrcal (s samodejnim testom hitrosti za izbor najhitrejšega zrcala in vgrajenim pomočnikom za prenos RootFS).
 - **Globalna varnost**: Zaklepanje Mutex za varne sočasne migracije/varnostne kopije in samodejno čiščenje Appx ob odstranitvi.
-- **Izjemno nizka poraba pomnilnika**: Visoko optimizirano za učinkovitost. Tihi zagon (v sistemski vrstici) porabi le okoli **10 MB** RAM-a. Poraba v okenskem načinu se razlikuje glede na kompleksnost pisav: **~18 MB** za standardne jezike in **~38 MB** za jezike z velikimi nabori znakov (kitajščina, japonščina, korejščina).
+- **Izjemno nizka poraba pomnilnika**: Visoko optimizirano za učinkovitost. Tihi zagon (v sistemski vrstici) porabi le okoli **12 MB** RAM-a, v okenskem načinu **~20 MB**.
 - **Napredna omrežja**: Brezhibno upravljanje posredovanja vrat (s samodejnim ustvarjanjem pravil požarnega zidu) in globalna konfiguracija proxyja HTTP za poenoteno povezljivost.
 - **Upravljanje naprav USB**: Popolna integracija z orodjem `usbipd-win` za enostavno vezavo, pripenjanje in upravljanje lokalnih naprav USB v vseh primerih WSL neposredno z nadzorne plošče.
 - **Konfiguracija in dnevniki**: V Nastavitvah upravljajte privzeto mapo za namestitev, mapo in raven dnevnikov, jezik vmesnika, temni način, pogostost preverjanja posodobitev, samodejni zagon in vedenje ob zaprtju ter stransko vrstico.

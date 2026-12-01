@@ -5,7 +5,8 @@ use std::sync::Arc;
 use tokio::sync::Mutex;
 use tracing::{info, error};
 use slint::ComponentHandle;
-use crate::{AppWindow, AppState, Theme, AppI18n, i18n};
+use crate::{AppWindow, AppState, AppInfo, Theme, AppI18n, i18n};
+use crate::utils::version::{effective_channel, UpdateChannel};
 
 pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc<Mutex<AppState>>) {
     let ah = app_handle.clone();
@@ -19,9 +20,43 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                 let tray_autostart = app.get_tray_autostart();
                 let tray_start_minimized = app.get_tray_start_minimized();
                 let tray_close_to_tray = app.get_tray_close_to_tray();
-                let check_update = app.get_check_update_interval() as u8;
+
+                // Update channel: read/write the channel preference matching the current build type
+                let selected_channel_index = app.get_selected_update_channel_index();
+                let channel = if selected_channel_index == 1 {
+                    UpdateChannel::Beta
+                } else {
+                    UpdateChannel::Stable
+                };
+                let frequency_index = app.get_selected_update_frequency_index();
+                let check_update = if channel == UpdateChannel::Beta {
+                    // Keep the existing check-update from config; restore it when switching back to Stable
+                    app.get_check_update_interval() as u8
+                } else {
+                    match frequency_index {
+                        0 => 1,
+                        2 => 15,
+                        3 => 30,
+                        _ => 7,
+                    }
+                };
 
                 let mut state = as_ptr.lock().await;
+
+                // Previous state before saving, used to detect channel changes and roll back on failure
+                let old_settings = state.config_manager.get_settings().clone();
+                let old_channel = effective_channel(
+                    old_settings.update_channel_stable,
+                    old_settings.update_channel_beta,
+                );
+                let channel_changed = old_channel != channel;
+                let old_channel_index = if old_channel == UpdateChannel::Beta { 1 } else { 0 };
+                let old_frequency_index = match old_settings.check_update {
+                    1 => 0,
+                    15 => 2,
+                    30 => 3,
+                    _ => 1,
+                };
 
                 // Apply Dashboard autostart setting to Windows
                 if let Err(e) = crate::app::autostart::set_dashboard_autostart(tray_autostart, tray_start_minimized).await {
@@ -54,8 +89,7 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                 crate::app::runner::build_language_options(&app);
                 crate::ui::data::refresh_localized_strings(&app);
                 
-                let font_family = crate::app::constants::get_font_for(lang_to_load, &system_lang);
-                app.global::<Theme>().set_default_font(font_family.into());
+                crate::app::fonts::apply_ui_font(&app, &ui_language, &system_lang);
 
                 if old_lang != ui_language {
                     info!("Language changed from '{}' to '{}', triggering system tray re-initialization...", old_lang, ui_language);
@@ -70,23 +104,64 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                 let mut settings = state.config_manager.get_settings().clone();
                 settings.ui_language = ui_language;
                 settings.check_update = check_update;
+                // Only write the channel preference for the current build type; the other build's preference stays unchanged
+                if crate::utils::version::is_prerelease_build() {
+                    settings.update_channel_beta = channel == UpdateChannel::Beta;
+                } else {
+                    settings.update_channel_stable = channel == UpdateChannel::Stable;
+                }
+                if channel_changed {
+                    // Ensure the next tick / startup is not blocked by the old interval
+                    settings.check_time = "0".to_string();
+                }
 
                 match state.config_manager.update_settings(settings) {
                     Ok(_) => {
                         drop(state);
+
+                        // Channel switched: clear the update caches of both channels
+                        if channel_changed {
+                            crate::api::common::clear_latest_version_cache();
+                            info!(
+                                "Update channel changed to '{}', caches cleared",
+                                channel.as_str()
+                            );
+                        }
+
+                        let ah_ui = ah.clone();
                         let _ = slint::invoke_from_event_loop(move || {
-                            if let Some(app) = ah.upgrade() {
+                            if let Some(app) = ah_ui.upgrade() {
+                                app.set_check_update_interval(check_update as i32);
+                                if channel_changed {
+                                    // Clear the old channel's update result to avoid still showing/downloading the old channel's version
+                                    let info_ui = app.global::<AppInfo>();
+                                    info_ui.set_has_update(false);
+                                    info_ui.set_latest_version("".into());
+                                    info_ui.set_latest_release_date("".into());
+                                    info_ui.set_update_installer_template("".into());
+                                    info_ui.set_update_resolved_url("".into());
+                                    info_ui.set_update_download_url("".into());
+                                }
                                 app.set_current_message(i18n::t("settings.saved_success").into());
                                 app.set_show_message_dialog(true);
                             }
                         });
+
+                        // Check once immediately on the new channel when the window is visible (automatic check semantics)
+                        if channel_changed {
+                            spawn_immediate_update_check(ah.clone(), as_ptr.clone());
+                        }
                     }
                     Err(e) => {
                         let error_msg = i18n::tr("settings.saved_failed", &[e.to_string()]);
                         drop(state);
                         error!("{}", error_msg);
+                        let ah_ui = ah.clone();
                         let _ = slint::invoke_from_event_loop(move || {
-                            if let Some(app) = ah.upgrade() {
+                            if let Some(app) = ah_ui.upgrade() {
+                                // Save failed: roll back the selected channel and frequency
+                                app.set_selected_update_channel_index(old_channel_index);
+                                app.set_selected_update_frequency_index(old_frequency_index);
                                 app.set_current_message(error_msg.into());
                                 app.set_show_message_dialog(true);
                             }
@@ -443,5 +518,130 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                 });
             }
         });
+    });
+}
+
+/// Immediate check after the channel switch is saved successfully (automatic check semantics).
+///
+/// - If a check is already in flight, wait up to ~60 seconds before starting to avoid concurrent dialogs;
+/// - Skip when the main window is hidden; leave it to the next 5-minute tick;
+/// - On success write `check-time`; show the dialog directly if an update exists (user-initiated, not suppressed by DND);
+///   stay silent when there is no update; on failure only log and do not write `check-time`;
+/// - Verify the effective channel before writing back; discard the result if it has been switched again.
+fn spawn_immediate_update_check(ah: slint::Weak<AppWindow>, app_state: Arc<Mutex<AppState>>) {
+    tokio::spawn(async move {
+        // Wait for the in-flight check to finish
+        for _ in 0..120 {
+            let busy = match ah.upgrade() {
+                Some(app) => app.global::<AppInfo>().get_checking_update(),
+                None => return,
+            };
+            if !busy {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+        }
+
+        // Do not check immediately when the main window is hidden
+        if !crate::app::tasks::is_window_visible_now(&ah).await {
+            info!("Update channel changed but window hidden, skipping immediate check");
+            return;
+        }
+
+        let channel = {
+            let state = app_state.lock().await;
+            let settings = state.config_manager.get_settings();
+            effective_channel(
+                settings.update_channel_stable,
+                settings.update_channel_beta,
+            )
+        };
+
+        let _ = slint::invoke_from_event_loop({
+            let ah = ah.clone();
+            move || {
+                if let Some(app) = ah.upgrade() {
+                    app.global::<AppInfo>().set_checking_update(true);
+                }
+            }
+        });
+
+        let current_v = env!("CARGO_PKG_VERSION");
+        match crate::app::updater::check_update(current_v, channel).await {
+            Ok(result) => {
+                // Verify channel consistency before writing back
+                let channel_changed = {
+                    let state = app_state.lock().await;
+                    let settings = state.config_manager.get_settings();
+                    effective_channel(
+                        settings.update_channel_stable,
+                        settings.update_channel_beta,
+                    ) != channel
+                };
+                if channel_changed {
+                    tracing::debug!(
+                        "Immediate update check: channel changed while checking, discarding result"
+                    );
+                    let _ = slint::invoke_from_event_loop({
+                        let ah = ah.clone();
+                        move || {
+                            if let Some(app) = ah.upgrade() {
+                                app.global::<AppInfo>().set_checking_update(false);
+                            }
+                        }
+                    });
+                    return;
+                }
+
+                let has_update = result.has_update;
+                let latest_version = result.latest_version.clone();
+                let release_date = result.release_date.clone();
+                let installer_template = result.installer_template.clone();
+                let download_url = result.download_url.clone();
+
+                let ah_ui = ah.clone();
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(app) = ah_ui.upgrade() {
+                        let info_ui = app.global::<AppInfo>();
+                        info_ui.set_checking_update(false);
+                        info_ui.set_has_update(has_update);
+                        info_ui.set_update_resolved_url("".into());
+                        info_ui.set_update_download_url("".into());
+                        if has_update {
+                            info_ui.set_latest_version(latest_version.into());
+                            info_ui.set_latest_release_date(release_date.into());
+                            info_ui.set_update_installer_template(installer_template.into());
+                            info_ui.set_update_download_url(download_url.into());
+                            // The user switched the channel manually, so DND suppression does not apply
+                            app.set_show_update_dialog(true);
+                        } else {
+                            info_ui.set_update_installer_template("".into());
+                        }
+                    }
+                });
+
+                // Write check-time on success
+                {
+                    let mut state = app_state.lock().await;
+                    if let Err(e) = state.config_manager.update_check_time() {
+                        tracing::warn!(
+                            "Failed to persist check-time after immediate check: {}",
+                            e
+                        );
+                    }
+                }
+            }
+            Err(e) => {
+                tracing::warn!("Immediate update check failed: {}", e);
+                let _ = slint::invoke_from_event_loop({
+                    let ah = ah.clone();
+                    move || {
+                        if let Some(app) = ah.upgrade() {
+                            app.global::<AppInfo>().set_checking_update(false);
+                        }
+                    }
+                });
+            }
+        }
     });
 }

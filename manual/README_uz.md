@@ -94,7 +94,7 @@ Ingliz, Sadalashtirilgan Xitoy, An'anaviy Xitoy, Hindi, Ispan, Fransuz, Arab, Be
 ## 🚀 Asosiy xususiyatlar va foydalanish
 
 - **Zamonaviy nativ UI**: Qorong'i/yorug' rejimni qo'llab-quvvatlaydigan, silliq animatsiyalar va **Skia** asosidagi yuqori unumdorlikdagi renderlashga ega intuitiv GUI.
-- **Tizim treyi integratsiyasi**: Tizim treyiga yig'ishni to'liq qo'llab-quvvatlash (~10MB RAM iste'moli), ikki marta bosish bilan oynani almashtirish va ishlaydigan o'ng tugma menyusi.
+- **Tizim treyi integratsiyasi**: Tizim treyiga yig'ishni to'liq qo'llab-quvvatlash, ikki marta bosish bilan oynani almashtirish va ishlaydigan o'ng tugma menyusi.
 - **Aqlli ishga tushirish**: Paneli Windows bilan birga ishga tushirish, treyga yig'ish (`/silent` bilan jim rejim) va chiqishda distributsiyalarni avtomatik to'xtatish.
 - **Vazifalarni rejalashtirish**: Moslashuvchan vazifalarni rejalashtirish boshqaruvi, avtomatlashtirilgan operatsiyalar uchun WSL instansiyalarida belgilangan vaqtda yoki oraliqlarda skript va buyruqlarni avtomatik bajarishni qo'llab-quvvatlaydi.
 - **To'liq instansiya boshqaruvi**: Bir bosishda ishga tushirish, to'xtatish, yakunlash va ro'yxatdan chiqarish. Real vaqtda holat monitoringi, disk hajmi va fayl joylashuvi haqida batafsil ma'lumot.
@@ -103,7 +103,7 @@ Ingliz, Sadalashtirilgan Xitoy, An'anaviy Xitoy, Hindi, Ispan, Fransuz, Arab, Be
 - **Tezkor integratsiya**: Terminal, VS Code yoki Fayl Exploreriga bir zumda ochish, ish papkasi va ishga tushirish skripti ilgaklarini sozlash imkoniyati bilan.
 - **Distro o'rnatish**: Linux distributsiyalarini Microsoft Store, GitHub, lokal fayllar (RootFS/VHDX) yoki onlayn mirrorlar orqali o'rnatish (eng tez mirrorni avtomatik aniqlash va o'rnatilgan RootFS yuklab olish yordamchisi bilan).
 - **Global xavfsizlik**: Bir vaqtda migratsiya/zaxiralash operatsiyalari uchun Mutex qulflari va o'chirishda Appxni avtomatik tozalash.
-- **Ultra past xotira iste'moli**: Samaradorlik uchun yuqori darajada optimallashtirilgan. Jim ishga tushish (tizim treyi) faqat **~10MB** RAM iste'mol qiladi. Oynali rejim shrift murakkabligiga qarab farq qiladi: standart tillar (ingliz, nemis, ispan va boshqalar) uchun **~18MB**, katta shriftli tillar (xitoy, yapon, koreys va boshqalar) uchun **~38MB**.
+- **Ultra past xotira iste'moli**: Samaradorlik uchun yuqori darajada optimallashtirilgan. Jim ishga tushish (tizim treyi) faqat **~12MB** RAM iste'mol qiladi, oynali rejimda **~20MB**.
 - **Kengaytirilgan tarmoq**: Port forwarding boshqaruvi (fayl devor qoidalarini avtomatik yaratish bilan) va yagona ulanish uchun global HTTP proxy sozlamasi.
 - **USB qurilmalarini boshqarish**: `usbipd-win` bilan to'liq integratsiya — lokal USB qurilmalarini WSL instansiyalari bo'ylab dashboard UI orqali osongina bog'lash, ulash va boshqarish.
 - **Konfiguratsiya va loglar**: Standart o'rnatish papkasi, log papkasi va darajasi, interfeys tili, qorong'u rejim, yangilanishlarni tekshirish davriyligi, avtomatik ishga tushish va yopilish xatti-harakati, hamda yon panelni Sozlamalardan boshqaring.

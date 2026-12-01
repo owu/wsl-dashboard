@@ -94,7 +94,7 @@ Inggris, Tionghoa Ringkes, Tionghoa Tradisional, Hindi, Spanyol, Prancis, Arab, 
 ## 🚀 Fitur Inti lan Panggunaan
 
 - **UI Native Modern**: GUI intuitif kanthi mode peteng/terang, animasi lancar, lan rendering berkinerja tinggi sing diprodhuksi dening **Skia**.
-- **Integrasi System Tray**: Dhukungan tray lengkap (~10MB panggunaan memori), kanthi toggle tampilan/ndhelikake klik pindho lan menu klik-tengen sing fungsional.
+- **Integrasi System Tray**: Dhukungan tray lengkap, kanthi toggle tampilan/ndhelikake klik pindho lan menu klik-tengen sing fungsional.
 - **Startup Pinter**: Dhukungan miwiti otomatis nalika boot, minimize menyang tray (nganggo parameter `/silent` kanggo miwiti tanpa swara), lan nutup distro kanthi otomatis nalika metu.
 - **Penjadwalan Tugas**: Manajemen penjadwalan tugas sing fleksibel, ndhukung eksekusi otomatis skrip lan perintah ing instans WSL ing wektu utawa interval tartamtu kanggo operasi otomatis.
 - **Kontrol Instans Lengkap**: Miwiti, mandeg, mateni, lan copot registrasi siji klik. Pemantauan status wektu nyata, ndeleng rinci panggunaan disk lan lokasi file.
@@ -103,7 +103,7 @@ Inggris, Tionghoa Ringkes, Tionghoa Tradisional, Hindi, Spanyol, Prancis, Arab, 
 - **Integrasi Cepet**: Siji klik mlebu terminal, VS Code, utawa File Explorer, kanthi dhukungan direktori kerja khusus lan hook skrip startup.
 - **Instalasi Distro**: Instal distribusi Linux liwat Microsoft Store, GitHub, file lokal (RootFS/VHDX), utawa mirror online (karo tes kecepatan otomatis kanggo milih mirror paling cepet lan asisten download RootFS ing-build).
 - **Keamanan Global**: Nggunakake mutex kanggo njamin keamanan operasi migrasi/backup bebarengan, lan resik otomatis paket Appx nalika mbusak.
-- **Panggunaan Memori Amat Cilik**: Efisiensi sumber daya sing dioptimalake banget. Miwiti tanpa swara (system tray) mung babagan **10MB** memori. Ing mode jendela, panggunaan gumantung kerumitan font: babagan **18MB** (basas standar kaya Inggris, Jerman lsp.) nganti **38MB** (set karakter gedhe kaya CJK).
+- **Panggunaan Memori Amat Cilik**: Efisiensi sumber daya sing dioptimalake banget. Miwiti tanpa swara (system tray) mung babagan **12MB** memori, dene ing mode jendela babagan **20MB**.
 - **Manajemen Jaringan Lanjut**: Ngatur forward port (nggawe aturan firewall kanthi otomatis) lan konfigurasi proxy HTTP global kanthi lancar, nyedhiyakake pengalaman koneksi sing terpadu.
 - **Manajemen Piranti USB**: Integrasi jero karo `usbipd-win`, ngidini operasi bind, attach, lan manajemen piranti USB lokal kanthi gampang langsung ing UI dashboard kanggo kabeh instans WSL.
 - **Konfigurasi lan log**: Saka Setelan, atur folder instalasi gawan, folder lan level log, basa UI, mode peteng, frekuensi priksa update, autostart lan prilaku nalika nutup, sarta sidebar.

@@ -118,7 +118,7 @@ pub struct LoadResult {
 pub fn load(path: &Path) -> LoadResult {
     let mut rebuilt = false;
     if path.exists() {
-        match fs::read_to_string(path) {
+        match crate::config::text::read_text(path) {
             Ok(content) => match toml::from_str::<ShortcutConfigFile>(&content) {
                 Ok(config) => {
                     return LoadResult { config, rebuilt: false };

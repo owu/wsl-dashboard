@@ -94,7 +94,7 @@ English, Simplified Chinese, Traditional Chinese, Hindi, Spanish, French, Arabic
 ## 🚀 Mga Panguna nga Bahin ug Paggamit
 
 - **Modernong Native UI**: Intuitive nga GUI nga adunay dark/light mode, hapsay nga animation, ug high-performance rendering nga gidagan sa **Skia**.
-- **System Tray Integration**: Bug-os nga pagsuporta sa tray (~10MB memory usage), nga adunay toggle sa display/hide pinaagi sa double-click ug fully functional right-click menu.
+- **System Tray Integration**: Bug-os nga pagsuporta sa tray, nga adunay toggle sa display/hide pinaagi sa double-click ug fully functional right-click menu.
 - **Smart Startup**: Pagsuporta sa auto-start sa boot, minimize sa tray (gamit ang `/silent` parameter sa pag-start nga walay tunog), ug auto-close sa distro sa paggawas.
 - **Pag-iskedyul sa Taksa**: Flexible nga pagdumala sa pag-iskedyul sa mga taksa, nagsuporta sa awtomatikong pag-execute sa mga script ug commands sa WSL instances sa gitakda nga oras o interval para sa automated nga operasyon.
 - **Bug-os nga Pagkontrol sa Instance**: Sugdi, hunong, patya, ug i-unregister sa usa ka pag-klik. Real-time nga pag-monitor sa status, pagtan-aw sa paggamit sa disk ug lokasyon sa file.
@@ -103,7 +103,7 @@ English, Simplified Chinese, Traditional Chinese, Hindi, Spanish, French, Arabic
 - **Dali nga Pag-integrate**: Usa ka pag-click sa pag-abli sa terminal, VS Code, o File Explorer, nga adunay pagsuporta sa custom working directory ug startup script hooks.
 - **Distro Installation**: Pag-install sa mga Linux distribution pinaagi sa Microsoft Store, GitHub, lokal nga file (RootFS/VHDX), o mga Online Mirror (nga adunay auto speed-test aron mapili ang pinakadali nga mirror ug built-in nga RootFS download helper).
 - **Global Security**: Paggamit sa mutex aron masiguro ang seguridad sa sabay nga pag-migrate/backup operations, ug auto-cleanup sa Appx packages sa pagtangtang.
-- **Grabe ka Uban ang Memory Usage**: Taas nga optimized resource efficiency. Walay tunog nga pag-start (system tray) mga **10MB** ra sa memory. Sa window mode, ang paggamit nagdepende sa pagkakomplikado sa font: mga **10MB** (standard languages sama sa English, German, ug uban pa) hangtod sa **38MB** (dakong character set sama sa CJK).
+- **Grabe ka Uban ang Memory Usage**: Taas nga optimized resource efficiency. Walay tunog nga pag-start (system tray) mga **12MB** ra sa memory, samtang sa window mode mga **20MB**.
 - **Advanced Network Management**: Walay-pugong nga pagdumala sa port forwarding (automatic firewall rule creation) ug global HTTP proxy configuration.
 - **USB Device Management**: Lawom nga pag-integrate sa `usbipd-win`, nga nagtugot sa bind, attach, ug management operations sa lokal nga USB devices diretso sa dashboard UI alang sa tanan nga WSL instances.
 - **Konfigurasyon ug mga log**: Pinaagi sa Settings, dumalahon ang default nga install folder, log folder ug lebel, pinulongan sa UI, dark mode, kanunay sa pagsusi sa update, autostart ug kinaiya sa pagsira, ug ang sidebar.

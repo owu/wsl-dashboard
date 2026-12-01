@@ -94,7 +94,7 @@ Engelska, Kinesiska (Förenklad), Kinesiska (Traditionell), Hindi, Spanska, Fran
 ## 🚀 Huvudfunktioner & Användning
 
 - **Modernt nativt UI**: Intuitivt GUI med stöd för mörkt/ljust läge, mjuka animationer och högpresterande rendering via **Skia**.
-- **Systemfältsintegration (Tray)**: Fullt stöd för minimering till systemfältet (~10 MB RAM-användning), dubbelklicka för att växla mellan fönster och en funktionell högerklicksmeny.
+- **Systemfältsintegration (Tray)**: Fullt stöd för minimering till systemfältet, dubbelklicka för att växla mellan fönster och en funktionell högerklicksmeny.
 - **Intelligent start**: Konfigurera panelen för att starta med Windows, minimera till systemfältet (tyst läge med `/silent`) och stänga av distributioner automatiskt vid avslut.
 - **Uppgiftsschemaläggning**: Flexibel hantering av uppgiftsscheman som stöder automatisk körning av skript och kommandon i WSL-instanser vid angivna tider eller intervall för automatiserade operationer.
 - **Omfattande instanskontroll**: Starta, stoppa, avsluta och avregistrera med ett klick. Statusövervakning i realtid och detaljerad information om diskanvändning och filplatser.
@@ -103,7 +103,7 @@ Engelska, Kinesiska (Förenklad), Kinesiska (Traditionell), Hindi, Spanska, Fran
 - **Snabb integration**: Starta omedelbart i Terminal, VS Code eller Utforskaren med anpassningsbara arbetskataloger och startskriptshooks.
 - **Distributioninstallation**: Installera Linuxdistributioner via Microsoft Store, GitHub, lokala filer (RootFS/VHDX) eller onlinespeglar (med automatisk hastighetstest för att välja den snabbaste spegeln och inbyggd RootFS-nedladdningsassistent).
 - **Säkerhet**: Mutex-lås för säkra samtidiga migrerings-/backup-operationer och automatisk Appx-rensning vid borttagning.
-- **Minimalt minnesavtryck**: Högt optimerad för effektivitet. Tyst start (systemfältet) använder endast **~10 MB** RAM. Användning i fönsterläge varierar beroende på tecknens komplexitet: **~18 MB** för standardspråk och **~38 MB** för språk med stora teckenuppsättningar (kinesiska, japanska, koreanska).
+- **Minimalt minnesavtryck**: Högt optimerad för effektivitet. Tyst start (systemfältet) använder endast **~12 MB** RAM, i fönsterläge **~20 MB**.
 - **Avancerat nätverk**: Sömlös hantering av portvidarebefordran (med automatiskt skapande av brandväggsregler) och global HTTP-proxykonfiguration för enhetlig anslutning.
 - **Hantering av USB-enheter**: Fullständig integrering med `usbipd-win` för att smidigt binda, ansluta och hantera lokala USB-enheter över dina WSL-instanser direkt från kontrollpanelen.
 - **Konfiguration och loggar**: Hantera i Inställningar standardinstallationsmapp, loggmapp och loggnivå, gränssnittsspråk, mörkt läge, uppdateringsfrekvens, autostart och stängningsbeteende samt sidofältet.

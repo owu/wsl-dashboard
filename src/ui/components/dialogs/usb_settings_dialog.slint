@@ -289,9 +289,9 @@ export component UsbSettingsDialog inherits Rectangle {
                 Rectangle {
                     width: 90px;
                     height: 32px;
-                    background: Theme.accent;
+                    background: save_touch.has-hover ? #0067c0 : #66a4d9;
                     border-radius: 6px;
-                    TouchArea {
+                    save_touch := TouchArea {
                         clicked => {
                             root.save(device.bus_id, device.vid_pid, root.force_bind, root.boot_attach, root.auto_attach);
                         }

@@ -4,7 +4,6 @@
 use tracing::{info, error, debug};
 use crate::config;
 use crate::network;
-use crate::app::WSL_INIT_SCRIPT;
 
 // Execute network sync and USB auto-attach tasks triggered by Task Scheduler (/scheduler)
 // Returns: exit code (0 = success, 1 = at least one error occurred)
@@ -55,18 +54,14 @@ pub async fn run_scheduler_task(args: &[String], pos: usize, config_manager: &co
         if let Some(inst_config) = container.instances.get(name) {
             if inst_config.auto_startup {
                 info!("Distro '{}' marked for auto-start. Spawning background init script...", name);
-                #[cfg(windows)]
-                {
-                    use std::process::Command;
-                    use std::os::windows::process::CommandExt;
-                    const CREATE_NO_WINDOW: u32 = 0x08000000;
-                    
-                    let _ = Command::new("wsl")
-                        .args(&["-d", name, "-u", "root", WSL_INIT_SCRIPT, "start"])
-                        .creation_flags(CREATE_NO_WINDOW)
-                        .spawn();
-                    debug!("Executed command: wsl -d {} -u root {} start", name, WSL_INIT_SCRIPT);
-                    distros_spawned += 1;
+                match crate::wsl::ops::keepalive::spawn_autostart(name) {
+                    Ok(()) => {
+                        debug!("Spawned keep-alive for auto-start distro '{}'", name);
+                        distros_spawned += 1;
+                    }
+                    Err(e) => {
+                        error!("Failed to spawn keep-alive for auto-start distro '{}': {}", name, e);
+                    }
                 }
             }
         }

@@ -10,3 +10,4 @@ pub mod system_info;
 pub mod wsl_config;
 pub mod theme;
 pub mod device_id;
+pub mod version;

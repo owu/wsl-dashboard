@@ -78,6 +78,13 @@ pub fn migrate_config(config: &mut Config) {
         config.settings.backup_location = crate::config::default_backup_location();
     }
 
+    // v10 -> v11 logic
+    if old_version < 11 {
+        info!("Upgrading to v11: initializing update-channel-stable / update-channel-beta");
+        config.settings.update_channel_stable = true;
+        config.settings.update_channel_beta = true;
+    }
+
     config.application.setting_version = SETTINGS_VERSION as u8;
     info!("Configuration migration complete, current version: v{}", SETTINGS_VERSION);
 }

@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 pub mod constants;
+pub mod fonts;
 pub mod state;
 pub mod window;
 pub mod updater;
+pub mod update_installer;
 pub mod autostart;
 pub mod tray;
 pub mod single_instance;

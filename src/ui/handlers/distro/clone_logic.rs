@@ -266,6 +266,7 @@ pub async fn perform_clone(
             temp_file_str.clone(),
             source_name.clone(),
             "operation.cloning_step1".into(),
+            Vec::new(),
             stop_signal.clone()
         );
 

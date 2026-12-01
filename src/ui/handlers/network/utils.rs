@@ -59,6 +59,7 @@ pub async fn refresh_network_view_data(app: slint::Weak<AppWindow>, app_state: A
             target_port: SharedString::from(r.target_port.to_string()),
             enable_firewall: r.enable_firewall,
             is_active,
+            notes: SharedString::from(&r.notes),
         });
     }
 

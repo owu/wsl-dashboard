@@ -94,7 +94,7 @@ Englanti, Kiina (Yksinkertaistettu), Kiina (Perinteinen), Hindi, Espanja, Ranska
 ## 🚀 Tärkeimmät ominaisuudet ja käyttö
 
 - **Moderni natiivi käyttöliittymä**: Intuitiivinen GUI, jossa on tumma/vaalea tila -tuki, sulavat animaatiot ja korkean suorituskyvyn rendering, jota tukee **Skia**.
-- **Järjestelmäilmoitusalueen integraatio (Tray)**: Täysi tuki ilmoitusalueelle pienentämiselle (~10 MB RAM-muistin käyttö), kaksoisnapsautus tilan vaihtamiseksi ja toimiva oikean painikkeen valikko.
+- **Järjestelmäilmoitusalueen integraatio (Tray)**: Täysi tuki ilmoitusalueelle pienentämiselle, kaksoisnapsautus tilan vaihtamiseksi ja toimiva oikean painikkeen valikko.
 - **Älykäs käynnistys**: Määritä hallintapaneeli käynnistymään Windowsin mukana, pienentymään ilmoitusalueelle (hiljainen tila `/silent`-parametrilla) ja sammuttamaan distributiot automaattisesti poistuttaessa.
 - **Tehtävien ajoitus**: Joustava tehtävien ajoituksen hallinta, joka tukee skriptien ja komentojen automaattista suorittamista WSL-instansseissa määritettyinä aikoina tai aikaväleinä automaattisia toimintoja varten.
 - **Kattava instanssien hallinta**: Käynnistä, pysäytä, lopeta ja poista rekisteröinti yhdellä napsautuksella. Reaaliaikainen tilan seuranta ja yksityiskohtaiset tiedot levynkäytöstä ja tiedostojen sijainneista.
@@ -103,7 +103,7 @@ Englanti, Kiina (Yksinkertaistettu), Kiina (Perinteinen), Hindi, Espanja, Ranska
 - **Nopea integraatio**: Välitön käynnistys terminaaliin, VS Codeen tai tiedostonhallintaan muokattavilla työhakemistoilla ja käynnistysskriptien tuella.
 - **Jakelun asennus**: Asenna Linux-jakeluita Microsoft Storen, GitHubin, paikallisten tiedostojen (RootFS/VHDX) tai online-peilien kautta (automaattisella nopeustestillä nopeimman peilin valintaan ja sisäänrakennetulla RootFS-latausapulaisella).
 - **Globaali turvallisuus**: Mutex-lukot turvallisia rinnakkaisia siirto-/varmuuskopiointioperaatioita varten ja automaattinen Appx-puhdistus poiston yhteydessä.
-- **Erittäin pieni muistijälki**: Optimoitu tehokkuutta varten. Hiljainen käynnistys (ilmoitusalueelle) käyttää vain **n. 10 MB** RAM-muistia. Ikkunatilassa käyttö vaihtelee kirjasinten monimutkaisuuden mukaan: **n. 18 MB** peruskielille ja **n. 38 MB** kielille, joissa on laajat merkistöt (kiina, japani, korea).
+- **Erittäin pieni muistijälki**: Optimoitu tehokkuutta varten. Hiljainen käynnistys (ilmoitusalueelle) käyttää vain **n. 12 MB** RAM-muistia, ikkunatilassa **n. 20 MB**.
 - **Kehittynyt verkko**: Saumaton porttiohjauksen hallinta (automaattisella palomuurisääntöjen luonnilla) ja globaali HTTP-välityspalvelimen määritys yhtenäistä yhteyttä varten.
 - **USB-laitteiden hallinta**: Täydellinen integraatio `usbipd-win`:n kanssa paikallisten USB-laitteiden vaivatonta sitomista, liittämistä ja hallintaa varten WSL-ilmentymissä suoraan käyttöliittymästä.
 - **Asetukset ja lokit**: Hallitse Asetuksissa oletusasennuskansiota, lokikansiota ja -tasoa, käyttöliittymän kieltä, tummaa tilaa, päivitysten tarkistusväliä, automaattikäynnistystä ja sulkemiskäyttäytymistä sekä sivupalkkia.

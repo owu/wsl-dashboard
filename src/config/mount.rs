@@ -68,7 +68,7 @@ impl MountDiskConfig {
             let _ = cfg.save();
             return cfg;
         }
-        match std::fs::read_to_string(&path) {
+        match crate::config::text::read_text(&path) {
             Ok(content) => toml::from_str(&content).unwrap_or_default(),
             Err(e) => {
                 tracing::warn!("Failed to read mount.toml: {}, using default", e);

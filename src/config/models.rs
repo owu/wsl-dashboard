@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
 // Configuration file version constant
-pub const SETTINGS_VERSION: u32 = 10;
+pub const SETTINGS_VERSION: u32 = 11;
 
 // Application configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -43,6 +43,12 @@ pub struct UserSettings {
     pub check_time: String,
     #[serde(rename = "check-update", default = "default_check_update")]
     pub check_update: u8,
+    // Channel preference for stable builds: true = stable channel, false = beta channel
+    #[serde(rename = "update-channel-stable", default = "default_true")]
+    pub update_channel_stable: bool,
+    // Channel preference for beta builds: true = beta channel, false = stable channel
+    #[serde(rename = "update-channel-beta", default = "default_true")]
+    pub update_channel_beta: bool,
     #[serde(rename = "distro-location")]
     pub distro_location: String,
     #[serde(rename = "backup-location", default = "default_backup_location")]
@@ -162,6 +168,8 @@ impl Config {
                 modify_time: chrono::Utc::now().timestamp_millis().to_string(),
                 check_time: "0".to_string(),
                 check_update: 7,
+                update_channel_stable: true,
+                update_channel_beta: true,
                 distro_location: Self::get_default_distro_location(),
                 backup_location: default_backup_location(),
                 logs_location: format!("{}\\.wsldashboard\\logs", home_dir),
@@ -277,7 +285,7 @@ impl Default for UsbConfigFile {
     }
 }
 
-pub const NETWORK_VERSION: u32 = 1;
+pub const NETWORK_VERSION: u32 = 2;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct NetworkCommonConfig {

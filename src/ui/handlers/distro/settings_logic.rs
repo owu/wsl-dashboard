@@ -127,63 +127,58 @@ pub async fn perform_save_settings(
 
     // 4. Handle Autostart
     if autostart {
-        let mut script_content = String::from("#! /bin/sh\\n\\n");
-        if !startup_script.trim().is_empty() {
-            script_content.push_str("# Execute user script in background\\n");
-            script_content.push_str(&format!("( {} ) > /dev/null 2>&1 &\\n\\n", startup_script.trim()));
+        match crate::wsl::ops::keepalive::write_script(&executor, &name, startup_script.trim()).await
+        {
+            Ok(()) => info!("Wrote init script for '{}'", name),
+            Err(e) => error!("Failed to write init script for '{}': {}", name, e),
         }
 
-        script_content.push_str("# WSL Dashboard Keep-alive\\n");
-        script_content.push_str("exec sleep infinity\\n");
+        // 5. Ensure the scheduled task exists and points to the current exe
+        // (portable installs may have been moved to another directory)
+        match crate::network::scheduler::ensure_task_registered() {
+            Ok(true) => {
+                info!("Successfully registered/updated auto-start task via elevation.");
+                // Show a toast success message
+                let ah_toast = ah.clone();
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(app) = ah_toast.upgrade() {
+                        app.set_task_status_text("Task successfully scheduled".into());
+                        app.set_task_status_visible(true);
 
-        let setup_cmd = format!("printf '{}' > {} && chmod +x {}", script_content, crate::app::WSL_INIT_SCRIPT, crate::app::WSL_INIT_SCRIPT);
-        let _ = executor.execute_command(&["-d", &name, "-u", "root", "-e", "sh", "-c", &setup_cmd]).await;
-        
-        // 5. Check and register task if needed
-        if !crate::network::scheduler::check_task_exists() {
-            info!("Auto-start task not found, attempting to register with elevation...");
-            match crate::network::scheduler::register_task_with_elevation() {
-                Ok(_) => {
-                    info!("Successfully registered auto-start task via elevation.");
-                    // Show a toast success message
-                    let ah_toast = ah.clone();
-                    let _ = slint::invoke_from_event_loop(move || {
-                        if let Some(app) = ah_toast.upgrade() {
-                            app.set_task_status_text("Task successfully scheduled".into());
-                            app.set_task_status_visible(true);
-                            
-                            let ah_hide = ah_toast.clone();
-                            slint::Timer::single_shot(std::time::Duration::from_secs(3), move || {
-                                if let Some(app_h) = ah_hide.upgrade() {
-                                    app_h.set_task_status_visible(false);
-                                }
-                            });
-                        }
-                    });
-                }
-                Err(e) => {
-                    error!("Failed to register auto-start task: {}", e);
-                    let err_msg = if e.contains("InvalidOperation") || e.contains("denied") {
-                        "Operation denied (UAC)".to_string()
-                    } else {
-                        format!("Failed to schedule: {}", e)
-                    };
-                    // Show a toast error message
-                    let ah_toast = ah.clone();
-                    let _ = slint::invoke_from_event_loop(move || {
-                        if let Some(app) = ah_toast.upgrade() {
-                            app.set_task_status_text(err_msg.into());
-                            app.set_task_status_visible(true);
-                            
-                            let ah_hide = ah_toast.clone();
-                            slint::Timer::single_shot(std::time::Duration::from_secs(3), move || {
-                                if let Some(app_h) = ah_hide.upgrade() {
-                                    app_h.set_task_status_visible(false);
-                                }
-                            });
-                        }
-                    });
-                }
+                        let ah_hide = ah_toast.clone();
+                        slint::Timer::single_shot(std::time::Duration::from_secs(3), move || {
+                            if let Some(app_h) = ah_hide.upgrade() {
+                                app_h.set_task_status_visible(false);
+                            }
+                        });
+                    }
+                });
+            }
+            Ok(false) => {
+                info!("Auto-start task already exists and is up to date.");
+            }
+            Err(e) => {
+                error!("Failed to register auto-start task: {}", e);
+                let err_msg = if e.contains("InvalidOperation") || e.contains("denied") {
+                    "Operation denied (UAC)".to_string()
+                } else {
+                    format!("Failed to schedule: {}", e)
+                };
+                // Show a toast error message
+                let ah_toast = ah.clone();
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(app) = ah_toast.upgrade() {
+                        app.set_task_status_text(err_msg.into());
+                        app.set_task_status_visible(true);
+
+                        let ah_hide = ah_toast.clone();
+                        slint::Timer::single_shot(std::time::Duration::from_secs(3), move || {
+                            if let Some(app_h) = ah_hide.upgrade() {
+                                app_h.set_task_status_visible(false);
+                            }
+                        });
+                    }
+                });
             }
         }
     }

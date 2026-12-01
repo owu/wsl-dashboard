@@ -94,7 +94,7 @@ Engelsk, forenklet kinesisk, traditionelt kinesisk, hindi, spansk, fransk, arabi
 ## 🚀 Nøglefunktioner og brug
 
 - **Moderne nativ brugerflade**: Intuitiv GUI med understøttelse af mørk/lys tilstand, jævne animationer og højtydende rendering drevet af **Skia**.
-- **Integration med systembakke (Tray)**: Fuld understøttelse af minimering til systembakken (~10 MB RAM-forbrug), dobbeltklik for at skifte vindue og en funktionel højrekliksmenu.
+- **Integration med systembakke (Tray)**: Fuld understøttelse af minimering til systembakken, dobbeltklik for at skifte vindue og en funktionel højrekliksmenu.
 - **Intelligent opstart**: Konfigurer kontrolpanelet til at starte med Windows, minimere til bakken (lydløs tilstand med `/silent`) og automatisk lukning af distributioner ved afslutning.
 - **Opgaveplanlægning**: Fleksibel opgaveplanlægning, der understøtter automatisk udførelse af scripts og kommandoer i WSL-instanser på bestemte tidspunkter eller intervaller til automatiserede operationer.
 - **Omfattende instansstyring**: Start, stop, terminer og afregistrer med ét klik. Statusovervågning i realtid og detaljeret indsigt i diskforbrug og filplaceringer.
@@ -103,7 +103,7 @@ Engelsk, forenklet kinesisk, traditionelt kinesisk, hindi, spansk, fransk, arabi
 - **Hurtig integration**: Øjeblikkelig start i Terminal, VS Code eller Stifinder med brugerdefinerede arbejdsmapper og opstartsscript-hooks.
 - **Distributioninstallation**: Installer Linux-distributioner via Microsoft Store, GitHub, lokale filer (RootFS/VHDX) eller onlinespejle (med automatisk hastighedstest for at vælge det hurtigste spejl og indbygget RootFS-downloadhjælper).
 - **Global sikkerhed**: Mutex-låse til sikre samtidige migrerings-/backupoperationer og automatisk Appx-oprydning ved fjernelse.
-- **Ultra-lavt hukommelsesaftryk**: Højt optimeret for effektivitet. Lydløs opstart (systembakke) bruger kun **~10 MB** RAM. Brug i vinduestilstand varierer efter skrifttypekompleksitet: **~18 MB** for standardsprog og **~38 MB** for sprog med store tegnsæt (kinesisk, japansk, koreansk).
+- **Ultra-lavt hukommelsesaftryk**: Højt optimeret for effektivitet. Lydløs opstart (systembakke) bruger kun **~12 MB** RAM, i vinduestilstand **~20 MB**.
 - **Avanceret netværk**: Problemfri styring af portvideresendelse (med automatisk oprettelse af firewallregler) og global HTTP-proxykonfiguration for samlet forbindelse.
 - **Håndtering af USB-enheder**: Fuld integration med `usbipd-win` for ubesværet binding, vedhæftning og administration af lokale USB-enheder på tværs af dine WSL-instanser direkte fra dashboardet.
 - **Konfiguration og logfiler**: Administrer i Indstillinger standardinstallationsmappen, logmappen og logniveau, UI-sprog, mørk tilstand, opdateringsfrekvens, automatisk start og lukkeadfærd samt sidepanelet.

@@ -94,7 +94,7 @@ Inggris, Mandarin, Mandarin, Hindi, Spanyol, Prancis, Arabic, Bengali, Portugis,
 ## 🚀 Fitur Utama & Penggunaan
 
 - **UI Native Modern**: GUI intuitif dengan dukungan mode terang/gelap, animasi halus, dan rendering performa tinggi bertenaga **Skia**.
-- **Integrasi System Tray**: Dukungan penuh untuk meminimalkan ke area notifikasi (~10MB penggunaan RAM), klik ganda untuk beralih, dan menu klik kanan yang fungsional.
+- **Integrasi System Tray**: Dukungan penuh untuk meminimalkan ke area notifikasi, klik ganda untuk beralih, dan menu klik kanan yang fungsional.
 - **Startup Cerdas**: Konfigurasikan dashboard untuk mulai saat Windows menyala, meminimalkan ke tray (mode senyap dengan `/silent`), dan mematikan distribusi secara otomatis saat keluar.
 - **Penjadwalan Tugas**: Manajemen penjadwalan tugas yang fleksibel, mendukung eksekusi otomatis skrip dan perintah di instance WSL pada waktu atau interval tertentu untuk operasi otomatis.
 - **Kontrol Instance Komprehensif**: Mulai, Berhenti, Hentikan Paksa, dan Batalkan Registrasi dalam satu klik. Pemantauan status real-time serta wawasan mendalam tentang penggunaan disk dan lokasi file.
@@ -103,7 +103,7 @@ Inggris, Mandarin, Mandarin, Hindi, Spanyol, Prancis, Arabic, Bengali, Portugis,
 - **Integrasi Cepat**: Luncurkan Terminal, VS Code, atau File Explorer secara instan dengan direktori kerja yang dapat disesuaikan dan hook skrip startup.
 - **Instalasi Distro**: Instal distribusi Linux melalui Microsoft Store, GitHub, file lokal (RootFS/VHDX), atau mirror online (dengan tes kecepatan otomatis untuk memilih mirror tercepat dan asisten unduhan RootFS bawaan).
 - **Keamanan Global**: Kunci mutex untuk operasi migrasi/cadangan bersamaan yang aman, dan pembersihan Appx otomatis saat penghapusan.
-- **Jejak Memori Ultra Rendah**: Sangat dioptimalkan untuk efisiensi. Startup senyap (system tray) hanya menggunakan **~10MB** RAM. Penggunaan mode jendela bervariasi menurut kompleksitas font: **~18MB** untuk bahasa standar dan **~38MB** untuk bahasa dengan set karakter besar (Mandarin, Jepang, Korea).
+- **Jejak Memori Ultra Rendah**: Sangat dioptimalkan untuk efisiensi. Startup senyap (system tray) hanya menggunakan **~12MB** RAM, sedangkan mode jendela menggunakan **~20MB**.
 - **Jaringan Lanjutan**: Manajemen port forwarding yang mulus (dengan pembuatan aturan firewall otomatis) dan konfigurasi proxy HTTP global untuk konektivitas terpadu.
 - **Manajemen Perangkat USB**: Integrasi penuh dengan `usbipd-win` untuk penyatuan, pelekatan, dan manajemen perangkat USB lokal tanpa kesulitan di seluruh instance WSL Anda melalui antarmuka dasbor.
 - **Konfigurasi dan log**: Kelola folder instalasi default, folder dan level log, bahasa UI, mode gelap, frekuensi pemeriksaan pembaruan, autostart, dan perilaku penutupan, serta sidebar dari Pengaturan.

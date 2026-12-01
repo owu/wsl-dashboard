@@ -150,7 +150,7 @@ mod tests {
     #[test]
     fn test_extract_from_localized_ver_output() {
         assert_eq!(
-            extract_version_number("Microsoft Windows [版本 10.0.26100.9818]").as_deref(),
+            extract_version_number("Microsoft Windows [version 10.0.26100.9818]").as_deref(),
             Some("10.0.26100.9818")
         );
     }

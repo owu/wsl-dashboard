@@ -82,6 +82,7 @@ export struct PortProxyRuleUI {
     target_port: string,
     enable_firewall: bool,
     is_active: bool,
+    notes: string,
 }
 
 export struct MessageData {
@@ -153,6 +154,11 @@ export struct ShortcutRow {
 export struct SettingsStrings {
     language: string,
     auto_update: string,
+    update_channel: string,
+    update_channel_stable: string,
+    update_channel_beta: string,
+    update_channel_hint: string,
+    update_frequency_beta_option: string,
     log_level: string,
     log_retention: string,
     log_path: string,
@@ -268,11 +274,12 @@ export global Theme {
     out property <color> icon_color_slate: colorful_icons ? (dark_mode ? #94a3b8 : #475569) : text_secondary;
     out property <color> icon_color_system: text_secondary;
 
-    // Compatibility of Chinese and Japanese character display on Western language operating systems
-    // Font style
-    in-out property <string> default_font: "Microsoft YaHei UI";
-    out property <string> icon_font: "Segoe Fluent Icons";
+    // UI font is resolved by the Rust backend (src/app/fonts.rs).
+    in-out property <string> default_font: "Segoe UI";
+    in-out property <string> icon_font: "Segoe Fluent Icons";
 }
+
+export enum UpdateStage { Downloading, Verifying, Installing, Failed }
 
 export global AppInfo {
     in property <string> version: "0.0.0";
@@ -282,12 +289,29 @@ export global AppInfo {
     in property <bool> has_update: false;
     in-out property <string> latest_version: "";
     in-out property <string> latest_release_date: "";
+    // Raw installer URL template from the server; empty when unavailable.
+    in-out property <string> update_installer_template: "";
+    // Resolved installer URL, reused on retry.
+    in-out property <string> update_resolved_url: "";
+    // Download page URL from the server; empty when unavailable.
     in-out property <string> update_download_url: "";
+    // True only for per-machine installs created by the setup package.
+    in property <bool> is_packaged_install: true;
+
+    // Download dialog state
+    in-out property <bool>        show_update_download_dialog: false;
+    in-out property <UpdateStage> update_stage: UpdateStage.Downloading;
+    in-out property <int>         update_progress: 0;
+    in-out property <string>      update_file_name: "";
+    in-out property <string>      update_size_text: "";
+    in-out property <string>      update_speed_text: "";
+    in-out property <string>      update_error_text: "";
     in property <string> project_repository: AppConstants.project_repository;
     in property <string> project_website: AppConstants.project_website;
     in property <string> license_url: project_repository + AppConstants.license_url;
     in property <string> issues_url: project_repository + "/issues";
     in property <string> release_url: project_repository + "/releases";
+    in property <string> download_url: project_website + AppConstants.download_uri;
     in property <string> donate_url: "";
 }
 

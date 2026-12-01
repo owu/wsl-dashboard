@@ -43,11 +43,23 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                     }
                 });
 
-                manager.start_distro(&name).await;
+                let result = manager.start_distro(&name).await;
+                let ok = result.success;
+                let err_detail = result.error.clone().unwrap_or_default();
+                let distro_name = name.to_string();
                 let ah_res = ah.clone();
                 let _ = slint::invoke_from_event_loop(move || {
                     if let Some(app) = ah_res.upgrade() {
                         app.set_task_status_visible(false);
+                        if !ok {
+                            let msg = if err_detail.is_empty() {
+                                i18n::tr("toast.distro_start_failed", &[distro_name, "unknown".into()])
+                            } else {
+                                i18n::tr("toast.distro_start_failed", &[distro_name, err_detail])
+                            };
+                            app.set_current_message(msg.into());
+                            app.set_show_message_dialog(true);
+                        }
                     }
                 });
             });

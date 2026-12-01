@@ -50,8 +50,8 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 #endif
 ; Request admin privileges to install for all users (default installation to C:\Program Files)
+; Per-user installs are no longer supported, so no command-line privilege override.
 PrivilegesRequired=admin
-PrivilegesRequiredOverridesAllowed=commandline
 OutputDir=..\..\build\releases
 OutputBaseFilename=WSLDashboard.{#AppVersion}.Setup.{#Arch}
 SetupIconFile=..\..\assets\logo\logo.ico
@@ -135,6 +135,8 @@ Source: "{#ExeSourceDir}\{#AppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+; Silent self-update: restart as the original non-elevated user
+Filename: "{app}\{#AppExeName}"; Flags: nowait runasoriginaluser; Check: IsUpdateMode
 
 [Dirs]
 ; Explicitly create start menu directory
@@ -501,6 +503,11 @@ begin
       Break;
     end;
   end;
+end;
+
+function IsUpdateMode(): Boolean;
+begin
+  Result := HasCmdLineParam('/UPDATE');
 end;
 
 function GetCmdLineParamValue(Param: String): String;

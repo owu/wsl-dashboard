@@ -94,7 +94,7 @@ Angličtina, zjednodušená čínština, tradičná čínština, hindčina, špa
 ## 🚀 Kľúčové vlastnosti a použitie
 
 - **Moderné natívne UI**: Intuitívne grafické rozhranie s podporou tmavého/svetlého režimu, plynulými animáciami a vysoko výkonným vykresľovaním pomocou engine **Skia**.
-- **Integrácia do systémovej lišty (Tray)**: Úplná podpora minimalizácie do lišty (využitie RAM ~10 MB), obnovenie dvojitým kliknutím a funkčná kontextová ponuka pravým tlačidlom.
+- **Integrácia do systémovej lišty (Tray)**: Úplná podpora minimalizácie do lišty, obnovenie dvojitým kliknutím a funkčná kontextová ponuka pravým tlačidlom.
 - **Inteligentné spúšťanie**: Nakonfigurujte panel tak, aby sa spúšťal so systémom Windows, minimalizoval sa do lišty (tichý režim s parametrom `/silent`) a automaticky ukončoval distribúcie pri ukončení.
 - **Plánovanie úloh**: Flexibilné riadenie plánovania úloh, podporujúce automatické vykonávanie skriptov a príkazov v inštanciách WSL v určených časoch alebo intervaloch pre automatizované operácie.
 - **Komplexná správa inštancií**: Spustenie, zastavenie, ukončenie a zrušenie registrácie jedným kliknutím. Sledovanie stavu v reálnom čase a podrobné informácie o zaplnení disku a umiestnení súborov.
@@ -103,7 +103,7 @@ Angličtina, zjednodušená čínština, tradičná čínština, hindčina, špa
 - **Rýchla integrácia**: Okamžité spúšťanie Terminálu, VS Code alebo Prieskumníka súborov s prispôsobiteľnými pracovnými adresármi a háčikmi pre spúšťacie skripty.
 - **Inštalácia distribúcie**: Inštalujte Linux distribúcie cez Microsoft Store, GitHub, lokálne súbory (RootFS/VHDX) alebo online zrkadlá (s automatickým testom rýchlosti pre výber najrýchlejšieho zrkadla a vstavaným pomocníkom na sťahovanie RootFS).
 - **Bezpečnosť**: Zámky mutex pre bezpečné súbežné migračné a zálohovacie operácie a automatické čistenie Appx pri odoberaní.
-- **Extrémne nízke nároky na pamäť**: Vysoko optimalizované pre efektivitu. Tichý štart (v lište) využíva iba **~10 MB** RAM. Využitie v režime okna sa líši podľa zložitosti písma: **~18 MB** pre štandardné jazyky a **~38 MB** pre jazyky s rozsiahlymi znakovými sadami (čínština, japončina, kórejčina).
+- **Extrémne nízke nároky na pamäť**: Vysoko optimalizované pre efektivitu. Tichý štart (v lište) využíva iba **~12 MB** RAM, v režime okna **~20 MB**.
 - **Pokročilé siete**: Plynulá správa presmerovania portov (s automatickým vytváraním pravidiel brány firewall) a globálna konfigurácia HTTP proxy na zjednotené pripojenie.
 - **Správa zariadení USB**: Úplná integrácia s aplikáciou `usbipd-win` na bezproblémové viazanie, pripájanie a správu lokálnych zariadení USB vo vašich inštanciách WSL priamo z používateľského rozhrania.
 - **Konfigurácia a protokoly**: V Nastaveniach spravujte predvolený inštalačný priečinok, priečinok a úroveň protokolov, jazyk rozhrania, tmavý režim, frekvenciu kontroly aktualizácií, automatické spustenie a správanie pri zatvorení aj bočný panel.

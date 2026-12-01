@@ -94,7 +94,7 @@ Tiếng Anh, Tiếng Trung (Giản thể), Tiếng Trung (Phồn thể), Tiếng
 ## 🚀 Tính năng cốt lõi & Sử dụng
 
 - **Giao diện gốc hiện đại**: GUI trực quan, hỗ trợ chế độ tối/sáng, hoạt ảnh mượt mà, kết xuất hiệu suất cao được hỗ trợ bởi **Skia**.
-- **Tích hợp khay hệ thống**: Hỗ trợ khay đầy đủ (chiếm khoảng 10MB bộ nhớ), nhấp đúp để ẩn/hiện và menu chuột phải đầy đủ tính năng.
+- **Tích hợp khay hệ thống**: Hỗ trợ khay đầy đủ, nhấp đúp để ẩn/hiện và menu chuột phải đầy đủ tính năng.
 - **Khởi động thông minh**: Hỗ trợ khởi động cùng Windows, thu nhỏ vào khay (khởi động im lặng với tham số `/silent`), và tự động tắt các bản phân phối khi thoát.
 - **Lập lịch tác vụ**: Quản lý lập lịch tác vụ linh hoạt, hỗ trợ tự động thực thi các tập lệnh và lệnh trong các phiên bản WSL vào thời gian hoặc khoảng thời gian xác định cho các hoạt động tự động hóa.
 - **Kiểm soát phiên bản toàn diện**: Khởi động, dừng, buộc dừng và gỡ đăng ký chỉ bằng một nhấp. Giám sát trạng thái thời gian thực, xem chi tiết dung lượng ổ đĩa và vị trí tệp.
@@ -103,7 +103,7 @@ Tiếng Anh, Tiếng Trung (Giản thể), Tiếng Trung (Phồn thể), Tiếng
 - **Tích hợp nhanh**: Mở terminal, VS Code hoặc trình quản lý tệp chỉ bằng một nhấp, hỗ trợ thư mục làm việc tùy chỉnh và script hook khởi chạy.
 - **Cài đặt bản phân phối**: Cài đặt các bản phân phối Linux qua Microsoft Store, GitHub, tệp cục bộ (RootFS/VHDX) hoặc mirror trực tuyến (với tự động kiểm tra tốc độ để chọn mirror nhanh nhất và trợ giúp tải RootFS tích hợp).
 - **Bảo mật toàn cục**: Sử dụng mutex để đảm bảo an toàn cho các thao tác di chuyển/sao lưu đồng thời, và tự động dọn dẹp gói Appx khi xóa.
-- **Chiếm cực ít bộ nhớ**: Tối ưu hóa tài nguyên cao. Khởi động im lặng (khay hệ thống) chỉ chiếm khoảng **10MB** bộ nhớ. Ở chế độ cửa sổ, chiếm khoảng **18MB** (ngôn ngữ tiêu chuẩn như tiếng Anh, tiếng Đức...) đến **38MB** (bộ ký tự lớn như CJK) tùy thuộc vào độ phức tạp phông chữ.
+- **Chiếm cực ít bộ nhớ**: Tối ưu hóa tài nguyên cao. Khởi động im lặng (khay hệ thống) chỉ chiếm khoảng **12MB** bộ nhớ, ở chế độ cửa sổ khoảng **20MB**.
 - **Quản lý mạng nâng cao**: Quản lý liền mạch chuyển tiếp cổng (tự động tạo quy tắc tường lửa) và cấu hình proxy HTTP toàn cục, mang lại trải nghiệm kết nối thống nhất.
 - **Quản lý thiết bị USB**: Tích hợp sâu với `usbipd-win`, cho phép ràng buộc, gắn và quản lý thiết bị USB cục bộ dễ dàng trên tất cả các phiên bản WSL ngay từ giao diện bảng điều khiển.
 - **Cấu hình và nhật ký**: Quản lý trong Cài đặt: thư mục cài đặt mặc định, thư mục và mức nhật ký, ngôn ngữ giao diện, chế độ tối, tần suất kiểm tra cập nhật, tự khởi động và hành vi khi đóng, cùng thanh bên.

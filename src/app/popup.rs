@@ -87,7 +87,7 @@ pub fn load_sync_config() -> SyncConfig {
     if !path.exists() {
         return SyncConfig::default();
     }
-    match std::fs::read_to_string(&path) {
+    match crate::config::text::read_text(&path) {
         Ok(content) => match toml::from_str::<SyncConfig>(&content) {
             Ok(mut config) => {
                 let old_version = config.common.setting_version;

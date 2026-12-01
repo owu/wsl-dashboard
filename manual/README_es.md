@@ -94,7 +94,7 @@ Inglés, Chino, Chino, Hindi, Español, Francés, Arabic, Bengalí, Portugués, 
 ## 🚀 Características Clave y Uso
 
 - **Interfaz Nativa Moderna**: GUI intuitiva con soporte para modo claro/oscuro, animaciones fluidas y renderizado de alto rendimiento impulsado por **Skia**.
-- **Integración con la Bandeja del Sistema**: Soporte completo para minimizar a la bandeja (~10MB de uso de RAM), doble clic para alternar y un menú contextual funcional.
+- **Integración con la Bandeja del Sistema**: Soporte completo para minimizar a la bandeja, doble clic para alternar y un menú contextual funcional.
 - **Inicio Inteligente**: Configure el panel para que se inicie con Windows, se minimice en la bandeja (modo silencioso con `/silent`) y apague automáticamente las distribuciones al salir.
 - **Programación de tareas**: Gestión flexible de programación de tareas, que permite la ejecución automática de scripts y comandos en instancias WSL en momentos o intervalos específicos para operaciones automatizadas.
 - **Control Completo de Instancias**: Inicie, detenga, termine y anule el registro con un clic. Monitorización del estado en tiempo real, información detallada sobre el uso del disco y la ubicación de los archivos.
@@ -103,7 +103,7 @@ Inglés, Chino, Chino, Hindi, Español, Francés, Arabic, Bengalí, Portugués, 
 - **Integración Rápida**: Lanzamiento instantáneo de Terminal, VS Code o Explorador de archivos con directorios de trabajo personalizables y ganchos de script de inicio.
 - **Instalación de Distribución**: Instale distribuciones de Linux a través de Microsoft Store, GitHub, archivos locales (RootFS/VHDX) o espejos en línea (con prueba de velocidad automática para elegir el espejo más rápido y asistente de descarga RootFS integrado).
 - **Seguridad Global**: Bloqueos mutex para operaciones concurrentes seguras de migración/respaldo y limpieza automática de Appx al eliminar.
-- **Huella de Memoria Ultra Baja**: Altamente optimizado para la eficiencia. El inicio silencioso (bandeja) usa solo **~10MB** de RAM. El uso en modo ventana varía según la complejidad de la fuente: **~18MB** para idiomas estándar y **~38MB** para idiomas con grandes conjuntos de caracteres (chino, japonés, coreano).
+- **Huella de Memoria Ultra Baja**: Altamente optimizado para la eficiencia. El inicio silencioso (bandeja) usa solo **~12MB** de RAM, mientras que el modo ventana usa **~20MB**.
 - **Redes avanzadas**: Gestión fluida del reenvío de puertos (con creación automática de reglas de firewall) y configuración global de proxy HTTP para una conectividad unificada.
 - **Gestión de dispositivos USB**: Integración completa con `usbipd-win` para vincular, adjuntar y administrar dispositivos USB locales sin esfuerzo en sus instancias WSL directamente desde la interfaz del panel.
 - **Configuración y registros**: Gestiona desde Ajustes el directorio de instalación, el directorio y nivel de registros, el idioma, el modo oscuro, la frecuencia de actualización, el inicio automático y el comportamiento al cerrar, además de la barra lateral.

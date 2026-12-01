@@ -143,6 +143,15 @@ export component NetworkRuleCard inherits Rectangle {
                         font-size: 11px * LayoutConstants.font-scale;
                         color: Theme.text_secondary;
                     }
+
+                    if (rule.notes != ""): Text {
+                        text: "(" + rule.notes + ")";
+                        font-family: Theme.default_font;
+                        font-size: 11px * LayoutConstants.font-scale;
+                        color: Theme.text_secondary;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
                 }
             }
         }
@@ -196,6 +205,15 @@ export component NetworkRuleCard inherits Rectangle {
                         font-family: Theme.default_font;
                         font-size: 11px * LayoutConstants.font-scale;
                         color: Theme.text_secondary;
+                    }
+
+                    if (rule.notes != ""): Text {
+                        text: "(" + rule.notes + ")";
+                        font-family: Theme.default_font;
+                        font-size: 11px * LayoutConstants.font-scale;
+                        color: Theme.text_secondary;
+                        vertical-alignment: center;
+                        overflow: elide;
                     }
                 }
             }

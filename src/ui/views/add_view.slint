@@ -306,6 +306,7 @@ export component AddInstanceView inherits VerticalLayout {
                 // RTL: Button left, Input right
                 if (AppI18n.is-rtl): CustomButton {
                     text: AppI18n.t("add.select_file", [AppI18n.version]);
+                    outline: true;
                     height: 32px;
                     width: self.preferred-width; // Ensure button has natural width
                     enabled: !root.is_installing;
@@ -322,6 +323,7 @@ export component AddInstanceView inherits VerticalLayout {
                 }
                 if (!AppI18n.is-rtl): CustomButton {
                     text: AppI18n.t("add.select_file", [AppI18n.version]);
+                    outline: true;
                     height: 32px;
                     width: self.preferred-width; // Ensure button has natural width
                     enabled: !root.is_installing;
@@ -397,6 +399,7 @@ export component AddInstanceView inherits VerticalLayout {
                 // RTL: Button left, Input right
                 if (AppI18n.is-rtl): CustomButton {
                     text: AppI18n.t("add.select_folder", [AppI18n.version]);
+                    outline: true;
                     height: 32px;
                     width: self.preferred-width; // Ensure button has natural width
                     enabled: !root.is_installing;
@@ -415,6 +418,7 @@ export component AddInstanceView inherits VerticalLayout {
                 }
                 if (!AppI18n.is-rtl): CustomButton {
                     text: AppI18n.t("add.select_folder", [AppI18n.version]);
+                    outline: true;
                     height: 32px;
                     width: self.preferred-width; // Ensure button has natural width
                     enabled: !root.is_installing;

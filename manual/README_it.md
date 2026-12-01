@@ -94,7 +94,7 @@ Inglese, Cinese (Semplificato), Cinese (Tradizionale), Hindi, Spagnolo, Francese
 ## 🚀 Funzionalità Principali e Uso
 
 - **Interfaccia Nativa Moderna**: GUI intuitiva con supporto alla modalità chiara/scura, animazioni fluide e rendering ad alte prestazioni basato su **Skia**.
-- **Integrazione System Tray**: Supporto completo per la riduzione nell'area di notifica (~10MB di RAM), doppio clic per mostrare/nascondere e menu contestuale funzionale.
+- **Integrazione System Tray**: Supporto completo per la riduzione nell'area di notifica, doppio clic per mostrare/nascondere e menu contestuale funzionale.
 - **Avvio Intelligente**: Configura la dashboard per avviarsi con Windows, ridursi nel tray (modalità silenziosa con `/silent`) e arrestare automaticamente le distribuzioni alla chiusura.
 - **Pianificazione attività**: Gestione flessibile della pianificazione delle attività, che supporta l'esecuzione automatica di script e comandi nelle istanze WSL in orari o intervalli specificati per operazioni automatizzate.
 - **Controllo Completo Istanze**: Avvio, stop, terminazione e rimozione in un clic. Monitoraggio dello stato in tempo reale e approfondimenti su utilizzo del disco e posizione dei file.
@@ -103,7 +103,7 @@ Inglese, Cinese (Semplificato), Cinese (Tradizionale), Hindi, Spagnolo, Francese
 - **Integrazione Rapida**: Lancio istantaneo di Terminale, VS Code o Esplora File con directory di lavoro personalizzabili e hook per script di avvio.
 - **Installazione Distribuzione**: Installa distribuzioni Linux tramite Microsoft Store, GitHub, file locali (RootFS/VHDX) o mirror online (con test di velocità automatico per scegliere il mirror più veloce e assistente al download RootFS integrato).
 - **Sicurezza Globale**: Blocchi mutex per operazioni di migrazione/backup simultanee sicure e pulizia automatica di Appx alla rimozione.
-- **Impronta di Memoria Bassissima**: Estremamente ottimizzato. L'avvio silenzioso (tray) utilizza solo **~10MB** di RAM. L'uso in modalità finestra varia in base alla complessità dei caratteri: **~18MB** per lingue standard e **~38MB** per lingue con set di caratteri estesi (Cinese, Giapponese, Coreano).
+- **Impronta di Memoria Bassissima**: Estremamente ottimizzato. L'avvio silenzioso (tray) utilizza solo **~12MB** di RAM, mentre la modalità finestra **~20MB**.
 - **Rete avanzata**: Gestione fluida dell'inoltro delle porte (con creazione automatica delle regole del firewall) e configurazione proxy HTTP globale per una connettività unificata.
 - **Gestione dispositivi USB**: Integrazione completa con `usbipd-win` per un facile collegamento, attivazione e gestione dei dispositivi USB locali su tutte le istanze WSL direttamente dall'interfaccia utente.
 - **Configurazione e log**: Gestisci dalle Impostazioni la cartella di installazione, la cartella e il livello dei log, la lingua, la modalità scura, la frequenza degli aggiornamenti, l'avvio automatico e il comportamento alla chiusura, oltre alla barra laterale.

@@ -95,9 +95,22 @@ pub fn should_refresh_usb(reason: &str, is_visible: bool) -> bool {
 }
 
 pub fn refresh_localized_strings(app: &AppWindow) {
+    // The minute count shown in the Beta channel frequency text comes from a backend constant; never hardcode it in the UI or language packs.
+    let prerelease_minutes =
+        crate::app::tasks::update_task::PRERELEASE_CHECK_INTERVAL_MINUTES.to_string();
+
     app.set_settings_strings(SettingsStrings {
         language: i18n::tr("settings.language", &[]).into(),
         auto_update: i18n::tr("settings.update_interval", &[]).into(),
+        update_channel: i18n::tr("settings.update_channel", &[]).into(),
+        update_channel_stable: i18n::tr("settings.update_channel_stable", &[]).into(),
+        update_channel_beta: i18n::tr("settings.update_channel_beta", &[]).into(),
+        update_channel_hint: i18n::tr("settings.update_channel_hint", &[]).into(),
+        update_frequency_beta_option: i18n::tr(
+            "settings.update_frequency_beta_option",
+            &[prerelease_minutes.clone()],
+        )
+        .into(),
         log_level: i18n::tr("settings.log_level", &[]).into(),
         log_retention: i18n::tr("settings.log_retention_days", &[]).into(),
         log_path: i18n::tr("settings.log_path", &[]).into(),
@@ -126,6 +139,32 @@ pub fn refresh_localized_strings(app: &AppWindow) {
         show_drag_icon: i18n::tr("settings.show_drag_icon", &[]).into(),
         stop_wsl: i18n::tr("settings.stop_wsl", &[]).into(),
     });
+
+    // Update channel and frequency option models (rebuilt on language refresh)
+    let channel_options: Vec<slint::SharedString> = vec![
+        i18n::tr("settings.update_channel_stable", &[]).into(),
+        i18n::tr("settings.update_channel_beta", &[]).into(),
+    ];
+    app.set_channel_options(ModelRc::from(Rc::new(VecModel::from(channel_options))));
+
+    let stable_frequency_options: Vec<slint::SharedString> = vec![
+        i18n::tr("settings.update_options.daily", &[]).into(),
+        i18n::tr("settings.update_options.weekly", &[]).into(),
+        i18n::tr("settings.update_options.biweekly", &[]).into(),
+        i18n::tr("settings.update_options.monthly", &[]).into(),
+    ];
+    app.set_update_frequency_stable_options(ModelRc::from(Rc::new(VecModel::from(
+        stable_frequency_options,
+    ))));
+
+    let beta_frequency_options: Vec<slint::SharedString> = vec![i18n::tr(
+        "settings.update_frequency_beta_option",
+        &[prerelease_minutes.clone()],
+    )
+    .into()];
+    app.set_update_frequency_beta_options(ModelRc::from(Rc::new(VecModel::from(
+        beta_frequency_options,
+    ))));
 
     app.set_about_strings(crate::AboutStrings {
         title: i18n::tr("about.title", &[]).into(),
@@ -943,6 +982,23 @@ pub async fn load_settings_to_ui(app: &AppWindow, app_state: &Arc<Mutex<AppState
     }
     app.set_check_update_interval(check_update as i32);
 
+    // Update channel: read the channel preference matching the current build type
+    let effective_update_channel = crate::utils::version::effective_channel(
+        settings.update_channel_stable,
+        settings.update_channel_beta,
+    );
+    app.set_selected_update_channel_index(if effective_update_channel == crate::utils::version::UpdateChannel::Beta {
+        1
+    } else {
+        0
+    });
+    app.set_selected_update_frequency_index(match check_update {
+        1 => 0,
+        15 => 2,
+        30 => 3,
+        _ => 1,
+    });
+
     // Update settings if any were invalid
     if log_days != settings.log_days || check_update != settings.check_update {
         let mut state_mut = app_state.lock().await;
@@ -954,16 +1010,12 @@ pub async fn load_settings_to_ui(app: &AppWindow, app_state: &Arc<Mutex<AppState
     
     app.global::<crate::Theme>().set_dark_mode(settings.dark_mode);
     
-    // Set default font based on app language and system locale.
-    // On Chinese Windows, Windows DirectWrite font fallback handles CJK characters
-    // automatically, so we don't need to explicitly specify CJK fonts (saves ~16MB memory).
+    // Resolve UI font from app language + system locale (single source of truth: src/app/fonts.rs).
     let sys_lang = {
         let state = app_state.lock().await;
         state.config_manager.get_config().system.system_language.clone()
     };
-    let effective_app_lang = if settings.ui_language == "auto" { &sys_lang } else { &settings.ui_language };
-    let font_family = crate::app::constants::get_font_for(effective_app_lang, &sys_lang);
-    app.global::<crate::Theme>().set_default_font(font_family.into());
+    crate::app::fonts::apply_ui_font(app, &settings.ui_language, &sys_lang);
 
     let sparse_vhd = crate::utils::wsl_config::get_sparse_vhd();
     app.set_sparse_vhd(sparse_vhd);

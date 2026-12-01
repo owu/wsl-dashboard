@@ -16,6 +16,15 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
         let ah = ah.clone();
         let as_ptr = as_ptr.clone();
         let name = distro_name.to_string();
+
+        // Show a bottom hint immediately, as gathering distro info may take a few seconds
+        let ah_hint = ah.clone();
+        let _ = slint::invoke_from_event_loop(move || {
+            if let Some(app) = ah_hint.upgrade() {
+                app.set_task_status_text(i18n::t("shared.querying_data").into());
+                app.set_task_status_visible(true);
+            }
+        });
         
         tokio::spawn(async move {
             let (executor, debug_cleanup, backup_dir) = {
@@ -120,6 +129,8 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                     app.set_compress_is_wsl2(is_wsl2);
                     app.set_compress_is_sparse(is_sparse);
                     app.set_compress_enable_sparse(is_sparse); // Default to true if already sparse
+                    app.set_compress_smart(false); // Default off, must be opted in by user
+                    app.set_task_status_visible(false); // Hide the loading hint once the dialog is ready
                     app.set_show_compress_dialog(true);
                 }
             });
@@ -130,7 +141,7 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
     let as_ptr = app_state.clone();
     
     // 2. Confirm Compression Callback
-    app.on_confirm_compress(move |distro_name, cleanup, backup, enable_sparse, script_url| {
+    app.on_confirm_compress(move |distro_name, cleanup, backup, enable_sparse, smart_compress, script_url| {
         let ah = ah.clone();
         let as_ptr = as_ptr.clone();
         let name = distro_name.to_string();
@@ -183,7 +194,7 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                 });
             };
 
-            let result = compress::compress_vhdx(&executor, &name, cleanup, backup, enable_sparse, &url, &debug_cleanup, &backup_dir, progress_callback).await;
+            let result = compress::compress_vhdx(&executor, &name, cleanup, backup, enable_sparse, smart_compress, &url, &debug_cleanup, &backup_dir, progress_callback).await;
 
             
             let name_inner = name.clone();

@@ -16,12 +16,13 @@ export component NetworkAddRuleDialog inherits Rectangle {
     in-out property <int> ip_idx: 0;
     in-out property <string> listen_port: "";
     in-out property <string> target_port: "";
+    in-out property <string> notes: "";
     in-out property <bool> enable_fw: true;
 
     in property <string> error_msg: "";
 
     callback close;
-    callback add(string, string, string, string, bool);
+    callback add(string, string, string, string, bool, string);
     
     // Background mask
     background: #00000080;
@@ -222,6 +223,31 @@ export component NetworkAddRuleDialog inherits Rectangle {
 
                     if (AppI18n.is-rtl): Rectangle { width: 110px; } // RTL Spacer on right
                 }
+
+                // Notes
+                HorizontalLayout {
+                    spacing: 12px;
+                    alignment: AppI18n.is-rtl ? end : start;
+
+                    if (AppI18n.is-rtl): CustomLineEdit {
+                        width: 300px;
+                        text <=> root.notes;
+                    }
+
+                    Text {
+                        text: AppI18n.t("network.add_rule_notes", [AppI18n.version]) + ":";
+                        width: 110px;
+                        vertical-alignment: center;
+                        horizontal-alignment: AppI18n.is-rtl ? right : left;
+                        color: Theme.text_secondary;
+                        font-family: Theme.default_font;
+                    }
+
+                    if (!AppI18n.is-rtl): CustomLineEdit {
+                        width: 300px;
+                        text <=> root.notes;
+                    }
+                }
             }
 
 
@@ -244,9 +270,9 @@ export component NetworkAddRuleDialog inherits Rectangle {
                 Rectangle {
                     width: 90px;
                     height: 32px;
-                    background: Theme.accent;
+                    background: add_touch.has-hover ? #0067c0 : #66a4d9;
                     border-radius: 6px;
-                    TouchArea {
+                    add_touch := TouchArea {
                         clicked => {
                             if (root.listen_port != "" && root.target_port != "" && root.distro_names.length > 0 && root.local_ips.length > 0) {
                                 root.add(
@@ -254,7 +280,8 @@ export component NetworkAddRuleDialog inherits Rectangle {
                                     root.local_ips[root.ip_idx],
                                     root.listen_port,
                                     root.target_port,
-                                    root.enable_fw
+                                    root.enable_fw,
+                                    root.notes
                                 );
                             }
                         }

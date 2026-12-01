@@ -17,32 +17,114 @@ import {
 export component GeneralSettingsSection inherits VerticalLayout {
     in property <SettingsStrings> strings;
     in-out property <int> selected_language_index;
-    in-out property <int> selected_check_update_index;
     in property <[string]> language_options;
-    in property <[string]> check_update_options;
+    in-out property <int> selected_update_channel_index;
+    in-out property <int> selected_update_frequency_index: 1;
+    in property <[string]> channel_options;
+    in property <[string]> update_frequency_stable_options;
+    in property <[string]> update_frequency_beta_options;
 
     in-out property <bool> show_language_dialog: false;
 
     in-out property <bool> tray_autostart;
     in-out property <bool> tray_start_minimized;
     in-out property <bool> tray_close_to_tray;
-    
+
     spacing: 16px;
 
-    // 1. Software language and Update check
+    // Whether the currently selected channel is Beta
+    property <bool> is-beta: root.selected_update_channel_index == 1;
+
+    // 1. App language: title on top, dropdown about 50% wide
     Rectangle {
         z: 50;
-        height: lang-grid.preferred-height;
-        lang-grid := GridLayout {
+        height: language-group.preferred-height;
+        language-group := VerticalLayout {
+            spacing: 8px;
+
+            Text {
+                text: root.strings.language;
+                font-size: 13px * LayoutConstants.font-scale;
+                font-family: Theme.default_font;
+                color: Theme.text_secondary;
+                horizontal-alignment: AppI18n.is-rtl ? right : left;
+            }
+
+            Rectangle {
+                height: 32px;
+
+                Rectangle {
+                    x: AppI18n.is-rtl ? parent.width * 0.5 : 0px;
+                    width: parent.width * 0.5;
+                    height: parent.height;
+                    background: Theme.input_bg;
+                    border-width: 1px;
+                    border-color: Theme.input_border;
+                    border-radius: 4px;
+
+                    HorizontalLayout {
+                        padding-left: 15px;
+                        padding-right: 15px;
+                        alignment: space-between;
+
+                        // RTL: arrow on left, text on right
+                        if (AppI18n.is-rtl): Text {
+                            text: "▼";
+                            color: Theme.text_secondary;
+                            vertical-alignment: center;
+                            font-size: 10px * LayoutConstants.font-scale;
+                        }
+                        Text {
+                            text: root.language_options[root.selected_language_index];
+                            color: Theme.text_primary;
+                            font-family: Theme.default_font;
+                            font-size: 13px * LayoutConstants.font-scale;
+                            vertical-alignment: center;
+                            horizontal-alignment: AppI18n.is-rtl ? right : left;
+                            horizontal-stretch: 1;
+                            overflow: elide;
+                            min-width: 0;
+                        }
+                        // LTR: text on left, arrow on right
+                        if (!AppI18n.is-rtl): Text {
+                            text: "▼";
+                            color: Theme.text_secondary;
+                            vertical-alignment: center;
+                            font-size: 10px * LayoutConstants.font-scale;
+                        }
+                    }
+
+                    TouchArea {
+                        clicked => {
+                            root.show_language_dialog = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Rectangle { height: 1phx; background: Theme.border_color; }
+
+    // 2. Update channel + 3. Auto update: each 50% wide, hint text on a full row below the dropdowns
+    Rectangle {
+        z: 40;
+        height: update-block.preferred-height;
+        update-block := VerticalLayout {
             spacing: 12px;
-            Row {
-                VerticalLayout {
-                    horizontal-stretch: 1;
-                    preferred-width: 0;
-                    min-width: 0;
-                    spacing: 10px;
+
+            Rectangle {
+                height: max(channel-column.preferred-height, frequency-column.preferred-height);
+
+                // Update channel: title, dropdown
+                channel-column := VerticalLayout {
+                    x: AppI18n.is-rtl ? parent.width * 0.5 + 8px : 0px;
+                    width: parent.width * 0.5 - 8px;
+                    height: self.preferred-height;
+                    spacing: 8px;
+
                     Text {
-                        text: root.strings.language;
+                        text: root.strings.update_channel;
                         font-size: 13px * LayoutConstants.font-scale;
                         font-family: Theme.default_font;
                         color: Theme.text_secondary;
@@ -51,56 +133,24 @@ export component GeneralSettingsSection inherits VerticalLayout {
 
                     Rectangle {
                         height: 32px;
-                        background: Theme.input_bg;
-                        border-width: 1px;
-                        border-color: Theme.input_border;
-                        border-radius: 4px;
 
-                        HorizontalLayout {
-                            padding-left: 15px;
-                            padding-right: 15px;
-                            alignment: space-between;
-
-                            // RTL: arrow on left, text on right
-                            if (AppI18n.is-rtl): Text {
-                                text: "▼";
-                                color: Theme.text_secondary;
-                                vertical-alignment: center;
-                                font-size: 10px * LayoutConstants.font-scale;
-                            }
-                            Text {
-                                text: root.language_options[root.selected_language_index];
-                                color: Theme.text_primary;
-                                font-family: Theme.default_font;
-                                font-size: 13px * LayoutConstants.font-scale;
-                                vertical-alignment: center;
-                                horizontal-alignment: AppI18n.is-rtl ? right : left;
-                                horizontal-stretch: 1;
-                                overflow: elide;
-                                min-width: 0;
-                            }
-                            // LTR: text on left, arrow on right
-                            if (!AppI18n.is-rtl): Text {
-                                text: "▼";
-                                color: Theme.text_secondary;
-                                vertical-alignment: center;
-                                font-size: 10px * LayoutConstants.font-scale;
-                            }
-                        }
-
-                        TouchArea {
-                            clicked => {
-                                root.show_language_dialog = true;
-                            }
+                        CustomComboBox {
+                            width: parent.width;
+                            height: parent.height;
+                            model: root.channel_options;
+                            current-index <=> root.selected_update_channel_index;
+                            dropdown-height: 80px;
                         }
                     }
                 }
 
-                VerticalLayout {
-                    horizontal-stretch: 1;
-                    preferred-width: 0;
-                    min-width: 0;
-                    spacing: 10px;
+                // Auto check for updates: title, dropdown
+                frequency-column := VerticalLayout {
+                    x: AppI18n.is-rtl ? 0px : parent.width * 0.5 + 8px;
+                    width: parent.width * 0.5 - 8px;
+                    height: self.preferred-height;
+                    spacing: 8px;
+
                     Text {
                         text: root.strings.auto_update;
                         font-size: 13px * LayoutConstants.font-scale;
@@ -109,18 +159,42 @@ export component GeneralSettingsSection inherits VerticalLayout {
                         horizontal-alignment: AppI18n.is-rtl ? right : left;
                     }
 
-                    CustomComboBox {
-                        model: root.check_update_options;
-                        current-index <=> root.selected_check_update_index;
+                    Rectangle {
                         height: 32px;
-                        dropdown-height: 100px;
+
+                        // Beta: single fixed option, clickable but no selectable alternative
+                        if (root.is-beta): CustomComboBox {
+                            width: parent.width;
+                            height: parent.height;
+                            model: root.update_frequency_beta_options;
+                            current-index: 0;
+                            dropdown-height: 40px;
+                        }
+                        // Stable: original four options
+                        if (!root.is-beta): CustomComboBox {
+                            width: parent.width;
+                            height: parent.height;
+                            model: root.update_frequency_stable_options;
+                            current-index <=> root.selected_update_frequency_index;
+                            dropdown-height: 130px;
+                        }
                     }
                 }
+            }
+
+            // Hint text: full row width, left-aligned (right-aligned in RTL)
+            Text {
+                text: root.strings.update_channel_hint;
+                color: Theme.text_secondary;
+                font-size: 11px * LayoutConstants.font-scale;
+                font-family: Theme.default_font;
+                horizontal-alignment: AppI18n.is-rtl ? right : left;
+                wrap: word-wrap;
             }
         }
     }
 
-    Rectangle { height: 1px; background: Theme.border_color; }
+    Rectangle { height: 1phx; background: Theme.border_color; }
 
     // Behavior Section
     Rectangle {
@@ -164,30 +238,30 @@ export component AdvancedSettingsSection inherits VerticalLayout {
     Text { text: root.strings.install_dir; font-size: 13px * LayoutConstants.font-scale; font-family: Theme.default_font; color: Theme.text_secondary; horizontal-alignment: AppI18n.is-rtl ? right : left; }
     HorizontalLayout {
         spacing: 8px;
-        if (AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; clicked => { root.select_distro_folder(); } }
+        if (AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; outline: true; clicked => { root.select_distro_folder(); } }
         CustomLineEdit { text: root.distro_location; enabled: false; horizontal-stretch: 1; }
-        if (!AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; clicked => { root.select_distro_folder(); } }
+        if (!AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; outline: true; clicked => { root.select_distro_folder(); } }
     }
 
-    Rectangle { height: 1px; background: Theme.border_color; }
+    
     Text { text: root.strings.backup_dir; font-size: 13px * LayoutConstants.font-scale; font-family: Theme.default_font; color: Theme.text_secondary; horizontal-alignment: AppI18n.is-rtl ? right : left; }
     HorizontalLayout {
         spacing: 8px;
-        if (AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; clicked => { root.select_backup_folder(); } }
+        if (AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; outline: true; clicked => { root.select_backup_folder(); } }
         CustomLineEdit { text: root.backup_location; enabled: false; horizontal-stretch: 1; }
-        if (!AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; clicked => { root.select_backup_folder(); } }
+        if (!AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; outline: true; clicked => { root.select_backup_folder(); } }
     }
     
-    Rectangle { height: 1px; background: Theme.border_color; }
+    Rectangle { height: 1phx; background: Theme.border_color; }
     Text { text: root.strings.log_path; font-size: 13px * LayoutConstants.font-scale; font-family: Theme.default_font; color: Theme.text_secondary; horizontal-alignment: AppI18n.is-rtl ? right : left; }
     HorizontalLayout {
         spacing: 6px;
-        if (AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; clicked => { root.select_logs_folder(); } }
+        if (AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; outline: true; clicked => { root.select_logs_folder(); } }
         CustomLineEdit { text: root.logs_location; enabled: false; horizontal-stretch: 1; }
-        if (!AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; clicked => { root.select_logs_folder(); } }
+        if (!AppI18n.is-rtl): CustomButton { text: root.strings.select_folder; height: 32px; outline: true; clicked => { root.select_logs_folder(); } }
     }
 
-    Rectangle { height: 1px; background: Theme.border_color; }
+  
 
     // Logs
     Rectangle {
@@ -210,7 +284,7 @@ export component AdvancedSettingsSection inherits VerticalLayout {
         }
     }
 
-    Rectangle { height: 1px; background: Theme.border_color; }
+    Rectangle { height: 1phx; background: Theme.border_color; }
 
     // Behavior
     Rectangle {
@@ -308,7 +382,7 @@ export component InterfaceSettingsSection inherits VerticalLayout {
         }
     }
 
-    Rectangle { height: 1px; background: Theme.border_color; }
+    Rectangle { height: 1phx; background: Theme.border_color; }
 
     Rectangle {
         background: Theme.card_bg; border-radius: 8px; border-width: 1px; border-color: Theme.border_color;

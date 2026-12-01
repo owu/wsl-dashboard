@@ -94,7 +94,7 @@ Angielski, Chiński uproszczony, Chiński tradycyjny, Hindi, Hiszpański, Francu
 ## 🚀 Kluczowe funkcje i użytkowanie
 
 - **Nowoczesny natywny interfejs**: Intuicyjne GUI z obsługą trybu ciemnego/jasnego, płynne animacje i wydajne renderowanie napędzane przez **Skia**.
-- **Integracja z tacą systemową**: Pełne wsparcie tacy systemowej (zużycie pamięci ~10MB), podwójne kliknięcie do pokazania/ukrycia oraz w pełni funkcjonalne menu kontekstowe.
+- **Integracja z tacą systemową**: Pełne wsparcie tacy systemowej, podwójne kliknięcie do pokazania/ukrycia oraz w pełni funkcjonalne menu kontekstowe.
 - **Inteligentne uruchamianie**: Obsługa autostartu, minimalizacji do tacy (cichy start z parametrem `/silent`) oraz automatycznego wyłączania dystrybucji przy zamknięciu.
 - **Harmonogram zadań**: Elastyczne zarządzanie harmonogramem zadań, wspierające automatyczne wykonywanie skryptów i poleceń w instancjach WSL o określonych porach lub interwałach dla zautomatyzowanych operacji.
 - **Kompleksowa kontrola instancji**: Uruchamianie, zatrzymywanie, wymuszanie zatrzymania i wyrejestrowanie jednym kliknięciem. Monitorowanie statusu w czasie rzeczywistym, szczegółowe informacje o użyciu dysku i lokalizacji plików.
@@ -103,7 +103,7 @@ Angielski, Chiński uproszczony, Chiński tradycyjny, Hindi, Hiszpański, Francu
 - **Szybka integracja**: Otwieranie terminala, VS Code lub eksploratora plików jednym kliknięciem, z obsługą niestandardowych katalogów roboczych i skryptów uruchomieniowych.
 - **Instalacja dystrybucji**: Instaluj dystrybucje Linuxa przez Microsoft Store, GitHub, pliki lokalne (RootFS/VHDX) lub lustra online (z automatycznym testem prędkości wyboru najszybszego lustra i wbudowanym asystentem pobierania RootFS).
 - **Globalne bezpieczeństwo**: Mutexy zapewniające bezpieczeństwo jednoczesnych operacji migracji/kopii zapasowych oraz automatyczne czyszczenie pakietów Appx przy usuwaniu.
-- **Ekstremalnie niskie zużycie pamięci**: Wysoce zoptymalizowana efektywność zasobów. Cichy start (taca systemowa) zużywa tylko około **10MB** pamięci. W trybie okienkowym zużycie wynosi około **18MB** (standardowe języki, np. angielski, niemiecki) do **38MB** (duże zestawy znaków, np. CJK) w zależności od złożoności czcionki.
+- **Ekstremalnie niskie zużycie pamięci**: Wysoce zoptymalizowana efektywność zasobów. Cichy start (taca systemowa) zużywa tylko około **12MB** pamięci, a tryb okienkowy około **20MB**.
 - **Zaawansowane zarządzanie siecią**: Bezproblemowe zarządzanie przekierowaniem portów (automatyczne tworzenie reguł zapory sieciowej) oraz globalną konfiguracją proxy HTTP dla zunifikowanego doświadczenia połączenia.
 - **Zarządzanie urządzeniami USB**: Głęboka integracja z `usbipd-win`, umożliwiająca łatwe wiązanie, dołączanie i zarządzanie lokalnymi urządzeniami USB dla wszystkich instancji WSL bezpośrednio z interfejsu pulpitu.
 - **Konfiguracja i logi**: W Ustawieniach zarządzaj katalogiem instalacji, katalogiem i poziomem logów, językiem UI, trybem ciemnym, częstotliwością aktualizacji, autostartem i zachowaniem przy zamknięciu oraz paskiem bocznym.

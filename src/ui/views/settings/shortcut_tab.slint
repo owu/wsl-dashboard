@@ -321,7 +321,7 @@ component DistroDropdown inherits Rectangle {
                 y: 1px;
                 width: parent.width - 2px;
                 height: parent.height - 2px;
-                viewport-height: root.options.length * 32px;
+                content-height: root.options.length * 32px;
                 interactive: true;
 
                 VerticalLayout {
@@ -419,15 +419,15 @@ component DistroDropdown inherits Rectangle {
                 }
             }
 
-            if (flick.viewport-height > self.height - 2px): CustomScrollbar {
+            if (flick.content-height > self.height - 2px): CustomScrollbar {
                 x: AppI18n.is-rtl ? 2px : parent.width - 8px;
                 y: 1px;
                 width: 6px;
                 height: parent.height - 2px;
-                maximum: flick.viewport-height - flick.height;
+                maximum: flick.content-height - flick.height;
                 page_size: flick.height;
-                value: -flick.viewport-y;
-                scroll_to(v) => { flick.viewport-y = -v; }
+                value: -flick.content-y;
+                scroll_to(v) => { flick.content-y = -v; }
             }
         }
     }
@@ -588,7 +588,7 @@ export component ShortcutSettingsSection inherits VerticalLayout {
     VerticalLayout {
         padding-top: 20px;
         padding-bottom: 20px;
-        Rectangle { height: 1px; background: Theme.border_color; }
+        Rectangle { height: 1phx; background: Theme.border_color; }
     }
 
     // ---------------- Distro terminal shortcuts ----------------
@@ -638,6 +638,12 @@ export component ShortcutSettingsSection inherits VerticalLayout {
 
                     for row[i] in root.rows: Rectangle {
                         background: row-hover.has-hover ? root.row_hover_bg : transparent;
+                        // Match the rounded card corners (10px outer radius - 1px border) so the hover
+                        // background does not poke out as square corners on the first / last row
+                        border-top-left-radius: i == 0 ? 9px : 0px;
+                        border-top-right-radius: i == 0 ? 9px : 0px;
+                        border-bottom-left-radius: i == root.rows.length - 1 ? 9px : 0px;
+                        border-bottom-right-radius: i == root.rows.length - 1 ? 9px : 0px;
                         row-hover := TouchArea { }
 
                         VerticalLayout {

@@ -94,7 +94,7 @@ Anglais, Chinois (Simplifié), Chinois (Traditionnel), Hindi, Espagnol, Françai
 ## 🚀 Fonctionnalités Clés & Utilisation
 
 - **Interface Native Moderne** : GUI intuitive, support des modes clair/sombre, animations fluides et rendu haute performance via **Skia**.
-- **Intégration Systray** : Support complet de la réduction en zone de notification (~10 Mo de RAM), double-clic pour basculer et menu contextuel fonctionnel.
+- **Intégration Systray** : Support complet de la réduction en zone de notification, double-clic pour basculer et menu contextuel fonctionnel.
 - **Démarrage Intelligent** : Configurer le dashboard pour démarrer avec Windows, réduit dans le tray (mode silencieux avec `/silent`) et arrêt automatique des distributions en quittant.
 - **Planification de tâches**: Gestion flexible de la planification des tâches, permettant l'exécution automatique de scripts et de commandes dans les instances WSL à des heures ou intervalles spécifiés pour des opérations automatisées.
 - **Contrôle Complet des Instances** : Démarrer, arrêter, terminer et désenregistrer en un clic. Surveillance d'état en temps réel, détails sur l'utilisation disque et l'emplacement des fichiers.
@@ -103,7 +103,7 @@ Anglais, Chinois (Simplifié), Chinois (Traditionnel), Hindi, Espagnol, Françai
 - **Intégration Rapide** : Lancement instantané du Terminal, VS Code ou de l'Explorateur avec répertoires de travail personnalisés et hooks de scripts de démarrage.
 - **Installation de Distribution** : Installez des distributions Linux via Microsoft Store, GitHub, des fichiers locaux (RootFS/VHDX) ou des miroirs en ligne (avec test de vitesse automatique pour choisir le miroir le plus rapide et assistant de téléchargement RootFS intégré).
 - **Sécurité Globale** : Verrous mutex pour des opérations concurrentes sécurisées et nettoyage automatique Appx lors de la suppression.
-- **Usage Mémoire Ultra-bas** : Hautement optimisé. Le démarrage silencieux (tray) utilise seulement **~10 Mo** de RAM. L'usage en mode fenêtre varie selon la complexité des polices : **~18 Mo** pour les langues standards et **~38 Mo** pour les langues à grands jeux de caractères (Chinois, Japonais, Coréen).
+- **Usage Mémoire Ultra-bas** : Hautement optimisé. Le démarrage silencieux (tray) utilise seulement **~12 Mo** de RAM, tandis que le mode fenêtre utilise **~20 Mo**.
 - **Réseaux avancés**: Gestion fluide de la redirection de ports (avec création automatique de règles de pare-feu) et configuration globale du proxy HTTP pour une connectivité unifiée.
 - **Gestion des Périphériques USB**: Intégration complète avec `usbipd-win` pour relier, attacher et gérer sans effort les périphériques USB locaux sur vos instances WSL directement depuis l'interface.
 - **Configuration & journaux** : Gérez depuis les paramètres le répertoire d'installation, le répertoire et le niveau des journaux, la langue, le mode sombre, la fréquence des mises à jour, le démarrage automatique et le comportement à la fermeture, ainsi que la barre latérale.

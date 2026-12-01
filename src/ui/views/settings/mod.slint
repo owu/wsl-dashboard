@@ -60,7 +60,11 @@ export component SettingsView inherits Rectangle {
     in-out property <string> logs_location: "";
     in-out property <int> log_level: 4;
     in-out property <int> log_days: 7;
-    in-out property <int> check_update_interval: 7;
+    in-out property <int> selected_update_channel_index: 0;
+    in-out property <int> selected_update_frequency_index: 1;
+    in property <[string]> channel_options;
+    in property <[string]> update_frequency_stable_options;
+    in property <[string]> update_frequency_beta_options;
     in-out property <bool> system_color: false;
     in-out property <bool> auto_shutdown: false;
     in-out property <bool> tray_autostart: false;
@@ -108,14 +112,9 @@ export component SettingsView inherits Rectangle {
         AppI18n.t("settings.log_retention_options.half_month", [AppI18n.version]),
         AppI18n.t("settings.log_retention_options.one_month", [AppI18n.version])
     ];
-    private property <[string]> check-update-options: [
-        AppI18n.t("settings.update_options.daily", [AppI18n.version]), AppI18n.t("settings.update_options.weekly", [AppI18n.version]),
-        AppI18n.t("settings.update_options.biweekly", [AppI18n.version]), AppI18n.t("settings.update_options.monthly", [AppI18n.version])
-    ];
 
     // Selected Indices
     property <int> selected-log-level-index: get-log-level-index(log_level);
-    property <int> selected-check-update-index: get-check-update-index(check_update_interval);
     property <int> selected-log-days-index: get-log-days-index(log_days);
 
     // Sync back indices to properties
@@ -124,12 +123,6 @@ export component SettingsView inherits Rectangle {
     }
     changed selected-log-level-index => {
         log_level = selected-log-level-index + 1;
-    }
-    changed selected-check-update-index => {
-        if (selected-check-update-index == 0) { check_update_interval = 1; }
-        else if (selected-check-update-index == 1) { check_update_interval = 7; }
-        else if (selected-check-update-index == 2) { check_update_interval = 15; }
-        else if (selected-check-update-index == 3) { check_update_interval = 30; }
     }
     changed selected-log-days-index => {
         if (selected-log-days-index == 0) { log_days = 7; }
@@ -140,13 +133,6 @@ export component SettingsView inherits Rectangle {
     pure function get-log-level-index(level: int) -> int {
         if (level >= 1 && level <= 5) { return level - 1; }
         return 2;
-    }
-    pure function get-check-update-index(interval: int) -> int {
-        if (interval == 1) { return 0; }
-        if (interval == 7) { return 1; }
-        if (interval == 15) { return 2; }
-        if (interval == 30) { return 3; }
-        return 1;
     }
     pure function get-log-days-index(days: int) -> int {
         if (days == 30) { return 2; }
@@ -212,7 +198,7 @@ export component SettingsView inherits Rectangle {
             padding-left: AppI18n.is-rtl ? 16px : 4px;
             padding-right: AppI18n.is-rtl ? 4px : 16px;
             Rectangle {
-                height: 1px;
+                height: 1phx;
                 background: Theme.border_color;
             }
         }
@@ -232,15 +218,18 @@ export component SettingsView inherits Rectangle {
                 height: tab-content.height;
                 clip: true;
                 flickable-general := Flickable {
-                    viewport-height: general-layout.preferred-height; width: parent.width; height: 100%;
+                    content-height: general-layout.preferred-height; width: parent.width; height: 100%;
                     general-layout := VerticalLayout {
-                        padding-left: AppI18n.is-rtl ? 16px : 4px; padding-right: AppI18n.is-rtl ? 4px : 16px; padding-top: 4px; padding-bottom: 4px;
+                        padding-left: AppI18n.is-rtl ? 16px : 4px; padding-right: AppI18n.is-rtl ? 4px : 16px; padding-top: 14px; padding-bottom: 4px;
                         GeneralSettingsSection {
                             strings: root.strings;
                             selected_language_index <=> root.selected_language_index;
-                            selected_check_update_index <=> root.selected-check-update-index;
                             language_options: root.language_options;
-                            check_update_options: root.check-update-options;
+                            selected_update_channel_index <=> root.selected_update_channel_index;
+                            selected_update_frequency_index <=> root.selected_update_frequency_index;
+                            channel_options: root.channel_options;
+                            update_frequency_stable_options: root.update_frequency_stable_options;
+                            update_frequency_beta_options: root.update_frequency_beta_options;
                             show_language_dialog <=> root.show_language_dialog;
                             tray_autostart <=> root.tray_autostart;
                             tray_start_minimized <=> root.tray_start_minimized;
@@ -248,10 +237,10 @@ export component SettingsView inherits Rectangle {
                         }
                     }
                 }
-                if (flickable-general.viewport-height > flickable-general.height): CustomScrollbar {
+                if (flickable-general.content-height > flickable-general.height): CustomScrollbar {
                     x: AppI18n.is-rtl ? 4px : parent.width - 10px; y: 0; width: 8px; height: 100%;
-                    maximum: flickable-general.viewport-height - flickable-general.height; page_size: flickable-general.height;
-                    value: -flickable-general.viewport-y; scroll_to(v) => { flickable-general.viewport-y = -v; }
+                    maximum: flickable-general.content-height - flickable-general.height; page_size: flickable-general.height;
+                    value: -flickable-general.content-y; scroll_to(v) => { flickable-general.content-y = -v; }
                 }
             }
             
@@ -261,9 +250,9 @@ export component SettingsView inherits Rectangle {
                 height: tab-content.height;
                 clip: true;
                 flickable-advanced := Flickable {
-                    viewport-height: advanced-layout.preferred-height; width: parent.width; height: 100%;
+                    content-height: advanced-layout.preferred-height; width: parent.width; height: 100%;
                     advanced-layout := VerticalLayout {
-                        padding-left: AppI18n.is-rtl ? 16px : 4px; padding-right: AppI18n.is-rtl ? 4px : 16px; padding-top: 4px; padding-bottom: 4px;
+                        padding-left: AppI18n.is-rtl ? 16px : 4px; padding-right: AppI18n.is-rtl ? 4px : 16px; padding-top: 14px; padding-bottom: 4px;
                         AdvancedSettingsSection {
                             strings: root.strings;
                             distro_location <=> root.distro_location;
@@ -282,10 +271,10 @@ export component SettingsView inherits Rectangle {
                         }
                     }
                 }
-                if (flickable-advanced.viewport-height > flickable-advanced.height): CustomScrollbar {
+                if (flickable-advanced.content-height > flickable-advanced.height): CustomScrollbar {
                     x: AppI18n.is-rtl ? 4px : parent.width - 10px; y: 0; width: 8px; height: 100%;
-                    maximum: flickable-advanced.viewport-height - flickable-advanced.height; page_size: flickable-advanced.height;
-                    value: -flickable-advanced.viewport-y; scroll_to(v) => { flickable-advanced.viewport-y = -v; }
+                    maximum: flickable-advanced.content-height - flickable-advanced.height; page_size: flickable-advanced.height;
+                    value: -flickable-advanced.content-y; scroll_to(v) => { flickable-advanced.content-y = -v; }
                 }
             }
             
@@ -295,9 +284,9 @@ export component SettingsView inherits Rectangle {
                 height: tab-content.height;
                 clip: true;
                 flickable-interface := Flickable {
-                    viewport-height: interface-layout.preferred-height; width: parent.width; height: 100%;
+                    content-height: interface-layout.preferred-height; width: parent.width; height: 100%;
                     interface-layout := VerticalLayout {
-                        padding-left: AppI18n.is-rtl ? 16px : 4px; padding-right: AppI18n.is-rtl ? 4px : 16px; padding-top: 4px; padding-bottom: 4px;
+                        padding-left: AppI18n.is-rtl ? 16px : 4px; padding-right: AppI18n.is-rtl ? 4px : 16px; padding-top: 14px; padding-bottom: 4px;
                         InterfaceSettingsSection {
                             strings: root.strings;
                             sidebar_add <=> root.sidebar_add;
@@ -316,10 +305,10 @@ export component SettingsView inherits Rectangle {
                         }
                     }
                 }
-                if (flickable-interface.viewport-height > flickable-interface.height): CustomScrollbar {
+                if (flickable-interface.content-height > flickable-interface.height): CustomScrollbar {
                     x: AppI18n.is-rtl ? 4px : parent.width - 10px; y: 0; width: 8px; height: 100%;
-                    maximum: flickable-interface.viewport-height - flickable-interface.height; page_size: flickable-interface.height;
-                    value: -flickable-interface.viewport-y; scroll_to(v) => { flickable-interface.viewport-y = -v; }
+                    maximum: flickable-interface.content-height - flickable-interface.height; page_size: flickable-interface.height;
+                    value: -flickable-interface.content-y; scroll_to(v) => { flickable-interface.content-y = -v; }
                 }
             }
 
@@ -329,7 +318,7 @@ export component SettingsView inherits Rectangle {
                 height: tab-content.height;
                 clip: true;
                 flickable-shortcut := Flickable {
-                    viewport-height: shortcut-layout.preferred-height; width: parent.width; height: 100%;
+                    content-height: shortcut-layout.preferred-height; width: parent.width; height: 100%;
                     shortcut-layout := VerticalLayout {
                         padding-left: AppI18n.is-rtl ? 16px : 4px; padding-right: AppI18n.is-rtl ? 4px : 16px; padding-top: 14px; padding-bottom: 14px;
                         ShortcutSettingsSection {
@@ -350,10 +339,10 @@ export component SettingsView inherits Rectangle {
                         }
                     }
                 }
-                if (flickable-shortcut.viewport-height > flickable-shortcut.height): CustomScrollbar {
+                if (flickable-shortcut.content-height > flickable-shortcut.height): CustomScrollbar {
                     x: AppI18n.is-rtl ? 4px : parent.width - 10px; y: 0; width: 8px; height: 100%;
-                    maximum: flickable-shortcut.viewport-height - flickable-shortcut.height; page_size: flickable-shortcut.height;
-                    value: -flickable-shortcut.viewport-y; scroll_to(v) => { flickable-shortcut.viewport-y = -v; }
+                    maximum: flickable-shortcut.content-height - flickable-shortcut.height; page_size: flickable-shortcut.height;
+                    value: -flickable-shortcut.content-y; scroll_to(v) => { flickable-shortcut.content-y = -v; }
                 }
             }
         }
@@ -385,21 +374,25 @@ export component SettingsView inherits Rectangle {
             
             if (AppI18n.is-rtl && root.active_tab == 0): CustomButton {
                 text: root.strings.stop_wsl; height: 32px;
+                outline: true;
                 clicked => { root.stop-wsl(); }
             }
 
             if (AppI18n.is-rtl && root.active_tab == 0): CustomButton {
                 text: root.strings.wsl_settings; height: 32px;
+                outline: true;
                 clicked => { root.open-wsl-settings(); }
             }
 
             if (!AppI18n.is-rtl && root.active_tab == 0): CustomButton {
                 text: root.strings.wsl_settings; height: 32px;
+                outline: true;
                 clicked => { root.open-wsl-settings(); }
             }
 
             if (!AppI18n.is-rtl && root.active_tab == 0): CustomButton {
                 text: root.strings.stop_wsl; height: 32px;
+                outline: true;
                 clicked => { root.stop-wsl(); }
             }
 

@@ -8,6 +8,7 @@ import {
     MoveDialog,
     MessageDialog,
     CheckUpdateDialog,
+    UpdateDownloadDialog,
     CheckExpiredDialog,
     StoreInstallWarnDialog,
     InformationDialog,
@@ -23,11 +24,12 @@ import {
     PopupImageDialog,
     MessageMailDialog,
     UsbDeviceInfoDialog,
+    SchedulerRepairDialog,
  } from "dialogs.slint";
 import { ProxyHelpDialog } from "./dialogs/proxy_help_dialog.slint";
 import { CheckProxyDialog } from "./dialogs/check_proxy_dialog.slint";
 import { UsbSettingsDialog } from "./dialogs/usb_settings_dialog.slint";
-import { AppInfo, Information, RootFSHelpItem, MessageData, AppI18n, Theme, LayoutConstants, UsbDevice, UsbDeviceDetailInfo } from "../theme.slint";
+import { AppInfo, Information, RootFSHelpItem, MessageData, AppI18n, Theme, LayoutConstants, UsbDevice, UsbDeviceDetailInfo, UpdateStage } from "../theme.slint";
 
 export component ModalManager inherits Rectangle {
     // Controls
@@ -38,9 +40,17 @@ export component ModalManager inherits Rectangle {
     in property <bool> show_move_confirm: false;
     in property <bool> show_message: false;
     in property <bool> show_update: false;
+    in property <bool> show_update_download: false;
+    in property <UpdateStage> update_stage: UpdateStage.Downloading;
+    in property <int> update_progress: 0;
+    in property <string> update_file_name: "";
+    in property <string> update_size_text: "";
+    in property <string> update_speed_text: "";
+    in property <string> update_error_text: "";
     in property <bool> show_install_warn: false;
     in property <bool> show_expire: false;
     in property <bool> show_information: false;
+    in property <bool> show_scheduler_repair: false;
     in-out property <bool> show_settings: false;
     in property <bool> show_rootfs_help: false;
     in property <bool> show_vscode_startup: false;
@@ -117,7 +127,7 @@ export component ModalManager inherits Rectangle {
     in property <string> delete_target_name: "";
     in property <string> export_target_name: "";
     in-out property <string> export_path;
-    in-out property <bool> export_compress: true;
+    in-out property <bool> export_compress: false;
     in property <string> export_error: "";
     in property <string> clone_source_name: "";
     in-out property <string> clone_target_name;
@@ -158,6 +168,7 @@ export component ModalManager inherits Rectangle {
     in-out property <int> network_add_ip_idx: 0;
     in-out property <string> network_add_listen_port: "";
     in-out property <string> network_add_target_port: "";
+    in-out property <string> network_add_notes: "";
     in-out property <bool> network_add_enable_fw: true;
     in property <string> network_add_error: "";
 
@@ -200,6 +211,7 @@ export component ModalManager inherits Rectangle {
     in-out property <bool> compress_enable_sparse: false;
     in-out property <bool> compress_cleanup: true;
     in-out property <bool> compress_backup: true;
+    in-out property <bool> compress_smart: false;
 
     // Callbacks
     callback confirm_delete();
@@ -225,10 +237,16 @@ export component ModalManager inherits Rectangle {
     callback clone_name_changed(string);
     callback download_update();
     callback close_update();
+    callback cancel_update_download();
+    callback retry_update_download();
+    callback open_update_release_page();
+    callback close_update_download();
     callback confirm_install_warn();
     callback cancel_install_warn();
     callback close_expire();
     callback close_information();
+    callback confirm_scheduler_repair();
+    callback cancel_scheduler_repair();
     callback confirm_settings(string, string, string, string, bool, bool, string, bool);
     callback close_settings();
     callback close_rootfs_help();
@@ -238,9 +256,9 @@ export component ModalManager inherits Rectangle {
     callback close_wsl_config();
     callback request_wsl_config_preview();
     callback open_url(string);
-    callback add_network_rule(string, string, string, string, bool);
+    callback add_network_rule(string, string, string, string, bool, string);
     callback check_proxy_connection(string);
-    callback confirm_compress(string, bool, bool, bool, string);
+    callback confirm_compress(string, bool, bool, bool, bool, string);
     callback cancel_compress();
     callback confirm_stop_wsl();
     callback cancel_stop_wsl();
@@ -476,11 +494,38 @@ export component ModalManager inherits Rectangle {
         height: 100%;
         message_content: AppI18n.t("dialog.update_msg", [AppInfo.latest_version, AppInfo.latest_release_date, AppI18n.version]);
         show_cancel: true;
-        download => {
+        download_and_update => {
             root.download_update();
+        }
+        open_release_page => {
+            root.open_update_release_page();
         }
         close => {
             root.close_update();
+        }
+    }
+    if (show_update_download): UpdateDownloadDialog {
+        width: 100%;
+        height: 100%;
+        version_text: AppI18n.t("dialog.update_version_line", [AppInfo.version, AppInfo.latest_version]);
+        file_name: root.update_file_name;
+        stage: root.update_stage;
+        progress: root.update_progress;
+        size_text: root.update_size_text;
+        speed_text: root.update_speed_text;
+        error_text: root.update_error_text;
+        cancel => {
+            root.cancel_update_download();
+        }
+        retry => {
+            root.retry_update_download();
+        }
+        close => {
+            if (root.update_stage == UpdateStage.Failed) {
+                root.close_update_download();
+            } else {
+                root.cancel_update_download();
+            }
         }
     }
     if (show_install_warn): StoreInstallWarnDialog {
@@ -509,6 +554,19 @@ export component ModalManager inherits Rectangle {
         }
         open_path(url) => {
             root.open_url(url);
+        }
+    }
+    if (show_scheduler_repair): SchedulerRepairDialog {
+        width: 100%;
+        height: 100%;
+        title_text: AppI18n.t("dialog.scheduler_repair_title", [AppI18n.version]);
+        message: AppI18n.t("dialog.scheduler_repair_msg1", [AppI18n.version]);
+        message2: AppI18n.t("dialog.scheduler_repair_msg2", [AppI18n.version]);
+        confirm => {
+            root.confirm_scheduler_repair();
+        }
+        cancel => {
+            root.cancel_scheduler_repair();
         }
     }
     if (show_settings): SettingsDialog {
@@ -607,13 +665,14 @@ export component ModalManager inherits Rectangle {
         ip_idx <=> root.network_add_ip_idx;
         listen_port <=> root.network_add_listen_port;
         target_port <=> root.network_add_target_port;
+        notes <=> root.network_add_notes;
         enable_fw <=> root.network_add_enable_fw;
         error_msg: root.network_add_error;
         close => {
             root.show_add_network_rule = false;
         }
-        add(distro, ip, lp, tp, fw) => {
-            root.add_network_rule(distro, ip, lp, tp, fw);
+        add(distro, ip, lp, tp, fw, notes) => {
+            root.add_network_rule(distro, ip, lp, tp, fw, notes);
         }
     }
 
@@ -661,11 +720,12 @@ export component ModalManager inherits Rectangle {
         is_wsl2: root.compress_is_wsl2;
         is_sparse: root.compress_is_sparse;
         enable_sparse <=> root.compress_enable_sparse;
+        smart_compress <=> root.compress_smart;
         open_url(url) => {
             root.open_url(url);
         }
-        confirm(n, c, b, s, u) => {
-            root.confirm_compress(n, c, b, s, u);
+        confirm(n, c, b, s, sc, u) => {
+            root.confirm_compress(n, c, b, s, sc, u);
         }
         cancel => {
             root.cancel_compress();

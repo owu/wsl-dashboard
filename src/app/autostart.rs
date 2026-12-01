@@ -97,9 +97,12 @@ pub fn check_autostart_valid(start_minimized: bool) -> Result<bool, Box<dyn std:
     }
 }
 
-// Automatically repairs the autostart path if the software has been moved (portable mode).
+// Automatically repairs the registry autostart path if the software has been moved (portable mode).
 // - If autostart is enabled, updates the registry with current path (and /silent if start_minimized)
 // - If autostart is disabled, removes the registry entry if it exists
+//
+// The scheduled task action path is repaired separately by `spawn_task_path_repair`,
+// which runs in the background after the main window is shown.
 pub async fn repair_autostart_path(autostart_enabled: bool, start_minimized: bool) {
     // 1. Repair registry autostart
     if autostart_enabled {
@@ -120,61 +123,62 @@ pub async fn repair_autostart_path(autostart_enabled: bool, start_minimized: boo
         info!("System check: Autostart is disabled, ensuring entry is removed...");
         let _ = set_dashboard_autostart(false, false).await;
     }
-
-    // 2. Repair scheduled task /TR path if exe has moved
-    repair_task_scheduler_path().await;
 }
 
-// Checks whether the scheduled task's intermediary script points to the current exe.
-// If the exe has moved (portable install), silently updates the script content (no UAC needed).
-pub async fn repair_task_scheduler_path() {
+// Detects a stale scheduled task action path after startup and asks the user before
+// repairing it. The check applies to every install form: a portable copy can re-point
+// the shared task, so a packaged install must be able to take it back when launched again.
+//
+// Runs on a background thread once the main window is visible, so it never delays startup.
+// The UAC prompt is only raised after the user confirms in the in-app dialog; /silent
+// (logon/tray) starts never prompt at all and defer the repair to a manual launch.
+pub fn spawn_task_path_repair(app_handle: slint::Weak<crate::AppWindow>, is_silent_mode: bool) {
     use crate::network::scheduler;
-    use std::fs;
 
-    // Only act if the task already exists (don't create scripts if user hasn't initialized the task)
-    if !scheduler::check_task_exists() {
-        return;
-    }
+    let _ = std::thread::spawn(move || {
+        // Let the window and its first frame settle before touching the task scheduler.
+        std::thread::sleep(std::time::Duration::from_secs(2));
 
-    let exe_path = match std::env::current_exe() {
-        Ok(p) => p,
-        Err(e) => {
-            warn!("Failed to get current EXE path: {}", e);
+        // Single query: None means the task is missing or unreadable, never create it here.
+        let Some(registered) = scheduler::get_task_registered_exe_path() else {
+            trace!("Scheduled task not found or unreadable, nothing to repair.");
+            return;
+        };
+
+        let current = match std::env::current_exe() {
+            Ok(path) => path,
+            Err(e) => {
+                warn!("Failed to get current EXE path: {}", e);
+                return;
+            }
+        };
+
+        if scheduler::paths_equal(&registered, &current) {
+            trace!("Scheduled task action is up-to-date, no repair needed.");
             return;
         }
-    };
 
-    let exe_str = exe_path.to_string_lossy();
-    let script_path = scheduler::get_script_path();
-
-    if !script_path.exists() {
-        info!("Task script missing, recreating...");
-        if let Err(e) = scheduler::ensure_task_script_exists() {
-            warn!("Failed to recreate task script: {}", e);
-        }
-        return;
-    }
-
-    // Read existing script to check if path is correct
-    let content = match fs::read_to_string(&script_path) {
-        Ok(c) => c,
-        Err(e) => {
-            warn!("Failed to read task script: {}", e);
+        if is_silent_mode {
+            warn!(
+                "Scheduled task points to {} but this is a silent start; deferring repair to a manual launch.",
+                registered.display()
+            );
             return;
         }
-    };
 
-    // Check if the current exe path is already in the script
-    // Simple containment check for the path string
-    if content.contains(&format!("$exePath = \"{}\"", exe_str)) {
-        trace!("Scheduled task script is up-to-date, no repair needed.");
-        return;
-    }
+        let old_path = registered.to_string_lossy().to_string();
+        info!(
+            "Scheduled task points to {}. Asking the user before re-registering it...",
+            old_path
+        );
 
-    info!("Scheduled task script is stale (exe has moved). Updating script content silently...");
-    if let Err(e) = scheduler::ensure_task_script_exists() {
-        warn!("Failed to update task script: {}", e);
-    } else {
-        info!("Scheduled task script updated successfully.");
-    }
+        let shown = slint::invoke_from_event_loop(move || {
+            if let Some(app) = app_handle.upgrade() {
+                app.set_show_scheduler_repair_dialog(true);
+            }
+        });
+        if shown.is_err() {
+            warn!("Event loop is not running, unable to ask about the scheduled task repair.");
+        }
+    });
 }

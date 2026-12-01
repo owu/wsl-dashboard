@@ -152,25 +152,26 @@ pub fn spawn_wakeup_listener(app_handle: slint::Weak<AppWindow>) {
     });
 }
 
+// Read the current window visibility once, without waiting.
+pub async fn is_window_visible_now(app_handle: &slint::Weak<crate::AppWindow>) -> bool {
+    let ah = app_handle.clone();
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    // Safely read window visibility on the Slint UI thread
+    let _ = slint::invoke_from_event_loop(move || {
+        let visible = if let Some(app) = ah.upgrade() {
+            app.get_is_window_visible()
+        } else {
+            false
+        };
+        let _ = tx.send(visible);
+    });
+    rx.await.unwrap_or(false)
+}
+
 // Block until the main window becomes visible
 pub async fn wait_for_window_visible(app_handle: &slint::Weak<crate::AppWindow>) {
     loop {
-        let is_visible = {
-            let ah = app_handle.clone();
-            let (tx, rx) = tokio::sync::oneshot::channel();
-            // Safely read window visibility on the Slint UI thread
-            let _ = slint::invoke_from_event_loop(move || {
-                let visible = if let Some(app) = ah.upgrade() {
-                    app.get_is_window_visible()
-                } else {
-                    false
-                };
-                let _ = tx.send(visible);
-            });
-            rx.await.unwrap_or(false)
-        };
-        
-        if is_visible {
+        if is_window_visible_now(app_handle).await {
             break; // Window is visible, proceed immediately
         }
         // Window not visible, sleep 500ms before retrying (negligible overhead)

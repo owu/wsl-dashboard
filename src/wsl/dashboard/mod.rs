@@ -119,6 +119,14 @@ impl WslDashboard {
                 let mut distros_lock = self.distros.lock().await;
                 let old_distros = distros_lock.clone();
                 *distros_lock = distros.clone();
+
+                // Keep-alive bookkeeping: drop sessions whose distro is no longer running.
+                let running: Vec<String> = distros
+                    .iter()
+                    .filter(|d| matches!(d.status, WslStatus::Running))
+                    .map(|d| d.name.clone())
+                    .collect();
+                crate::wsl::ops::keepalive::retain_running(&running);
                 
                 let mut has_changes = false;
                 if old_distros.len() != distros.len() {

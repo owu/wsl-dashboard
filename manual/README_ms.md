@@ -94,7 +94,7 @@ Bahasa Inggeris, Bahasa Cina Ringkas, Bahasa Cina Tradisional, Bahasa Hindi, Bah
 ## 🚀 Ciri Utama & Penggunaan
 
 - **Antaramuka Natif Moden**: GUI intuitif dengan sokongan mod gelap/terang, animasi lancar dan rendering berprestasi tinggi yang dikuasakan oleh **Skia**.
-- **Integrasi Dulang Sistem**: Sokongan dulang penuh (~10MB penggunaan memori), dwi-klik untuk tunjuk/sembunyi dan menu klik kanan yang berfungsi sepenuhnya.
+- **Integrasi Dulang Sistem**: Sokongan dulang penuh, dwi-klik untuk tunjuk/sembunyi dan menu klik kanan yang berfungsi sepenuhnya.
 - **Permulaan Pintar**: Sokongan auto-mula, minimasi ke dulang (permulaan senyap dengan parameter `/silent`) dan penutupan automatik distro semasa keluar.
 - **Penjadualan Tugas**: Pengurusan penjadualan tugas yang fleksibel, menyokong pelaksanaan automatik skrip dan arahan dalam instans WSL pada masa atau selang tertentu untuk operasi automatik.
 - **Kawalan Instans Menyeluruh**: Mula, hentikan, paksa henti dan nyahdaftar dengan satu klik. Pemantauan status masa nyata, butiran penggunaan cakera dan lokasi fail.
@@ -103,7 +103,7 @@ Bahasa Inggeris, Bahasa Cina Ringkas, Bahasa Cina Tradisional, Bahasa Hindi, Bah
 - **Integrasi Pantas**: Buka terminal, VS Code atau pengurus fail dengan satu klik, sokong direktori kerja tersuai dan skrip cangkuk pelancaran.
 - **Pemasangan Distro**: Pasang distribusi Linux melalui Microsoft Store, GitHub, fail tempatan (RootFS/VHDX) atau cermin dalam talian (dengan ujian kelajuan automatik untuk memilih cermin terpantas dan alat bantu muat turun RootFS terbina dalam).
 - **Keselamatan Global**: Mutex untuk keselamatan operasi migrasi/backup serentak dan pembersihan pakej Appx automatik semasa pembuangan.
-- **Penggunaan Memori Sangat Rendah**: Kecekapan sumber yang dioptimumkan tinggi. Permulaan senyap (dulang sistem) hanya menggunakan kira-kira **10MB** memori. Dalam mod tetingkap, penggunaan adalah kira-kira **18MB** (bahasa standard seperti Inggeris, Jerman, dll.) hingga **38MB** (set aksara besar seperti CJK) bergantung pada kerumitan fon.
+- **Penggunaan Memori Sangat Rendah**: Kecekapan sumber yang dioptimumkan tinggi. Permulaan senyap (dulang sistem) hanya menggunakan kira-kira **12MB** memori, manakala dalam mod tetingkap kira-kira **20MB**.
 - **Pengurusan Rangkaian Lanjutan**: Pengurusan pengalihan port yang lancar (penciptaan peraturan dinding api automatik) dan konfigurasi proksi HTTP global untuk pengalaman penyambungan yang bersatu.
 - **Pengurusan Peranti USB**: Integrasi mendalam dengan `usbipd-win`, membolehkan pengikatan, penyambungan dan pengurusan peranti USB tempatan dengan mudah untuk semua instans WSL terus dari UI papan pemuka.
 - **Konfigurasi dan log**: Urus folder pemasangan lalai, folder dan tahap log, bahasa UI, mod gelap, kekerapan semakan kemas kini, autostart dan tingkah laku penutupan, serta bar sisi melalui Tetapan.

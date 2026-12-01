@@ -2,6 +2,7 @@ param (
     [Parameter(Mandatory = $true)] [string]$OutputDir,
     [Parameter(Mandatory = $false)] [string]$GitHubRepo = "owu/wsl-dashboard",
     [Parameter(Mandatory = $false)] [string]$DownloadUrl = "https://www.wslui.com/download/",
+    [Parameter(Mandatory = $false)] [string]$InstallerUrl = "https://cdn2.wslui.com/releases/download/v{version}/WSLDashboard.{version}.Setup.{arch}.exe",
     [Parameter(Mandatory = $false)] [string]$Token = ""
 )
 
@@ -78,6 +79,7 @@ $JsonData = [ordered]@{
         version      = $Version
         release_date = $ReleaseDate
         download_url = $DownloadUrl
+        installer    = $InstallerUrl
         assets       = $Assets
     }
 }
@@ -104,6 +106,23 @@ $VersionFilePath = Join-Path $ApiPath "version"
 [System.IO.File]::WriteAllText($VersionFilePath, $VersionJsonString, $Utf8NoBom)
 Write-Host "[OK] Generated JSON at: $VersionFilePath"
 Write-Host "[INFO] JSON Content: $VersionJsonString"
+
+# 7. Generate 'beta' JSON file (same as 'latest' but without the assets field)
+$BetaData = [ordered]@{
+    err  = 0
+    msg  = "success"
+    data = [ordered]@{
+        version      = $Version
+        release_date = $ReleaseDate
+        download_url = $DownloadUrl
+        installer    = $InstallerUrl
+    }
+}
+$BetaJsonString = $BetaData | ConvertTo-Json -Depth 10 -Compress
+$BetaFilePath = Join-Path $ApiPath "beta"
+[System.IO.File]::WriteAllText($BetaFilePath, $BetaJsonString, $Utf8NoBom)
+Write-Host "[OK] Generated JSON at: $BetaFilePath"
+Write-Host "[INFO] JSON Content: $BetaJsonString"
 
 Write-Host "`n--------------------------------------------------"
 Write-Host "[SUCCESS] Push Update Preparation Complete"

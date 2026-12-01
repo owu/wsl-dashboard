@@ -1,0 +1,186 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 owu <wqh@live.com>
+// SPDX-License-Identifier: GPL-3.0-only
+
+import { Theme, AppI18n, LayoutConstants, UpdateStage } from "../../theme.slint";
+import { CustomButton } from "../form_widgets.slint";
+
+export component UpdateDownloadDialog inherits Rectangle {
+    in property <string> version_text: "";
+    in property <string> file_name: "";
+    in property <UpdateStage> stage: UpdateStage.Downloading;
+    in property <int> progress: 0;
+    in property <string> size_text: "";
+    in property <string> speed_text: "";
+    in property <string> error_text: "";
+
+    callback cancel();
+    callback retry();
+    callback close();
+
+    property <bool> is_downloading: root.stage == UpdateStage.Downloading;
+    property <bool> is_verifying: root.stage == UpdateStage.Verifying;
+    property <bool> is_installing: root.stage == UpdateStage.Installing;
+    property <bool> is_failed: root.stage == UpdateStage.Failed;
+    property <bool> close_enabled: root.is_downloading || root.is_failed;
+    property <string> status_text:
+        root.is_downloading ? AppI18n.t("dialog.update_downloading", []) :
+        root.is_verifying ? AppI18n.t("dialog.update_verifying", []) :
+        root.is_installing ? AppI18n.t("dialog.update_installing", []) : "";
+
+    background: #00000080;
+    // Block clicks on the mask; do not close on click.
+    TouchArea { }
+
+    Rectangle {
+        width: 440px;
+        height: layout.preferred-height;
+        background: Theme.card_bg;
+        border-radius: 8px;
+        border-width: 1px;
+        border-color: Theme.border_color;
+        drop-shadow-blur: 16px;
+        drop-shadow-color: #00000040;
+
+        layout := VerticalLayout {
+            padding: 24px;
+            spacing: 8px;
+
+            // Header: title + close button
+            Rectangle {
+                height: 24px;
+                Text {
+                    x: AppI18n.is-rtl ? 32px : 0;
+                    width: parent.width - 32px;
+                    text: AppI18n.t("dialog.update_download_title", [AppI18n.version]);
+                    font-size: 18px * LayoutConstants.font-scale;
+                    font-family: Theme.default_font;
+                    font-weight: 500;
+                    color: Theme.text_primary;
+                    horizontal-alignment: AppI18n.is-rtl ? right : left;
+                    vertical-alignment: center;
+                }
+                TouchArea {
+                    x: AppI18n.is-rtl ? 0 : parent.width - self.width;
+                    width: 24px;
+                    height: 24px;
+                    enabled: root.close_enabled;
+                    clicked => { root.close(); }
+                    Rectangle {
+                        opacity: root.close_enabled ? 1.0 : 0.4;
+                        background: parent.has-hover && root.close_enabled ? Theme.hover_bg : transparent;
+                        border-radius: 4px;
+                        Text {
+                            text: "\u{E8BB}";
+                            font-family: Theme.icon_font;
+                            font-size: 14px;
+                            color: Theme.text_primary;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+            }
+
+            // Divider
+            Rectangle {
+                height: 1px;
+                background: Theme.border_color;
+            }
+
+            // Version and file name
+            Text {
+                text: root.version_text;
+                font-size: 13px * LayoutConstants.font-scale;
+                font-family: Theme.default_font;
+                color: Theme.text_secondary;
+                wrap: word-wrap;
+                horizontal-alignment: AppI18n.is-rtl ? right : left;
+            }
+            Text {
+                text: AppI18n.t("dialog.update_file_line", [root.file_name, AppI18n.version]);
+                font-size: 13px * LayoutConstants.font-scale;
+                font-family: Theme.default_font;
+                color: Theme.text_secondary;
+                overflow: elide;
+                horizontal-alignment: AppI18n.is-rtl ? right : left;
+            }
+
+            // Progress area: downloading and verifying
+            if (root.is_downloading || root.is_verifying): VerticalLayout {
+                spacing: 6px;
+
+                HorizontalLayout {
+                    spacing: 8px;
+                    cross-axis-alignment: center;
+
+                    Rectangle {
+                        height: 6px;
+                        horizontal-stretch: 1;
+                        border-radius: 3px;
+                        background: Theme.input_bg;
+
+                        Rectangle {
+                            x: AppI18n.is-rtl ? parent.width - self.width : 0;
+                            width: parent.width * (root.progress / 100.0);
+                            height: parent.height;
+                            border-radius: 3px;
+                            background: #66a4d9;
+                            animate width { duration: 150ms; }
+                        }
+                    }
+
+                    Text {
+                        text: root.progress + "%";
+                        font-size: 13px * LayoutConstants.font-scale;
+                        font-family: Theme.default_font;
+                        color: Theme.text_secondary;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+
+            // Stage status (downloaded size and speed are appended while downloading)
+            if (root.status_text != ""): Text {
+                text: root.is_downloading
+                    ? root.status_text + " " + root.size_text + " · " + root.speed_text
+                    : (root.is_verifying ? root.status_text + " " + root.size_text : root.status_text);
+                font-size: 13px * LayoutConstants.font-scale;
+                font-family: Theme.default_font;
+                font-weight: 400;
+                color: Theme.text_secondary;
+                wrap: word-wrap;
+                horizontal-alignment: AppI18n.is-rtl ? right : left;
+            }
+
+            // Error (failure state)
+            if (root.is_failed): Text {
+                text: root.error_text;
+                font-size: 13px * LayoutConstants.font-scale;
+                font-family: Theme.default_font;
+                font-weight: 400;
+                color: #FF4D4F;
+                wrap: word-wrap;
+                horizontal-alignment: AppI18n.is-rtl ? right : left;
+            }
+
+            // Footer
+            HorizontalLayout {
+                alignment: AppI18n.is-rtl ? start : end;
+                spacing: 12px;
+
+                if (root.is_downloading): CustomButton {
+                    text: AppI18n.t("dialog.update_cancel", [AppI18n.version]);
+                    width: 80px;
+                    clicked => { root.cancel(); }
+                }
+
+                if (root.is_failed): CustomButton {
+                    text: AppI18n.t("dialog.update_retry", [AppI18n.version]);
+                    width: 80px;
+                    primary: true;
+                    clicked => { root.retry(); }
+                }
+            }
+        }
+    }
+}

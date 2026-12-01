@@ -115,6 +115,7 @@ export component CloneDialog inherits Rectangle {
                         }
                         CustomButton {
                             text: AppI18n.t("settings.select_folder", [AppI18n.version]);
+                            outline: true;
                             height: 32px;
                             enabled: root.enabled;
                             clicked => { root.browse(); }

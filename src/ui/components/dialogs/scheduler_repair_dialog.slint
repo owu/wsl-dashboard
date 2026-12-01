@@ -1,0 +1,108 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 owu <wqh@live.com>
+// SPDX-License-Identifier: GPL-3.0-only
+
+import { Theme, AppI18n, LayoutConstants } from "../../theme.slint";
+import { CustomButton } from "../form_widgets.slint";
+
+// Shown before re-registering the scheduled task, so the UAC prompt that follows
+// always comes with an explanation of why it is needed.
+export component SchedulerRepairDialog inherits Rectangle {
+    in property <string> title_text;
+    in property <string> message;
+    in property <string> message2;
+    callback confirm;
+    callback cancel;
+
+    // Background mask
+    background: #00000080;
+    TouchArea {
+        clicked => { root.cancel(); }
+    }
+
+    // Dialog Box
+    Rectangle {
+        width: 480px;
+        height: layout.preferred-height;
+        background: Theme.card_bg;
+        border-radius: 8px;
+        border-width: 1px;
+        border-color: Theme.border_color;
+        drop-shadow-blur: 16px;
+        drop-shadow-color: #00000040;
+        TouchArea { /* prevent click through */ }
+
+        layout := VerticalLayout {
+            padding: 24px;
+            spacing: 12px;
+
+            // Header: title + close button
+            Rectangle {
+                height: 24px;
+                Text {
+                    x: AppI18n.is-rtl ? 32px : 0;
+                    width: parent.width - 32px;
+                    text: root.title_text;
+                    font-size: 18px * LayoutConstants.font-scale;
+                    font-family: Theme.default_font;
+                    font-weight: 500;
+                    color: Theme.text_primary;
+                    horizontal-alignment: AppI18n.is-rtl ? right : left;
+                    vertical-alignment: center;
+                }
+                TouchArea {
+                    x: AppI18n.is-rtl ? 0 : parent.width - self.width;
+                    width: 24px;
+                    height: 24px;
+                    clicked => { root.cancel(); }
+                    Rectangle {
+                        background: parent.has-hover ? Theme.hover_bg : transparent;
+                        border-radius: 4px;
+                        Text {
+                            text: "\u{E8BB}";
+                            font-family: Theme.icon_font;
+                            font-size: 14px;
+                            color: Theme.text_primary;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+            }
+
+            // Divider
+            Rectangle {
+                height: 1px;
+                background: Theme.border_color;
+            }
+
+            // Explanation (one wrapped node per line, keeps the layout stable)
+            Text {
+                text: root.message;
+                font-size: 13px * LayoutConstants.font-scale;
+                font-family: Theme.default_font;
+                color: Theme.text_primary;
+                wrap: word-wrap;
+                horizontal-alignment: AppI18n.is-rtl ? right : left;
+            }
+            Text {
+                text: root.message2;
+                font-size: 13px * LayoutConstants.font-scale;
+                font-family: Theme.default_font;
+                color: Theme.text_secondary;
+                wrap: word-wrap;
+                horizontal-alignment: AppI18n.is-rtl ? right : left;
+            }
+
+            // Footer: confirm button with elevation shield
+            HorizontalLayout {
+                alignment: AppI18n.is-rtl ? start : end;
+                CustomButton {
+                    text: AppI18n.t("dialog.scheduler_repair_confirm", [AppI18n.version]);
+                    primary: true;
+                    show_shield: true;
+                    clicked => { root.confirm(); }
+                }
+            }
+        }
+    }
+}

@@ -94,7 +94,7 @@ README I18N :  [English](../README.md) | [简体中文](./README_zh_CN.md) | [�
 ## 🚀 Temel Özellikler ve Kullanım
 
 - **Modern Yerel UI**: Sezgisel GUI, koyu/açık mod desteği, akıcı animasyonlar ve **Skia** ile güçlendirilmiş yüksek performanslı işleme.
-- **Sistem Tepsisi Entegrasyonu**: Tepsi simgesi haline gelme desteği (~10MB RAM kullanımı), gizle/göster için çift tıklama ve işlevsel sağ tık menüsü.
+- **Sistem Tepsisi Entegrasyonu**: Tepsi simgesi haline gelme desteği, gizle/göster için çift tıklama ve işlevsel sağ tık menüsü.
 - **Akıllı Başlangıç**: Panoyu Windows ile başlayacak, tepside başlayacak (`/silent` seçeneği ile sessiz mod) ve çıkışta dağıtımları otomatik kapatacak şekilde yapılandırın.
 - **Görev Zamanlama**: Esnek görev zamanlama yönetimi, WSL örneklerinde belirtilen zamanlarda veya aralıklarla betiklerin ve komutların otomatik olarak yürütülmesini destekler.
 - **Kapsamlı Örnek Kontrolü**: Tek tıkla başlatma, durdurma, sonlandırma ve kaydını silme. Gerçek zamanlı durum izleme, disk kullanımı ve dosya konumu hakkında detaylı bilgiler.
@@ -103,7 +103,7 @@ README I18N :  [English](../README.md) | [简体中文](./README_zh_CN.md) | [�
 - **Hızlı Entegrasyon**: Özelleştirilebilir çalışma dizinleri ve başlangıç betiği kancaları ile Terminal, VS Code veya Dosya Gezgini'ni anında başlatın.
 - **Dağıtım Kurulumu**: Microsoft Store, GitHub, yerel dosyalar (RootFS/VHDX) veya çevrimiçi depolar aracılığıyla Linux dağıtımlarını yükleyin (en hızlı depoyu seçen otomatik hız testi ve yerleşik RootFS indirme yardımcısı ile).
 - **Küresel Güvenlik**: Güvenli eşzamanlı taşıma/yedekleme işlemleri için mutex kilitleri ve kaldırma sırasında otomatik Appx temizliği.
-- **Süper Düşük Bellek Kullanımı**: Verimlilik için yüksek düzeyde optimize edilmiştir. Sessiz başlangıç (tepsi) yalnızca **~10MB** RAM kullanır. Pencere modu kullanımı yazı tipi karmaşıklığına göre değişir: Standart diller için **~18MB** ve büyük karakter setli diller (Çince, Japonca, Korece) için **~38MB**.
+- **Süper Düşük Bellek Kullanımı**: Verimlilik için yüksek düzeyde optimize edilmiştir. Sessiz başlangıç (tepsi) yalnızca **~12MB** RAM kullanır, pencere modunda ise **~20MB**.
 - **Gelişmiş Ağ**: Kesintisiz bağlantı noktası yönlendirme yönetimi (otomatik güvenlik duvarı kuralı oluşturma ile) ve birleşik bağlantı için küresel HTTP proxy yapılandırması.
 - **USB Cihaz Yönetimi**: Tüm WSL örneklerinizde yerel USB cihazlarını doğrudan kontrol panelinden zahmetsizce bağlamak, eklemek ve yönetmek için `usbipd-win` ile tam entegrasyon.
 - **Yapılandırma ve günlükler**: Ayarlar'dan varsayılan kurulum dizinini, günlük dizini ve düzeyini, arayüz dilini, koyu modu, güncelleme sıklığını, otomatik başlatmayı ve kapatma davranışını yönetin; kenar çubuğunu özelleştirin.

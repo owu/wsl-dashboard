@@ -8,6 +8,7 @@ export component CompressDialog inherits Rectangle {
     in property <string> distro_name;
     in-out property <bool> cleanup: true;
     in-out property <bool> backup: true;
+    in-out property <bool> smart_compress: false;
     in property <bool> is_wsl2: true;
     in property <bool> is_sparse: false;
     in-out property <bool> enable_sparse: false;
@@ -18,7 +19,7 @@ export component CompressDialog inherits Rectangle {
     in property <string> script_url: "";
     in property <string> source_url: "";
     
-    callback confirm(string, bool, bool, bool, string);
+    callback confirm(string, bool, bool, bool, bool, string);
     callback cancel();
     callback open_url(string);
 
@@ -236,7 +237,26 @@ export component CompressDialog inherits Rectangle {
                     }
                 }
 
-                // 4. Sparse VHD Checkbox
+                // 4. Smart Compression Checkbox
+                VerticalLayout {
+                    spacing: 4px;
+
+                    CustomCheckBox {
+                        text: AppI18n.t("dialog.compress_smart", [AppI18n.version]);
+                        checked <=> root.smart_compress;
+                    }
+
+                    Text {
+                        text: AppI18n.t("dialog.compress_smart_desc", [AppI18n.version]);
+                        font-family: Theme.default_font;
+                        font-size: 11px * LayoutConstants.font-scale;
+                        color: Theme.text_secondary;
+                        wrap: word-wrap;
+                        horizontal-alignment: AppI18n.is-rtl ? right : left;
+                    }
+                }
+
+                // 5. Sparse VHD Checkbox
                 CustomCheckBox {
                     text: AppI18n.t("dialog.enable_sparse", [AppI18n.version]);
                     checked <=> root.enable_sparse;
@@ -253,7 +273,7 @@ export component CompressDialog inherits Rectangle {
                     enabled: root.backup && root.space_sufficient;
                     show_shield: true;
                     clicked => {
-                        root.confirm(root.distro_name, root.cleanup, root.backup, root.enable_sparse, root.script_url);
+                        root.confirm(root.distro_name, root.cleanup, root.backup, root.enable_sparse, root.smart_compress, root.script_url);
                     }
                 }
             }

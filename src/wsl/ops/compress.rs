@@ -207,6 +207,7 @@ pub async fn compress_vhdx<F>(
     cleanup_first: bool, 
     backup_first: bool, 
     enable_sparse_flag: bool,
+    smart_compress: bool,
     compress_script_url: &str,
     local_cleanup_script: &str,
     backup_dir: &str,
@@ -348,7 +349,8 @@ where F: Fn(&str) {
 
         // Smart fallback logic:
         // If Tier 1 succeeded and freed more than 100MB, consider the result satisfactory and finish.
-        if opt_result.success && saved_opt > 100 * 1024 * 1024 {
+        // When smart compression is disabled, Tier 1 is always the final attempt (no unregister/re-import).
+        if opt_result.success && (saved_opt > 100 * 1024 * 1024 || !smart_compress) {
             let saved_gb = saved_opt as f64 / (1024.0 * 1024.0 * 1024.0);
             info!("Compression finished via Optimize-VHD (Tier 1). Saved: {:.2} GB", saved_gb);
             
@@ -365,6 +367,24 @@ where F: Fn(&str) {
     }
 
     // --- Tier 2: Re-Import from the existing tar ---
+    // Only performed when smart compression is enabled by the user.
+    if !smart_compress {
+        if !backup_first {
+            info!("User did not request to keep backup, removing tar file.");
+            let _ = fs::remove_file(&tar_path);
+        }
+        let err = if vhdx_path.is_empty() {
+            "Smart compression is required to compress this distro (VHDX not found)".to_string()
+        } else {
+            format!(
+                "Fast compaction (Optimize-VHD) failed and smart compression is disabled: {}",
+                opt_result.error.unwrap_or_else(|| "Unknown error".to_string())
+            )
+        };
+        warn!("{}", err);
+        return WslCommandResult::error(String::new(), err);
+    }
+
     if opt_result.success {
         info!("Tier 1 saved only {:.2} MB. Falling back to Tier 2 for thorough compression.", 
             saved_opt as f64 / (1024.0 * 1024.0));

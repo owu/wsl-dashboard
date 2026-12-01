@@ -156,6 +156,7 @@ async fn move_wsl1(
         temp_file_str.clone(),
         source_name.to_string(),
         "operation.moving_wsl1_step1".into(),
+        Vec::new(),
         stop_signal.clone()
     );
 

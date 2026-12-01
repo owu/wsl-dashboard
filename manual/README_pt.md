@@ -94,7 +94,7 @@ Inglês, Chinês, Chinês, Hindi, Espanhol, Francês, Arabic, Bengali, Portuguê
 ## 🚀 Funcionalidades Principais e Utilização
 
 - **Interface Nativa Moderna**: GUI intuitiva com suporte para modo escuro/claro, animações suaves e renderização de alto desempenho via **Skia**.
-- **Integração com a Área de Notificação**: Suporte total para minimizar para a bandeja (~10MB de RAM), duplo clique para alternar e um menu de contexto funcional.
+- **Integração com a Área de Notificação**: Suporte total para minimizar para a bandeja, duplo clique para alternar e um menu de contexto funcional.
 - **Arranque Inteligente**: Configuração do painel para iniciar com o Windows, minimizar para a bandeja (modo silencioso com `/silent`) e encerramento automático das distribuições ao sair.
 - **Agendamento de tarefas**: Gestão flexível de agendamento de tarefas, permitindo a execução automática de scripts e comandos em instâncias WSL em horários ou intervalos especificados para operações automatizadas.
 - **Controlo Completo de Instâncias**: Iniciar, parar, terminar e desregistar num clique. Monitorização do estado em tempo real e informações detalhadas sobre utilização de disco e localização de ficheiros.
@@ -103,7 +103,7 @@ Inglês, Chinês, Chinês, Hindi, Espanhol, Francês, Arabic, Bengali, Portuguê
 - **Integração Rápida**: Lançamento instantâneo do Terminal, VS Code ou Explorador de Ficheiros com diretórios de trabalho personalizáveis e ganchos de script de arranque.
 - **Instalação de Distribuição**: Instale distribuições Linux através da Microsoft Store, GitHub, ficheiros locais (RootFS/VHDX) ou espelhos online (com teste de velocidade automático para escolher o espelho mais rápido e assistente de transferência de RootFS integrado).
 - **Segurança Global**: Bloqueios mutex para operações seguras de migração/backup concorrentes e limpeza automática de Appx ao remover.
-- **Pegada de Memória Ultra Baixa**: Altamente otimizado para eficiência. O arranque silencioso (tray) utiliza apenas **~10MB** de RAM. O uso em modo janela varia conforme a complexidade do tipo de letra: **~18MB** para idiomas padrão e **~38MB** para idiomas com grandes conjuntos de caracteres (Chinês, Japonês, Coreano).
+- **Pegada de Memória Ultra Baixa**: Altamente otimizado para eficiência. O arranque silencioso (tray) utiliza apenas **~12MB** de RAM, enquanto o modo janela utiliza **~20MB**.
 - **Redes avançadas**: Gerenciamento contínuo de encaminhamento de portas (com criação automática de regras de firewall) e configuração global de proxy HTTP para conectividade unificada.
 - **Gerenciamento de Dispositivos USB**: Integração total com `usbipd-win` para uma vinculação, anexação e gerenciamento fáceis de dispositivos USB locais em suas instâncias do WSL, diretamente da interface do painel.
 - **Configuração e logs**: Gerencie nas Configurações o diretório de instalação, o diretório e nível de logs, o idioma, o modo escuro, a frequência de atualização, a inicialização automática e o comportamento ao fechar, além da barra lateral.

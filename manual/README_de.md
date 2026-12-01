@@ -94,7 +94,7 @@ Englisch, Chinesisch (Vereinfacht), Chinesisch (Traditionell), Hindi, Spanisch, 
 ## 🚀 Hauptmerkmale & Nutzung
 
 - **Moderne native UI**: Intuitive Benutzeroberfläche mit Unterstützung für Hell-/Dunkelmodus, flüssigen Animationen und leistungsstarkem Rendering durch **Skia**.
-- **System-Tray-Integration**: Volle Unterstützung für die Minimierung in den Infobereich (~10MB RAM-Verbrauch), Doppelklick zum Umschalten und ein funktionales Kontextmenü.
+- **System-Tray-Integration**: Volle Unterstützung für die Minimierung in den Infobereich, Doppelklick zum Umschalten und ein funktionales Kontextmenü.
 - **Intelligenter Autostart**: Dashboard mit Windows starten, minimiert im Tray (Silent-Modus mit `/silent`) und automatisches Herunterfahren der Distributionen beim Beenden.
 - **Aufgabenplanung**: Flexible Aufgabenplanung, die die automatische Ausführung von Skripten und Befehlen in WSL-Instanzen zu bestimmten Zeiten oder in Intervallen für automatisierte Abläufe unterstützt.
 - **Umfassende Instanzverwaltung**: Ein-Klick-Start, Stopp, Beenden und Deregistrieren. Echtzeit-Statusüberwachung und detaillierte Einblicke in Speichernutzung und Dateipfade.
@@ -103,7 +103,7 @@ Englisch, Chinesisch (Vereinfacht), Chinesisch (Traditionell), Hindi, Spanisch, 
 - **Schnelle Integration**: Sofortiger Start von Terminal, VS Code oder Datei-Explorer mit anpassbaren Arbeitsverzeichnissen und Startup-Skript-Hooks.
 - **Distribution-Installation**: Installieren Sie Linux-Distributionen über Microsoft Store, GitHub, lokale Dateien (RootFS/VHDX) oder Online-Spiegel (mit automatischem Geschwindigkeitstest zur Auswahl des schnellsten Spiegels und integriertem RootFS-Download-Assistenten).
 - **Globale Sicherheit**: Mutex-Sperren für sichere gleichzeitige Migrations-/Backup-Vorgänge und automatische Appx-Bereinigung beim Entfernen.
-- **Ultra-niedriger Speicherverbrauch**: Hochgradig auf Effizienz optimiert. Silent-Start (System Tray) verbraucht nur **~10MB** RAM. Der Verbrauch im Fenstermodus variiert nach Schriftkomplexität: **~18MB** für Standardsprachen (Englisch, Deutsch, Spanisch usw.) und **~38MB** für Sprachen mit großen Zeichensätzen (Chinesisch, Japanisch, Koreanisch).
+- **Ultra-niedriger Speicherverbrauch**: Hochgradig auf Effizienz optimiert. Silent-Start (System Tray) verbraucht nur **~12MB** RAM, im Fenstermodus **~20MB**.
 - **Erweiterte Netzwerke**: Nahtlose Verwaltung der Portweiterleitung (mit automatischer Erstellung von Firewall-Regeln) und globale HTTP-Proxy-Konfiguration für einheitliche Konnektivität.
 - **USB-Geräteverwaltung**: Vollständige Integration mit `usbipd-win` zur mühelosen Bindung, Ausführung und Verwaltung lokaler USB-Geräte über Ihre WSL-Instanzen hinweg direkt über die Dashboard-Benutzeroberfläche.
 - **Konfiguration & Protokolle**: Standard-Installationsverzeichnis, Protokollverzeichnis und -stufe, UI-Sprache, Dunkelmodus, Update-Intervall, Autostart und Schließverhalten sowie die Seitenleiste zentral in den Einstellungen verwalten.

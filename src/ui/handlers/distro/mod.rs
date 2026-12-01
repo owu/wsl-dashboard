@@ -112,6 +112,7 @@ pub fn spawn_file_size_monitor(
     file_path: String,
     distro_name: String,
     i18n_key: String,
+    extra_args: Vec<String>,
     stop_signal: Arc<AtomicBool>,
 ) {
     tokio::spawn(async move {
@@ -125,12 +126,15 @@ pub fn spawn_file_size_monitor(
             let ah_inner = ah.clone();
             let distro_name_inner = distro_name.clone();
             let i18n_key_inner = i18n_key.clone();
+            let extra_inner = extra_args.clone();
             
             let size_str = format!("{} MB", size_mb);
             
             let _ = slint::invoke_from_event_loop(move || {
                 if let Some(app) = ah_inner.upgrade() {
-                    let msg = i18n::tr(&i18n_key_inner, &[distro_name_inner, size_str]);
+                    let mut args = vec![distro_name_inner, size_str];
+                    args.extend(extra_inner);
+                    let msg = i18n::tr(&i18n_key_inner, &args);
                     app.set_task_status_text(msg.into());
                 }
             });

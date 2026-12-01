@@ -45,6 +45,7 @@ export { Theme, Distro, InstallableDistro, AppInfo, RootFSHelpItem, UsbDevice, P
 
 export component AppWindow inherits Window {
     title: "WSL_DASHBOARD_WINDOW_UI";
+    default-font-family: Theme.default_font;
 
     width: 800px;
     height: 600px;
@@ -91,7 +92,7 @@ export component AppWindow inherits Window {
     in-out property <bool> show_stop_wsl_confirm: false;
     in-out property <string> distro_to_delete: "";
     in-out property <bool> show_export_dialog: false;
-    in-out property <bool> export_compress: true;
+    in-out property <bool> export_compress: false;
     in-out property <string> export_distro_name: "";
     in-out property <string> export_target_path: "";
     in property <string> export_error: "";
@@ -128,6 +129,11 @@ export component AppWindow inherits Window {
     in-out property <int> log_level: 4;
     in-out property <int> log_days: 7;
     in-out property <int> check_update_interval: 7;
+    in-out property <int> selected_update_channel_index: 0;
+    in-out property <int> selected_update_frequency_index: 1;
+    in property <[string]> channel_options;
+    in property <[string]> update_frequency_stable_options;
+    in property <[string]> update_frequency_beta_options;
     in-out property <bool> sidebar_add: true;
     in-out property <bool> sidebar_toggle: true;
     in-out property <bool> sidebar_usb: true;
@@ -171,6 +177,7 @@ export component AppWindow inherits Window {
     in property <bool> about_group_pic_ready: false;
     in-out property <bool> show_group_popup: false;
     in-out property <bool> show_information: false;
+    in-out property <bool> show_scheduler_repair_dialog: false;
     in-out property <bool> show_settings: false;
     in-out property <bool> show_language_dialog: false;
     property <int> selected_language_index: LanguageData.get_language_index(ui_language);
@@ -244,6 +251,7 @@ export component AppWindow inherits Window {
     in-out property <int> network_add_ip_idx: 0;
     in-out property <string> network_add_listen_port: "";
     in-out property <string> network_add_target_port: "";
+    in-out property <string> network_add_notes: "";
     in-out property <bool> network_add_enable_fw: true;
     in property <string> network_add_error: "";
 
@@ -341,6 +349,7 @@ export component AppWindow inherits Window {
     in-out property <bool> compress_enable_sparse: false;
     in-out property <bool> compress_cleanup: true;
     in-out property <bool> compress_backup: true;
+    in-out property <bool> compress_smart: false;
     
     // --- USB Properties ---
     in property <[UsbDevice]> usb_devices: [];
@@ -397,7 +406,12 @@ export component AppWindow inherits Window {
     callback message_action_clicked(string);
     callback check_update();
     callback download_update();
+    callback cancel_update_download();
+    callback retry_update_download();
+    callback open_update_release_page();
     callback close_expire_dialog();
+    callback confirm_scheduler_repair();
+    callback cancel_scheduler_repair();
     callback group_clicked();
     callback reinit_tray();
     callback save_general_settings();
@@ -432,7 +446,7 @@ export component AppWindow inherits Window {
     callback check_network_task_status();
     callback initialize_task_clicked();
     callback open_add_rule_dialog();
-    callback add_network_rule(string, string, string, string, bool);
+    callback add_network_rule(string, string, string, string, bool, string);
     callback delete_network_rule(string);
     callback process_network_rule(string);
     callback cancel_network_rule(string);
@@ -468,7 +482,7 @@ export component AppWindow inherits Window {
 
     // Compress callbacks
     callback open_compress_dialog(string);
-    callback confirm_compress(string, bool, bool, bool, string);
+    callback confirm_compress(string, bool, bool, bool, bool, string);
 
     // Crontab callbacks
     callback refresh_scheduler_tasks();
@@ -522,76 +536,6 @@ export component AppWindow inherits Window {
     callback mail_mark_all_read();
     callback mail_close();
     callback mail_clicked();
-
-    // Dynamic Font Selection to optimize memory usage
-    // Helper function to map language to font (No recursion here)
-    pure function resolve-font(lang: string) -> string {
-
-
-        // Compatibility of Chinese and Japanese character display on Western language operating systems
-        // Group 1: CJK (High Memory Impact)
-        if (lang == "zh-CN" || lang == "zh-Hans-CN" || lang == "zh-SG") {
-            return "Microsoft YaHei UI";
-        }
-        if (lang == "zh-TW" || lang == "zh-Hant-TW" || lang == "zh-HK" || lang == "zh-MO") {
-            return "Microsoft JhengHei UI";
-        }
-        if (lang == "ja") {
-            return "Yu Gothic UI";
-        }
-        
-        // Group 2: Indic Scripts (Medium Impact)
-        if (lang == "hi" || lang == "bn" || 
-            lang == "te" || lang == "ta" ||      // Telugu, Tamil
-            lang == "kn" || lang == "mr" ||      // Kannada, Marathi
-            lang == "ml") {                      // Malayalam
-            return "Nirmala UI";
-        }
-
-        // Group 3: Southeast Asian Scripts
-        if (lang == "th") {                      // Thai
-            return "Tahoma";
-        }
-        if (lang == "my") {                      // Burmese
-            return "Myanmar Text";
-        }
-
-        // Group 4: African Scripts
-        if (lang == "am") {                      // Amharic (Ge'ez)
-            return "Ebrima";
-        }
-
-        // Group 5: Default (Western/Cyrillic/Arabic - Low Memory Impact)
-        // Segoe UI covers all Latin and Cyrillic scripts efficiently.
-        return "Segoe UI";
-    }
-
-    // Main function with smart fallback logic
-    pure function get-font(lang: string) -> string {
-        // Optimization: On Chinese Windows, Windows DirectWrite font fallback
-        // handles CJK characters automatically. No need to specify explicit CJK
-        // fonts → saves ~16MB memory by avoiding CJK glyph atlas allocation.
-        let sys = root.system_language;
-        let sys_is_chinese = (sys == "zh" || sys == "zh-CN" || sys == "zh-TW" ||
-                              sys == "zh-Hans" || sys == "zh-Hant" || sys == "zh-SG" ||
-                              sys == "zh-HK" || sys == "zh-MO");
-        if (sys_is_chinese) {
-            return "Segoe UI";
-        }
-
-        // Non-Chinese Windows: need explicit CJK fonts for compatibility
-        if (lang == "auto") {
-            if (root.system_language == "auto") {
-                return "Microsoft YaHei UI";
-            }
-            return resolve-font(root.system_language);
-        }
-        return resolve-font(lang);
-    }
-    init => {
-        Theme.default_font = root.get-font(root.ui_language);
-    }
-
 
     // --- Main Layout ---
     Rectangle {
@@ -871,8 +815,8 @@ export component AppWindow inherits Window {
                                 open_add_rule_dialog => {
                                     root.open_add_rule_dialog();
                                 }
-                                add_rule(distro, ip, lport, tport, fw) => {
-                                    root.add_network_rule(distro, ip, lport, tport, fw);
+                                add_rule(distro, ip, lport, tport, fw, notes) => {
+                                    root.add_network_rule(distro, ip, lport, tport, fw, notes);
                                 }
                                 delete_rule(id) => {
                                     root.delete_network_rule(id);
@@ -1009,7 +953,11 @@ export component AppWindow inherits Window {
                                 logs_location <=> root.logs_location;
                                 log_level <=> root.log_level;
                                 log_days <=> root.log_days;
-                                check_update_interval <=> root.check_update_interval;
+                                selected_update_channel_index <=> root.selected_update_channel_index;
+                                selected_update_frequency_index <=> root.selected_update_frequency_index;
+                                channel_options: root.channel_options;
+                                update_frequency_stable_options: root.update_frequency_stable_options;
+                                update_frequency_beta_options: root.update_frequency_beta_options;
                                 tray_autostart <=> root.tray_autostart;
                                 tray_start_minimized <=> root.tray_start_minimized;
                                 tray_close_to_tray <=> root.tray_close_to_tray;
@@ -1091,7 +1039,11 @@ export component AppWindow inherits Window {
                                     root.open_url(url);
                                 }
                                 check_update_clicked => {
-                                    root.check_update();
+                                    if (AppInfo.has_update) {
+                                        root.show_update_dialog = true;
+                                    } else {
+                                        root.check_update();
+                                    }
                                 }
                                 group_clicked => {
                                     root.group_clicked();
@@ -1224,6 +1176,25 @@ export component AppWindow inherits Window {
         close_update => {
             root.show_update_dialog = false;
         }
+        show_update_download: AppInfo.show_update_download_dialog;
+        update_stage: AppInfo.update_stage;
+        update_progress: AppInfo.update_progress;
+        update_file_name: AppInfo.update_file_name;
+        update_size_text: AppInfo.update_size_text;
+        update_speed_text: AppInfo.update_speed_text;
+        update_error_text: AppInfo.update_error_text;
+        cancel_update_download => {
+            root.cancel_update_download();
+        }
+        retry_update_download => {
+            root.retry_update_download();
+        }
+        open_update_release_page => {
+            root.open_update_release_page();
+        }
+        close_update_download => {
+            AppInfo.show_update_download_dialog = false;
+        }
         show_install_warn: root.show_install_warn_dialog;
         confirm_install_warn => {
             root.show_install_warn_dialog = false;
@@ -1248,6 +1219,14 @@ export component AppWindow inherits Window {
         information: root.information;
         close_information => {
             root.show_information = false;
+        }
+        show_scheduler_repair: root.show_scheduler_repair_dialog;
+        confirm_scheduler_repair => {
+            root.confirm_scheduler_repair();
+            root.show_scheduler_repair_dialog = false;
+        }
+        cancel_scheduler_repair => {
+            root.show_scheduler_repair_dialog = false;
         }
         show_settings: root.show_settings;
         settings_target_name: root.settings_distro_name;
@@ -1329,10 +1308,11 @@ export component AppWindow inherits Window {
         network_add_ip_idx <=> root.network_add_ip_idx;
         network_add_listen_port <=> root.network_add_listen_port;
         network_add_target_port <=> root.network_add_target_port;
+        network_add_notes <=> root.network_add_notes;
         network_add_enable_fw <=> root.network_add_enable_fw;
         network_add_error: root.network_add_error;
-        add_network_rule(distro, ip, lp, tp, fw) => {
-            root.add_network_rule(distro, ip, lp, tp, fw);
+        add_network_rule(distro, ip, lp, tp, fw, notes) => {
+            root.add_network_rule(distro, ip, lp, tp, fw, notes);
         }
         show_check_proxy <=> root.show_check_proxy;
         show_network_proxy_help <=> root.show_network_proxy_help;
@@ -1354,8 +1334,9 @@ export component AppWindow inherits Window {
         compress_enable_sparse <=> root.compress_enable_sparse;
         compress_cleanup <=> root.compress_cleanup;
         compress_backup <=> root.compress_backup;
-        confirm_compress(n, c, b, s, u) => {
-            root.confirm_compress(n, c, b, s, u);
+        compress_smart <=> root.compress_smart;
+        confirm_compress(n, c, b, s, sc, u) => {
+            root.confirm_compress(n, c, b, s, sc, u);
         }
         cancel_compress => {
             root.show_compress_dialog = false;
@@ -1477,6 +1458,7 @@ export component AppWindow inherits Window {
             y: (parent.height - self.height) / 2;
             border-radius: 12px;
             clip: true;
+            background: transparent;
             drop-shadow-blur: 20px;
             drop-shadow-color: #00000040;
             Image {

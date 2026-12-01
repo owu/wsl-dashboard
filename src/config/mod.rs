@@ -11,6 +11,7 @@ pub mod instances;
 pub mod models;
 pub mod debug;
 pub mod mount;
+pub mod text;
 
 pub use models::*;
 pub use debug::DebugConfig;
@@ -166,7 +167,7 @@ impl ConfigManager {
 
     // Load configuration file
     async fn load_config(path: &PathBuf) -> Result<Config, Box<dyn std::error::Error + Send + Sync>> {
-        let content = fs::read_to_string(path)?;
+        let content = text::read_text(path)?;
         let config: Config = toml::from_str(&content)?;
         Ok(config)
     }
@@ -244,9 +245,19 @@ impl ConfigManager {
     fn load_network_config() -> NetworkConfig {
         let path = Self::get_network_config_path();
         if path.exists() {
-            if let Ok(content) = fs::read_to_string(&path) {
+            if let Ok(content) = text::read_text(&path) {
                 match toml::from_str::<NetworkConfig>(&content) {
-                    Ok(config) => return config,
+                    Ok(mut config) => {
+                        // v1 -> v2: add [[port-proxies]].notes (default empty)
+                        if config.common.setting_version < NETWORK_VERSION {
+                            info!("Upgrading network config to v{}: adding port-proxies notes (default empty)", NETWORK_VERSION);
+                            config.common.setting_version = NETWORK_VERSION;
+                            if let Err(e) = Self::save_network_config(&config) {
+                                error!("Failed to save upgraded network config: {}", e);
+                            }
+                        }
+                        return config;
+                    }
                     Err(e) => {
                         error!("Failed to parse network.toml, falling back to default: {}", e);
                     }
@@ -269,6 +280,7 @@ impl ConfigManager {
 
     pub fn update_network_config(&self, mut network: NetworkConfig) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         network.common.modify_time = chrono::Utc::now().timestamp_millis().to_string();
+        network.common.setting_version = NETWORK_VERSION;
         let rule_count = network.port_proxies.len();
         Self::save_network_config(&network)?;
         info!("Network configuration ({} rules) saved successfully to network.toml", rule_count);
@@ -346,7 +358,7 @@ impl ConfigManager {
     fn load_usb_config() -> UsbConfigFile {
         let path = Self::get_usb_config_path();
         if path.exists() {
-            match fs::read_to_string(&path) {
+            match text::read_text(&path) {
                 Ok(content) => match toml::from_str::<UsbConfigFile>(&content) {
                     Ok(config) => return config,
                     Err(e) => {
@@ -499,7 +511,7 @@ impl ConfigManager {
             usb: Option<OldUsbSection>,
         }
 
-        let content = match fs::read_to_string(&settings_path) {
+        let content = match text::read_text(&settings_path) {
             Ok(c) => c,
             Err(_) => return,
         };
@@ -578,6 +590,8 @@ mod tests {
             modify_time: "1712345678000".to_string(),
             check_time: "1712345678000".to_string(),
             check_update: 7,
+            update_channel_stable: true,
+            update_channel_beta: true,
             distro_location: "D:\\linux".to_string(),
             backup_location: "D:\\linux".to_string(),
             logs_location: "C:\\Users\\test\\.wsldashboard\\logs".to_string(),

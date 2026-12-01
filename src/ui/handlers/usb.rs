@@ -388,51 +388,50 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                 Ok(_) => {
                     info!("Device settings saved for {}", vid_pid);
 
-                    // If boot_attach is enabled, ensure the Windows scheduled task is registered
+                    // If boot_attach is enabled, ensure the Windows scheduled task exists and
+                    // still points at the current exe (portable installs may have moved).
                     if boot_attach {
-                        if !crate::network::scheduler::check_task_exists() {
-                            info!("Boot-attach enabled but scheduled task not found, registering with elevation...");
-                            match crate::network::scheduler::register_task_with_elevation() {
-                                Ok(_) => {
-                                    info!("Successfully registered boot-attach scheduled task via elevation.");
-                                    let ah_toast = ah.clone();
-                                    let _ = slint::invoke_from_event_loop(move || {
-                                        if let Some(app) = ah_toast.upgrade() {
-                                            app.set_task_status_text("Boot-attach task scheduled".into());
-                                            app.set_task_status_visible(true);
-                                            let ah_hide = ah_toast.clone();
-                                            slint::Timer::single_shot(std::time::Duration::from_secs(3), move || {
-                                                if let Some(app_h) = ah_hide.upgrade() {
-                                                    app_h.set_task_status_visible(false);
-                                                }
-                                            });
-                                        }
-                                    });
-                                }
-                                Err(e) => {
-                                    error!("Failed to register boot-attach scheduled task: {}", e);
-                                    let ah_toast = ah.clone();
-                                    let _ = slint::invoke_from_event_loop(move || {
-                                        if let Some(app) = ah_toast.upgrade() {
-                                            let err_msg = if e.contains("denied") || e.contains("Access") {
-                                                "Boot-attach: UAC permission denied".to_string()
-                                            } else {
-                                                format!("Boot-attach: failed to schedule - {}", e)
-                                            };
-                                            app.set_task_status_text(err_msg.into());
-                                            app.set_task_status_visible(true);
-                                            let ah_hide = ah_toast.clone();
-                                            slint::Timer::single_shot(std::time::Duration::from_secs(5), move || {
-                                                if let Some(app_h) = ah_hide.upgrade() {
-                                                    app_h.set_task_status_visible(false);
-                                                }
-                                            });
-                                        }
-                                    });
-                                }
+                        match crate::network::scheduler::ensure_task_registered() {
+                            Ok(true) => {
+                                info!("Successfully registered/updated boot-attach scheduled task via elevation.");
+                                let ah_toast = ah.clone();
+                                let _ = slint::invoke_from_event_loop(move || {
+                                    if let Some(app) = ah_toast.upgrade() {
+                                        app.set_task_status_text("Boot-attach task scheduled".into());
+                                        app.set_task_status_visible(true);
+                                        let ah_hide = ah_toast.clone();
+                                        slint::Timer::single_shot(std::time::Duration::from_secs(3), move || {
+                                            if let Some(app_h) = ah_hide.upgrade() {
+                                                app_h.set_task_status_visible(false);
+                                            }
+                                        });
+                                    }
+                                });
                             }
-                        } else {
-                            info!("Boot-attach scheduled task already exists, skipping registration.");
+                            Ok(false) => {
+                                info!("Boot-attach scheduled task already exists and is up to date.");
+                            }
+                            Err(e) => {
+                                error!("Failed to register boot-attach scheduled task: {}", e);
+                                let ah_toast = ah.clone();
+                                let _ = slint::invoke_from_event_loop(move || {
+                                    if let Some(app) = ah_toast.upgrade() {
+                                        let err_msg = if e.contains("denied") || e.contains("Access") {
+                                            "Boot-attach: UAC permission denied".to_string()
+                                        } else {
+                                            format!("Boot-attach: failed to schedule - {}", e)
+                                        };
+                                        app.set_task_status_text(err_msg.into());
+                                        app.set_task_status_visible(true);
+                                        let ah_hide = ah_toast.clone();
+                                        slint::Timer::single_shot(std::time::Duration::from_secs(5), move || {
+                                            if let Some(app_h) = ah_hide.upgrade() {
+                                                app_h.set_task_status_visible(false);
+                                            }
+                                        });
+                                    }
+                                });
+                            }
                         }
                     }
 

@@ -128,7 +128,7 @@ export component CustomComboBox inherits Rectangle {
                 y: 1px;
                 width: parent.width - 2px;
                 height: parent.height - 2px;
-                viewport-height: root.model.length * 32px;
+                content-height: root.model.length * 32px;
                 interactive: true;
                 VerticalLayout {
                     padding: 0;
@@ -161,16 +161,16 @@ export component CustomComboBox inherits Rectangle {
             }
 
             // Scrollbar - connected to flick
-            if (flick.viewport-height > self.height - 2px): CustomScrollbar {
+            if (flick.content-height > self.height - 2px): CustomScrollbar {
                 x: AppI18n.is-rtl ? 2px : parent.width - 8px;
                 y: 1px;
                 width: 6px;
                 height: parent.height - 2px;
-                maximum: flick.viewport-height - flick.height;
+                maximum: flick.content-height - flick.height;
                 page_size: flick.height;
-                value: -flick.viewport-y;
+                value: -flick.content-y;
                 scroll_to(v) => {
-                    flick.viewport-y = -v;
+                    flick.content-y = -v;
                 }
             }
         }
@@ -195,8 +195,10 @@ export component CustomCheckBox inherits Rectangle {
             height: 18px;
             y: (parent.height - self.height) / 2;
             border-width: 1px;
-            border-color: root.checked ? Theme.accent : Theme.input_border;
-            background: root.checked ? Theme.accent : Theme.input_bg;
+            border-color: root.checked
+                ? (touch.has-hover ? #0067c0 : #66a4d9)
+                : (touch.has-hover ? #66a4d9 : Theme.input_border);
+            background: root.checked ? (touch.has-hover ? #0067c0 : #66a4d9) : Theme.input_bg;
             border-radius: 3px;
 
             // Checkmark
@@ -237,8 +239,10 @@ export component CustomCheckBox inherits Rectangle {
             height: 18px;
             y: (parent.height - self.height) / 2;
             border-width: 1px;
-            border-color: root.checked ? Theme.accent : Theme.input_border;
-            background: root.checked ? Theme.accent : Theme.input_bg;
+            border-color: root.checked
+                ? (touch.has-hover ? #0067c0 : #66a4d9)
+                : (touch.has-hover ? #66a4d9 : Theme.input_border);
+            background: root.checked ? (touch.has-hover ? #0067c0 : #66a4d9) : Theme.input_bg;
             border-radius: 3px;
 
             // Checkmark
@@ -255,7 +259,7 @@ export component CustomCheckBox inherits Rectangle {
         }
     }
 
-    TouchArea {
+    touch := TouchArea {
         enabled: root.enabled;
         clicked => {
             root.checked = !root.checked;
@@ -353,21 +357,26 @@ export component CustomButton inherits Rectangle {
     in property <string> text;
     in property <bool> primary: false;
     in property <bool> danger: false;
+    in property <bool> outline: false; // Outline button: border and radius matching inputs, neutral background
     in property <bool> enabled: true;
     in property <bool> show_shield: false;
     callback clicked;
     height: 32px;
     border-radius: 4px;
-    background: root.primary ? Theme.accent : (root.danger ? (Theme.dark_mode ? #2d1a1a : #fdeaea) : (touch.pressed ? Theme.selected_bg : (touch.has-hover ? Theme.hover_bg : Theme.input_bg)));
-    border-width: root.primary ? 0 : 1px;
-    border-color: root.danger ? (Theme.dark_mode ? #ff6666 : #c62828) : Theme.input_border;
+    background: root.danger
+        ? (Theme.dark_mode ? #2d1a1a : #fdeaea)
+        : root.outline
+            ? (touch.pressed ? Theme.selected_bg : (touch.has-hover ? Theme.hover_bg : Theme.input_bg))
+            : (touch.pressed ? #005a9e : (touch.has-hover ? #0067c0 : #66a4d9));
+    border-width: (root.danger || root.outline) ? 1px : 0;
+    border-color: root.danger ? (Theme.dark_mode ? #ff6666 : #c62828) : (root.outline ? Theme.input_border : transparent);
     opacity: root.enabled ? 1.0 : 0.6;
     HorizontalLayout {
         padding-left: 15px;
         padding-right: 15px;
         Text {
             text: root.text;
-            color: root.primary ? #FFFFFF : (root.danger ? (Theme.dark_mode ? #ff6666 : #c62828) : Theme.text_primary);
+            color: root.danger ? (Theme.dark_mode ? #ff6666 : #c62828) : (root.outline ? Theme.text_primary : #FFFFFF);
             font-family: Theme.default_font;
             font-size: 13px * LayoutConstants.font-scale;
             vertical-alignment: center;

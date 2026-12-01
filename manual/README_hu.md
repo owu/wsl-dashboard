@@ -94,7 +94,7 @@ Angol, egyszerűsített kínai, hagyományos kínai, hindi, spanyol, francia, ar
 ## 🚀 Főbb jellemzők és használat
 
 - **Modern natív felület**: Intuitív grafikus felhasználói felület sötét/világos mód támogatással, folyamatos animációkkal és nagy teljesítményű, **Skia** alapú megjelenítéssel.
-- **Rendszertálca integráció**: Teljes körű támogatás a tálcára kicsinyítéshez (~10 MB RAM használat), dupla kattintás az ablak megjelenítéséhez/elrejtéséhez, valamint funkcionális jobb gombos menü.
+- **Rendszertálca integráció**: Teljes körű támogatás a tálcára kicsinyítéshez, dupla kattintás az ablak megjelenítéséhez/elrejtéséhez, valamint funkcionális jobb gombos menü.
 - **Intelligens indítás**: Konfigurálható a Windows-zal együtt történő indulás, tálcára kicsinyített indítás (csendes mód a `/silent` opcióval), és a disztribúciók automatikus leállítása kilépéskor.
 - **Feladatütemezés**: Rugalmas feladatütemezési kezelés, amely támogatja a szkriptek és parancsok automatikus végrehajtását WSL-példányokban meghatározott időpontokban vagy időközönként az automatizált műveletekhez.
 - **Átfogó példánykezelés**: Indítás, leállítás, kényszerített leállítás és regisztráció törlése egyetlen kattintással. Valós idejű állapotfigyelés, részletes adatok a lemezhasználatról és a fájlok helyéről.
@@ -103,7 +103,7 @@ Angol, egyszerűsített kínai, hagyományos kínai, hindi, spanyol, francia, ar
 - **Gyors integráció**: Azonnali indítás Terminálba, VS Code-ba vagy Fájlkezelőbe, testreszabható munkakönyvtárakkal és indítási parancsfájl-kezeléssel.
 - **Disztribúció telepítés**: Linux disztribúciók telepítése Microsoft Store, GitHub, helyi fájlok (RootFS/VHDX) vagy online tükrök segítségével (automatikus sebességteszttel a leggyorsabb tükör kiválasztásához és beépített RootFS letöltési segéddel).
 - **Biztonság**: Mutex zárolás a biztonságos egyidejű migrálási/mentési műveletekhez, és automatikus Appx tisztítás eltávolításkor.
-- **Rendkívül alacsony memóriaigény**: Hatékonyságra optimalizálva. A tálcán futó (csendes) mód csupán **~10 MB** RAM-ot használ. Az ablakos mód használata a betűtípusok összetettségétől függően változik: **~18 MB** a standard nyelveknél és **~38 MB** a nagy karakterkészletű nyelveknél (kínai, japán, koreai).
+- **Rendkívül alacsony memóriaigény**: Hatékonyságra optimalizálva. A tálcán futó (csendes) mód csupán **~12 MB** RAM-ot használ, ablakos módban pedig **~20 MB**-ot.
 - **Fejlett hálózatkezelés**: A porttovábbítás zökkenőmentes kezelése (automatikus tűzfalszabály-létrehozással) és globális HTTP-proxy konfiguráció az egységes kapcsolat érdekében.
 - **USB eszközök kezelése**: Teljes integráció az `usbipd-win` rendszerrel a helyi USB-eszközök egyszerű összekapcsolásához, csatlakoztatásához és kezeléséhez a WSL-példányokon a műszerfal UI-ján keresztül.
 - **Konfiguráció és naplók**: A Beállításokban kezelheti a telepítési könyvtárat, a naplók könyvtárát és szintjét, a felület nyelvét, a sötét módot, a frissítésellenőrzés gyakoriságát, az automatikus indítást és a bezárási viselkedést, valamint az oldalsávot.

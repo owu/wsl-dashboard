@@ -24,6 +24,9 @@ pub async fn run_app(config_manager: ConfigManager, logging_system: LoggingSyste
     // 1. Create app state
     let app_state = Arc::new(Mutex::new(AppState::new(config_manager, logging_system, is_silent_mode)));
 
+    // Remove leftover installers from previous update attempts.
+    crate::app::update_installer::cleanup_stale_installers();
+
     // Async fetch bootstrap data and write to AppState
     {
         let state_clone = app_state.clone();
@@ -61,18 +64,19 @@ pub async fn run_app(config_manager: ConfigManager, logging_system: LoggingSyste
         });
     }
 
-    // Select the Skia software renderer backend (avoids GPU/OpenGL dependency issues in WSL)
-    // if let Err(e) = slint::BackendSelector::new()
-    //     .renderer_name("skia-software".into())
-    //     .select()
-    // {
-    //     error!("Failed to select skia software renderer: {e}");
-    // }
+    //Select the Skia software renderer backend (avoids GPU/OpenGL dependency issues in WSL)
+    if let Err(e) = slint::BackendSelector::new()
+        .renderer_name("skia-software".into())
+        .select()
+    {
+        error!("Failed to select skia software renderer: {e}");
+    }
     
     
     // 2. Create Slint window
     let app = AppWindow::new().expect("Failed to create app");
     app.set_system_language(system_language.into());
+    crate::app::fonts::apply_icon_font(&app);
     
     // 3. Register i18n callback
     app.global::<AppI18n>().on_t(|key, args| {
@@ -98,6 +102,7 @@ pub async fn run_app(config_manager: ConfigManager, logging_system: LoggingSyste
     // Set version and URL
     app.global::<AppInfo>().set_version(env!("CARGO_PKG_VERSION").into());
     app.global::<AppInfo>().set_arch_suffix(crate::utils::machine::arch_suffix().into());
+    app.global::<AppInfo>().set_is_packaged_install(crate::app::update_installer::is_packaged_install());
     app.global::<AppInfo>().set_project_repository(PROJECT_REPOSITORY.into());
     app.global::<AppInfo>().set_issues_url(format!("{}{}", PROJECT_REPOSITORY, GITHUB_ISSUES).into());
     app.global::<AppInfo>().set_donate_url(format!("{}{}", crate::app::PROJECT_WEBSITE, crate::app::DONATE_URI).into());
@@ -156,6 +161,10 @@ pub async fn run_app(config_manager: ConfigManager, logging_system: LoggingSyste
     // 10. Show window and center it
     crate::app::window::show_and_center(&app, is_silent_mode);
 
+    // 10.1 Detect a stale scheduled task action path and ask the user before repairing it.
+    // Runs after the window is visible, so the UAC prompt never blocks startup.
+    crate::app::autostart::spawn_task_path_repair(app.as_weak(), is_silent_mode);
+
     // 11. Start unified timer scheduler (includes startup checks: compat + expiry + update)
     // Placed after show_and_center, delayed start ensures bootstrap_data is ready
     {
@@ -182,8 +191,8 @@ pub async fn run_app(config_manager: ConfigManager, logging_system: LoggingSyste
             // Version expiry check (3s delay, runs in all modes)
             scheduler.register(crate::app::tasks::VersionExpiryTask { app_state: state_clone.clone() });
 
-            // Update check (5s delay, runs in all modes)
-            scheduler.register(crate::app::tasks::UpdateCheckTask { app_state: state_clone });
+            // Update check (first tick after the 5s startup delay, then every 5 minutes)
+            scheduler.register(crate::app::tasks::UpdateCheckTask::new(state_clone));
 
             // Ping (periodic server connectivity check, lowest priority, 60s interval, runs in all modes)
             scheduler.register(crate::app::tasks::PingTask);

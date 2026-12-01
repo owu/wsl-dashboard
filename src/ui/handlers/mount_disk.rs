@@ -177,7 +177,7 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
     // Open Mount Disk dialog callback
     let ah = app_handle.clone();
     app.on_open_mount_disk_dialog(move || {
-        show_toast(ah.clone(), i18n::t("mount_disk.querying_data"));
+        show_toast(ah.clone(), i18n::t("shared.querying_data"));
         let ah2 = ah.clone();
         slint::spawn_local(async move {
             let raw_disks_result = query_physical_disks().await;

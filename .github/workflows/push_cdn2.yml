@@ -1,0 +1,127 @@
+name: 3. Push Cdn2
+run-name: Push Cdn2
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Tag name to push (leave empty to use the latest release)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  push-cdn2:
+    name: Push Cdn2
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate target repository secret
+        shell: bash
+        env:
+          PUSH_CDN2_REPO: ${{ secrets.PUSH_CDN2_REPO }}
+        run: |
+          if [ -z "$PUSH_CDN2_REPO" ]; then
+            echo "::error::Repository secret 'PUSH_CDN2_REPO' is not set. Please configure it in repository Settings -> Secrets and variables -> Actions -> Repository secrets."
+            exit 1
+          fi
+          echo "Target repository: $PUSH_CDN2_REPO"
+
+      - name: Checkout wsl-dashboard
+        uses: actions/checkout@v4
+
+      - name: Resolve release version
+        id: get_version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ github.event.inputs.tag_name }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+            echo "Using provided tag: $TAG"
+          else
+            TAG=$(gh release view --json tagName -q .tagName)
+            echo "Using latest release tag: $TAG"
+          fi
+
+          if [ -z "$TAG" ] || [[ "$TAG" != v* ]]; then
+            echo "::error::Invalid tag name: '$TAG'. Must start with 'v'."
+            exit 1
+          fi
+
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::error::Release '$TAG' not found in this repository."
+            exit 1
+          fi
+
+          VERSION="${TAG#v}"
+          echo "TAG=$TAG" >> "$GITHUB_OUTPUT"
+          echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Tag: $TAG"
+          echo "Version: $VERSION"
+
+      - name: Download release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.get_version.outputs.TAG }}"
+          VERSION="${{ steps.get_version.outputs.VERSION }}"
+          DOWNLOAD_DIR="temp_downloads"
+          mkdir -p "$DOWNLOAD_DIR"
+
+          FILES=(
+            "WSLDashboard.$VERSION.Portable.x64.zip"
+            "WSLDashboard.$VERSION.Setup.x64.exe"
+            "WSLDashboard.$VERSION.Portable.arm64.zip"
+            "WSLDashboard.$VERSION.Setup.arm64.exe"
+          )
+
+          for f in "${FILES[@]}"; do
+            echo "[INFO] Downloading $f..."
+            gh release download "$TAG" -p "$f" -D "$DOWNLOAD_DIR" --clobber
+            if [ ! -f "$DOWNLOAD_DIR/$f" ]; then
+              echo "::error::Failed to download $f. Please check if the file exists in the release."
+              exit 1
+            fi
+            echo "[OK] Downloaded $f"
+          done
+
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.PUSH_CDN2_REPO }}
+          ssh-key: ${{ secrets.PUSH_CDN2_REPO_DEPLOY_KEY }}
+          path: target_repo
+
+      - name: Copy files to target repository
+        shell: bash
+        run: |
+          VERSION="${{ steps.get_version.outputs.VERSION }}"
+          DEST="target_repo/releases/download/v$VERSION"
+          mkdir -p "$DEST"
+
+          cp "temp_downloads/WSLDashboard.$VERSION.Portable.x64.zip" "$DEST/"
+          cp "temp_downloads/WSLDashboard.$VERSION.Setup.x64.exe" "$DEST/"
+          cp "temp_downloads/WSLDashboard.$VERSION.Portable.arm64.zip" "$DEST/"
+          cp "temp_downloads/WSLDashboard.$VERSION.Setup.arm64.exe" "$DEST/"
+
+          ls -la "$DEST"
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          VERSION="${{ steps.get_version.outputs.VERSION }}"
+          cd target_repo
+          git config user.name "github-actions[bot]"
+          git config user.email "owu[bot]@users.noreply.github.com"
+          git add "releases/download/v$VERSION"
+          if git diff --cached --quiet; then
+            echo "No changes detected, skipping commit and push."
+          else
+            git commit -m "Push Cdn2 v$VERSION"
+            git push origin HEAD
+          fi

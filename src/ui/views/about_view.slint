@@ -30,7 +30,7 @@ export component AboutView inherits VerticalLayout {
         clip: true;
 
         flick := Flickable {
-            viewport-height: cards_container.preferred-height;
+            content-height: cards_container.preferred-height;
             width: parent.width;
             height: 100%;
 
@@ -83,25 +83,28 @@ export component AboutView inherits VerticalLayout {
                         padding-top: 8px;
                         padding-bottom: 6px;
 
-                        HorizontalLayout {
-                            spacing: 12px;
-                            if (!AppI18n.is-rtl): Rectangle {
-                                width: 20px;
-                                ThemedIcon {
-                                    y: 1px;
-                                    icon_code: "\u{e8f3}";
-                                    icon_type: "pink";
-                                    font-size: 15px;
+                        VerticalLayout {
+                            spacing: 6px;
+
+                            // Version row
+                            HorizontalLayout {
+                                spacing: 12px;
+                                alignment: AppI18n.is-rtl ? end : start;
+                                if (!AppI18n.is-rtl): Rectangle {
+                                    width: 20px;
+                                    ThemedIcon {
+                                        y: 1px;
+                                        icon_code: "\u{e8f3}";
+                                        icon_type: "pink";
+                                        font-size: 15px;
+                                    }
                                 }
-                            }
-                            VerticalLayout {
-                                spacing: 4px;
                                 HorizontalLayout {
                                     spacing: 4px;
                                     alignment: AppI18n.is-rtl ? end : start;
 
                                     if (AppI18n.is-rtl): Text {
-                                        text: root.strings.updates;
+                                        text: "(" + root.strings.updates + ")";
                                         font-size: 13px * LayoutConstants.font-scale;
                                         font-family: Theme.default_font;
                                         font-weight: 500;
@@ -114,8 +117,15 @@ export component AboutView inherits VerticalLayout {
                                         }
                                     }
 
+                                    if (AppI18n.is-rtl): Text {
+                                        text: "v" + AppInfo.version + AppInfo.arch_suffix;
+                                        font-size: 13px * LayoutConstants.font-scale;
+                                        font-family: Theme.default_font;
+                                        color: Theme.text_secondary;
+                                    }
+
                                     Text {
-                                        text: root.strings.version;
+                                        text: root.strings.version + ":";
                                         font-size: 13px * LayoutConstants.font-scale;
                                         font-family: Theme.default_font;
                                         font-weight: 500;
@@ -123,7 +133,14 @@ export component AboutView inherits VerticalLayout {
                                     }
 
                                     if (!AppI18n.is-rtl): Text {
-                                        text: root.strings.updates;
+                                        text: "v" + AppInfo.version + AppInfo.arch_suffix;
+                                        font-size: 13px * LayoutConstants.font-scale;
+                                        font-family: Theme.default_font;
+                                        color: Theme.text_secondary;
+                                    }
+
+                                    if (!AppI18n.is-rtl): Text {
+                                        text: "(" + root.strings.updates + ")";
                                         font-size: 13px * LayoutConstants.font-scale;
                                         font-family: Theme.default_font;
                                         font-weight: 500;
@@ -136,70 +153,61 @@ export component AboutView inherits VerticalLayout {
                                         }
                                     }
                                 }
-
-                                HorizontalLayout {
-                                    spacing: 4px;
-                                    alignment: AppI18n.is-rtl ? end : start;
-
-                                    if (AppI18n.is-rtl && AppInfo.checking_update): Text {
-                                        text: "(" + root.strings.check_update + ")";
-                                        font-size: 12px * LayoutConstants.font-scale;
-                                        font-family: Theme.default_font;
-                                        color: Theme.accent;
-                                    }
-                                    if (AppI18n.is-rtl && !AppInfo.checking_update && AppInfo.has_update): Text {
-                                        text: "(" + AppI18n.t("about.new_version", [AppInfo.latest_version, AppI18n.version]) + ")";
-                                        font-size: 12px * LayoutConstants.font-scale;
-                                        font-family: Theme.default_font;
-                                        color: #FF4D4F;
-                                        TouchArea {
-                                            mouse-cursor: pointer;
-                                            clicked => {
-                                                root.open_url(AppInfo.update_download_url);
-                                            }
-                                        }
-                                    }
-                                    Text {
-                                        text: "v" + AppInfo.version + AppInfo.arch_suffix;
-                                        font-size: 13px * LayoutConstants.font-scale;
-                                        font-family: Theme.default_font;
-                                        color: Theme.text_secondary;
-                                        TouchArea {
-                                            mouse-cursor: pointer;
-                                            clicked => {
-                                                root.check_update_clicked();
-                                            }
-                                        }
-                                    }
-
-                                    if (!AppI18n.is-rtl && AppInfo.checking_update): Text {
-                                        text: "(" + root.strings.check_update + ")";
-                                        font-size: 12px * LayoutConstants.font-scale;
-                                        font-family: Theme.default_font;
-                                        color: Theme.accent;
-                                    }
-                                    if (!AppI18n.is-rtl && !AppInfo.checking_update && AppInfo.has_update): Text {
-                                        text: "(" + AppI18n.t("about.new_version", [AppInfo.latest_version, AppI18n.version]) + ")";
-                                        font-size: 12px * LayoutConstants.font-scale;
-                                        font-family: Theme.default_font;
-                                        color: #FF4D4F;
-                                        TouchArea {
-                                            mouse-cursor: pointer;
-                                            clicked => {
-                                                root.open_url(AppInfo.update_download_url);
-                                            }
-                                        }
+                                if (AppI18n.is-rtl): Rectangle {
+                                    width: 20px;
+                                    ThemedIcon {
+                                        y: 1px;
+                                        icon_code: "\u{e8f3}";
+                                        icon_type: "pink";
+                                        font-size: 15px;
                                     }
                                 }
                             }
 
-                            if (AppI18n.is-rtl): Rectangle {
-                                width: 20px;
-                                ThemedIcon {
-                                    y: 1px;
-                                    icon_code: "\u{e8f3}";
-                                    icon_type: "pink";
-                                    font-size: 15px;
+                            // Updates status row
+                            if (AppInfo.checking_update || AppInfo.has_update): HorizontalLayout {
+                                spacing: 4px;
+                                alignment: AppI18n.is-rtl ? end : start;
+                                cross-axis-alignment: center;
+                                padding-left: AppI18n.is-rtl ? 0px : 32px;
+                                padding-right: AppI18n.is-rtl ? 32px : 0px;
+
+                                if (AppI18n.is-rtl && AppInfo.checking_update): Text {
+                                    text: root.strings.check_update;
+                                    font-size: 13px * LayoutConstants.font-scale;
+                                    font-family: Theme.default_font;
+                                    color: Theme.accent;
+                                }
+                                if (AppI18n.is-rtl && !AppInfo.checking_update && AppInfo.has_update): Text {
+                                    text: AppI18n.t("dialog.update_msg", [AppInfo.latest_version, AppInfo.latest_release_date, AppI18n.version]);
+                                    font-size: 13px * LayoutConstants.font-scale;
+                                    font-family: Theme.default_font;
+                                    color: #FF4D4F;
+                                    TouchArea {
+                                        mouse-cursor: pointer;
+                                        clicked => {
+                                            root.check_update_clicked();
+                                        }
+                                    }
+                                }
+
+                                if (!AppI18n.is-rtl && AppInfo.checking_update): Text {
+                                    text: root.strings.check_update;
+                                    font-size: 13px * LayoutConstants.font-scale;
+                                    font-family: Theme.default_font;
+                                    color: Theme.accent;
+                                }
+                                if (!AppI18n.is-rtl && !AppInfo.checking_update && AppInfo.has_update): Text {
+                                    text: AppI18n.t("dialog.update_msg", [AppInfo.latest_version, AppInfo.latest_release_date, AppI18n.version]);
+                                    font-size: 13px * LayoutConstants.font-scale;
+                                    font-family: Theme.default_font;
+                                    color: #FF4D4F;
+                                    TouchArea {
+                                        mouse-cursor: pointer;
+                                        clicked => {
+                                            root.check_update_clicked();
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -473,7 +481,6 @@ export component AboutView inherits VerticalLayout {
                                 spacing: 4px;
 
                                 Text {
-                                    y: -1.5px;
                                     text: "\u{e8a1}";
                                     font-size: 12px;
                                     font-family: Theme.icon_font;
@@ -546,17 +553,17 @@ export component AboutView inherits VerticalLayout {
         }
 
         CustomScrollbar {
-            opacity: (flick.viewport-height > flick.height) ? 1 : 0;
-            visible: flick.viewport-height > flick.height;
+            opacity: (flick.content-height > flick.height) ? 1 : 0;
+            visible: flick.content-height > flick.height;
             x: AppI18n.is-rtl ? 2px : parent.width - 8px;
             y: 0;
             width: 8px;
             height: 100%;
-            maximum: flick.viewport-height - flick.height;
+            maximum: flick.content-height - flick.height;
             page_size: flick.height;
-            value: -flick.viewport-y;
+            value: -flick.content-y;
             scroll_to(v) => {
-                flick.viewport-y = -v;
+                flick.content-y = -v;
             }
         }
     }

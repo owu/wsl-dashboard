@@ -46,6 +46,7 @@ jobs:
         run: |
           mkdir -p target_repo/wwwroot/common/v1/releases
           cp update_files/common/v1/releases/latest target_repo/wwwroot/common/v1/releases/latest
+          cp update_files/common/v1/releases/beta target_repo/wwwroot/common/v1/releases/beta
           cp update_files/common/v1/releases/version target_repo/wwwroot/common/v1/releases/version
 
       - name: Commit and push
@@ -54,7 +55,7 @@ jobs:
           cd target_repo
           git config user.name "github-actions[bot]"
           git config user.email "owu[bot]@users.noreply.github.com"
-          git add wwwroot/common/v1/releases/latest wwwroot/common/v1/releases/version
+          git add wwwroot/common/v1/releases/latest wwwroot/common/v1/releases/beta wwwroot/common/v1/releases/version
           if git diff --cached --quiet; then
             echo "No changes detected, skipping commit and push."
           else

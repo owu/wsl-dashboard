@@ -94,7 +94,7 @@ Enska, einfölduð kínverska, hefðbundin kínverska, hindí, spænska, franska
 ## 🚀 Helstu eiginleikar og notkun
 
 - **Nútímalegt viðmót**: Innsæi GUI með stuðningi fyrir dökka og ljósa stillingu, mjúkar hreyfingar og afkastamikil teiknun knúin af **Skia**.
-- **Samþætting við kerfisbakka (Tray)**: Fullur stuðningur við að fela forritið í kerfisbakkanum (~10MB vinnsluminni í notkun), tvísmella til að sýna/fela og hagnýtur hægri-smellismatseðill.
+- **Samþætting við kerfisbakka (Tray)**: Fullur stuðningur við að fela forritið í kerfisbakkanum, tvísmella til að sýna/fela og hagnýtur hægri-smellismatseðill.
 - **Snjöll ræsistýring**: Stilla stjórnborðið til að ræsast með Windows, lágmarkast í bakka (hljóðlaus ræsing með `/silent`) og slökkva sjálfkrafa á Linux-kerfum við lokun.
 - **Verkefnaáætlun**: Sveigjanleg stjórnun verkefnaáætlunar, styður sjálfvirka framkvæmd skripta og skipana í WSL tilvikum á ákveðnum tíma eða með reglubundnu millibili fyrir sjálfvirkar aðgerðir.
 - **Víðtæk tilvikastýring**: Ræsa, stöðva, loka og afskrá með einum smelli. Rauntímavöktun á stöðu og nákvæmar upplýsingar um disknotkun og staðsetningu skráa.
@@ -103,7 +103,7 @@ Enska, einfölduð kínverska, hefðbundin kínverska, hindí, spænska, franska
 - **Hröð samþætting**: Ræsa beint í Terminal, VS Code eða skráakönnuð með sérsniðnum vinnuefnum og ræsiforritaskriftum.
 - **Uppsetning dreifingar**: Settu upp Linux dreifingar í gegnum Microsoft Store, GitHub, staðbundnar skrár (RootFS/VHDX) eða netspeglar (með sjálfvirkri hraðaprófun til að velja hraðasta spegilinn og innbyggðu RootFS niðurhalshjálpartæki).
 - **Alþjóðlegt öryggi**: Mutex-lásar fyrir örugga samtímaflutninga/afritun og sjálfvirk Appx-hreinsun við eyðingu.
-- **Mjög lítil minnisnotkun**: Mjög fínstillt fyrir skilvirkni. Hljóðlaus ræsing (í bakka) notar aðeins um **~10MB** vinnsluminni. Notkun í gluggaham fer eftir leturgerðum: **~18MB** fyrir stöðluð tungumál og **~38MB** fyrir tungumál með stóra táknasett (kínverska, japanska, kóreska).
+- **Mjög lítil minnisnotkun**: Mjög fínstillt fyrir skilvirkni. Hljóðlaus ræsing (í bakka) notar aðeins um **~12MB** vinnsluminni, en í gluggaham um **~20MB**.
 - **Ítarleg netkerfi**: Óaðfinnanleg stjórnun á áframsendingu gátta (með sjálfvirkri gerð eldveggsreglna) og alþjóðleg uppsetning HTTP-umboðsþjóns fyrir sameinaða tengingu.
 - **Stjórnun USB-tækja**: Full samþætting við `usbipd-win` til að binda, tengja og stjórna staðbundnum USB-tækjum áreynslulaust í öllum WSL-tilvikum þínum beint af mælaborðinu.
 - **Stillingar og annálar**: Stýra í Stillingum sjálfgefinni uppsetningarmöppu, annálamöppu og -stigi, viðmótsmáli, dökku ham, tíðni uppfærsluleitrar, sjálfvirkri ræsingu og hegðun við lokun, auk hliðarspjaltsins.

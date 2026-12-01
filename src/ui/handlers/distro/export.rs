@@ -56,7 +56,7 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                             return;
                         }
                         app.set_export_distro_name(name_str.into());
-                        app.set_export_compress(true);
+                        app.set_export_compress(false);
                         let default_path = app.get_backup_location();
                         app.set_export_target_path(default_path);
                         app.set_export_error("".into());
@@ -132,17 +132,31 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
 
                     tokio::spawn(async move {
                         let _guard = crate::ui::data::BusyGuard::new();
-                        {
-                            let state = as_ptr.lock().await;
-                            state.wsl_dashboard.mark_distro_stopped(&distro_source_inner).await;
-                        }
+                        let vhdx_size_str = {
+                            let executor = {
+                                let state = as_ptr.lock().await;
+                                state.wsl_dashboard.mark_distro_stopped(&distro_source_inner).await;
+                                state.wsl_dashboard.executor().clone()
+                            };
+                            let info_res = crate::wsl::ops::info::get_distro_information(&executor, &distro_source_inner).await;
+                            info_res.data.as_ref().map(|info| {
+                                if !info.vhdx_size.is_empty() {
+                                    info.vhdx_size.clone()
+                                } else if !info.actual_used.is_empty() {
+                                    info.actual_used.clone()
+                                } else {
+                                    "---".to_string()
+                                }
+                            }).unwrap_or_else(|| "---".to_string())
+                        };
                         let stop_signal = Arc::new(std::sync::atomic::AtomicBool::new(false));
                         
                         let ah_status = ah_clone.clone();
                         let msg_inner = distro_source_inner.clone();
+                        let vhdx_inner = vhdx_size_str.clone();
                         let _ = slint::invoke_from_event_loop(move || {
                             if let Some(app) = ah_status.upgrade() {
-                                let initial_msg = i18n::tr("operation.exporting_msg", &[msg_inner, "0 MB".to_string()]);
+                                let initial_msg = i18n::tr("operation.exporting_msg", &[msg_inner, "0 MB".to_string(), vhdx_inner]);
                                 app.set_task_status_text(initial_msg.into());
                                 app.set_task_status_visible(true);
                             }
@@ -165,6 +179,7 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                             export_file_str.clone(),
                             distro_source_inner.clone(),
                             "operation.exporting_msg".into(),
+                            vec![vhdx_size_str.clone()],
                             stop_signal.clone()
                         );
 

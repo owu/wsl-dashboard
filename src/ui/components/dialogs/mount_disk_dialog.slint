@@ -118,6 +118,7 @@ export component MountDiskDialog inherits Rectangle {
                     }
                     CustomButton {
                         text: AppI18n.t("mount_disk.browse", [AppI18n.version]);
+                        outline: true;
                         clicked => { root.browse_vhd(); }
                     }
                 }

@@ -93,7 +93,7 @@ README I18N :  [English](../README.md) | [简体中文](./README_zh_CN.md) | [�
 ## 🚀 Əsas xüsusiyyətlər və istifadə
 
 - **Müasir nativ UI**: **Skia** ilə yüksək performanslı renderləmə, qaranlıq/işıqlı rejim, hamar animasiyalar ilə intuitiv GUI.
-- **Sistem trey inteqrasiyası**: Tam trey dəstəyi (~10MB yaddaş istifadəsi), cüt klik ilə göstər/gizlə dəyişdirmə və tam funksional sağ klik menyusu.
+- **Sistem trey inteqrasiyası**: Tam trey dəstəyi, cüt klik ilə göstər/gizlə dəyişdirmə və tam funksional sağ klik menyusu.
 - **Ağıllı başlanğıc**: Avtomatik başlanğıc, treyə minimizasiya (`/silent` arqumenti ilə səssiz işə salma), çıxışda avtomatik bağlama.
 - **Tapşırıqların planlaşdırılması**: Çevik tapşırıqların planlaşdırılması idarəetməsi, avtomatlaşdırılmış əməliyyatlar üçün WSL instanslarında müəyyən edilmiş vaxtda və ya intervalda skript və əmrlərin avtomatik icrasını dəstəkləyir.
 - **Tam instans nəzarəti**: Bir kliklə başlat, dayandır, sonlandır və qeydiyyatdan sil. Canlı vəziyyət monitorinqi, disk istifadəsi və fayl yerləri haqqında ətraflı məlumat.
@@ -102,7 +102,7 @@ README I18N :  [English](../README.md) | [简体中文](./README_zh_CN.md) | [�
 - **Sürətli inteqrasiya**: Terminal, VS Code və ya fayl araşdırıcısına bir kliklə giriş, fərdi işçi kataloq və skript qarmaqları dəstəyi.
 - **Distribusiya quraşdırması**: Microsoft Store, GitHub, lokal fayllar (RootFS/VHDX) və ya onlayn güzgülər vasitəsilə Linux distribusiyalarını quraşdırın (ən sürətli güzgünü seçmək üçün avtomatik sürət testi və daxili RootFS yükləmə köməkçisi ilə).
 - **Qlobal təhlükəsizlik**: Eyni vaxtda miqrasiya/yedəkləmə əməliyyatlarının təhlükəsizliyi üçün mutex kilidləri, silinərkən Appx paketlərinin avtomatik təmizlənməsi.
-- **Çox aşağı yaddaş istifadəsi**: Yüksək optimizasiya edilmiş resurs səmərəliliyi. Səssiz başlanğıc (sistem trey) təxminən **10MB** yaddaş. Pəncərə rejimində şrift mürəkkəbliyinə görə təxminən **18MB** (İngiliscə, Almanca kimi standart dillər) ilə **38MB** (Çin-Yapon-Koreya kimi böyük simvol dəstləri) arası.
+- **Çox aşağı yaddaş istifadəsi**: Yüksək optimizasiya edilmiş resurs səmərəliliyi. Səssiz başlanğıc (sistem trey) təxminən **12MB** yaddaş, pəncərə rejimində isə təxminən **20MB**.
 - **Geniş şəbəkə idarəetməsi**: Port yönləndirmə (avtomatik firewall qaydaları yaratma) və qlobal HTTP proksi konfiqurasiyasını problemsiz idarə edin, birləşdirilmiş bağlantı təcrübəsi əldə edin.
 - **USB cihaz idarəetməsi**: `usbipd-win` ilə dərin inteqrasiya, panel UI-də birbaşa bütün WSL instanslarında lokal USB cihazlarını asanlıqla birləşdirmə, əlavə etmə və idarə etmə.
 - **Konfiqurasiya və jurnallar**: Parametrlərdə standart quraşdırma qovluğunu, jurnal qovluğu və səviyyəsini, interfeys dilini, qaranlıq rejimi, yeniləmə yoxlama tezliyini, avtomatik başlatmanı və bağlanma davranışını, həmçinin yan paneli idarə edin.

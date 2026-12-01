@@ -27,6 +27,8 @@ pub struct PortProxyRule {
     pub target_port: u16,
     #[serde(rename = "enable-firewall", alias = "enable_firewall", default)]
     pub enable_firewall: bool,
+    #[serde(rename = "notes", default)]
+    pub notes: String,
 }
 
 

@@ -94,7 +94,7 @@ Turanci, Sinanci sauƙi, Sinanci na gargajiya, Hindi, Mutanen Espanya, Faransanc
 ## 🚀 Babban Fasaloli da Amfani
 
 - **UI na zamani na asali**: GUI mai sauƙi, tare da yanayin duhu/haske, animations masu santsi, da high-performance rendering da **Skia** ke gudanarwa.
-- **Haɗin System Tray**: Cikakken tallafin tray (~10MB amfani da ƙwaƙwalwa), tare da canja nuni/ɓoye ta hanyar buga sau biyu da menu na dama cikakke.
+- **Haɗin System Tray**: Cikakken tallafin tray, tare da canja nuni/ɓoye ta hanyar buga sau biyu da menu na dama cikakke.
 - **Farko mai Hankali**: Tallafin farawa ta atomatik, ƙarami zuwa tray (ta amfani da `/silent` don farawa a shirye), da rufe distro ta atomatik lokacin fita.
 - **Tsara Ayyuka**: Gudanar da tsara ayyuka mai sassauƙa, yana tallafawa aiwatar da rubutun da umarni ta atomatik a cikin mawuyayin WSL a lokaci ko tazara da aka ƙayyade don ayyukan atomatik.
 - **Sarrafawa Cikakke**: Farko, dakatarwa, tsattsauran ra'ayi, da cire rajista ta dan-fafe. Binciken halin aiki a lokaci gane, duba amfani da faifai da wuraren fayil.
@@ -103,7 +103,7 @@ Turanci, Sinanci sauƙi, Sinanci na gargajiya, Hindi, Mutanen Espanya, Faransanc
 - **Haɗi Cikin Sauri**: Dan-fafe zuwa terminal, VS Code, ko mai binciken fayil, tare da tallafin buɗaɗɗen shigarwa da hanyar tafiya.
 - **Shigarwar Distro**: Shigar da rarraba Linux ta Microsoft Store, GitHub, fayilolin gida (RootFS/VHDX), ko Maduban Yanar Gizo (tare da gwajin gudu na atomatik don zaɓar mafi saurin madubi da mai taimakon sauke RootFS na ciki).
 - **Tsaro na Duniya**: Amfani da mutex don tabbatar da amincin ayyuka na motsi/ajiya a lokaci gane, da share fakitin Appx ta atomatik lokacin cirewa.
-- **Ƙaramin Amfani da Ƙwaƙwalwa**: Ingantacciyar ingantacciyar albarkatun. Farawa a shirye (system tray) kawai **10MB** na ƙwaƙwalwa. A yanayin taga, amfani ya dogara da rikitarwar font: kusan **18MB** (haruffa na yau da kullum kamar Turanci, Jamusanci da sauransu) zuwa **38MB** (babban tsarin haruffa kamar CJK).
+- **Ƙaramin Amfani da Ƙwaƙwalwa**: Ingantacciyar ingantacciyar albarkatun. Farawa a shirye (system tray) kawai **12MB** na ƙwaƙwalwa, a yanayin taga kusan **20MB**.
 - **Sarrafa Cibiyar Sadarwa**: Sarrafa canja wurin faɗakarwa (ƙirƙirar ka'idoji na firewall ta atomatik) da saitunan proxy HTTP na duniya ba tare da matsala ba.
 - **Sarrafa Na'urar USB**: Haɗin gwiwa mai zurfi tare da `usbipd-win`, ba da damar ayyuka na bind, attach, da sarrafa na'urori USB na gida a cikin UI na dashboard don dukkan mawuyayin WSL.
 - **Kanfigare da rajista**: Daga Saituna sarrafa babban fayil ɗin shigarwa, fayil ɗin rajista da matakinsa, harshen UI, yanayin duhu, mitar duba sabuntawa, farawa ta atomatik da halin rufewa, da kuma gefen gefe.

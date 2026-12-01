@@ -7,6 +7,13 @@ use serde::Deserialize;
 pub struct ReleaseData {
     pub version: String,
     pub release_date: String,
+    /// Installer download URL template containing {version} / {arch};
+    /// empty when the legacy endpoint does not provide it.
+    #[serde(default)]
+    pub installer: String,
+    /// Download page URL; empty when the legacy endpoint does not provide it.
+    #[serde(default)]
+    pub download_url: String,
 }
 
 // 1. wslui_helper_about data structure

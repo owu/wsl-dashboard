@@ -50,7 +50,7 @@ impl DebugConfig {
             return Self::default();
         }
 
-        match std::fs::read_to_string(&path) {
+        match crate::config::text::read_text(&path) {
             Ok(content) => match toml::from_str::<DebugConfig>(&content) {
                 Ok(cfg) => {
                     info!(

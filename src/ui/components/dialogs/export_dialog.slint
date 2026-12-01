@@ -8,7 +8,7 @@ export component ExportDialog inherits Rectangle {
     in property <string> distro_name;
     in-out property <string> export_path;
     in property <string> error_msg;
-    in-out property <bool> compress: true;
+    in-out property <bool> compress: false;
     callback confirm(string);
     callback cancel();
     callback browse();
@@ -95,6 +95,7 @@ export component ExportDialog inherits Rectangle {
                         }
                         CustomButton {
                             text: AppI18n.t("settings.select_folder", [AppI18n.version]);
+                            outline: true;
                             height: 32px;
                             enabled: root.enabled;
                             clicked => { root.browse(); }

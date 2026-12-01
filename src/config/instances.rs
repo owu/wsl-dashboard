@@ -8,7 +8,7 @@ use std::fs;
 
 pub fn load_instances(path: &Path) -> InstancesContainer {
     if path.exists() {
-        if let Ok(content) = fs::read_to_string(path) {
+        if let Ok(content) = crate::config::text::read_text(path) {
             if let Ok(mut container) = toml::from_str::<InstancesContainer>(&content) {
                 let old_version = container.common.setting_version;
                 migration::migrate_instances_config(&mut container);

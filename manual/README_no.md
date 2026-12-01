@@ -94,7 +94,7 @@ Engelsk, Kinesisk (Forenklet), Kinesisk (Tradisjonell), Hindi, Spansk, Fransk, A
 ## 🚀 Hovedfunksjoner og bruk
 
 - **Moderne nativt brukergrensesnitt**: Intuitivt GUI med støtte for mørk/lys modus, glatte animasjoner og høy ytelse drevet av **Skia**.
-- **Systemstatusfelt-integrasjon**: Full støtte for minimering til systemfeltet (~10 MB RAM-bruk), dobbeltklikk for å åpne vinduet, og en funksjonell høyreklikksmeny.
+- **Systemstatusfelt-integrasjon**: Full støtte for minimering til systemfeltet, dobbeltklikk for å åpne vinduet, og en funksjonell høyreklikksmeny.
 - **Intelligent oppstart**: Konfigurer kontrollpanelet til å starte med Windows, minimere til systemfeltet (stille modus med `/silent`), og automatisk avslutning av distribusjoner ved utgang.
 - **Oppgaveplanlegging**: Fleksibel oppgaveplanlegging som støtter automatisk utførelse av skript og kommandoer i WSL-instanser på angitte tidspunkter eller intervaller for automatiserte operasjoner.
 - **Omfattende instanskontroll**: Start, stopp, terminer og avregistrer med ett klikk. Statusovervåking i sanntid og detaljert innsikt i diskbruk og filplasseringer.
@@ -103,7 +103,7 @@ Engelsk, Kinesisk (Forenklet), Kinesisk (Tradisjonell), Hindi, Spansk, Fransk, A
 - **Hurtigintegrasjon**: Umiddelbar start i Terminal, VS Code eller Filutforsker med tilpassbare arbeidsmapper og oppstartsskript-huker.
 - **Distribusjonsinstallasjon**: Installer Linux-distribusjoner via Microsoft Store, GitHub, lokale filer (RootFS/VHDX) eller nettbaserte speil (med automatisk hastighetstest for å velge det raskeste speilet og innebygd RootFS-nedlastingshjelper).
 - **Global sikkerhet**: Mutex-låser for sikre samtidige migrerings-/sikkerhetskopieringsoperasjoner og automatisk Appx-opprydding ved fjerning.
-- **Svært lavt minnebruk**: Høyt optimalisert for effektivitet. Stille oppstart (systemstatusfelt) bruker bare **~10 MB** RAM. Bruk i vindusmodus varierer etter fontkompleksitet: **~18 MB** for standardspråk og **~38 MB** for språk med store tegnsett (kinesisk, japansk, koreansk).
+- **Svært lavt minnebruk**: Høyt optimalisert for effektivitet. Stille oppstart (systemstatusfelt) bruker bare **~12 MB** RAM, i vindusmodus **~20 MB**.
 - **Avansert nettverk**: Sømløs styring av portvideresending (ved automatisk opprettelse av brannmurregler) og global HTTP-proxykonfigurasjon for enhetlig tilkobling.
 - **Administrasjon av USB-enheter**: Full integrasjon med `usbipd-win` for enkel binding, tilkobling og administrasjon av lokale USB-enheter på tvers av dine WSL-instanser direkte fra dashbordets brukergrensesnitt.
 - **Konfigurasjon og logger**: Administrer i Innstillinger standard installasjonsmappe, loggmappe og loggnivå, UI-språk, mørk modus, oppdateringsfrekvens, autostart og lukkeatferd, samt sidepanelet.

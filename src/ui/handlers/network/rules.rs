@@ -19,12 +19,13 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
             app.set_network_add_enable_fw(false);
             app.set_network_add_distro_idx(0);
             app.set_network_add_ip_idx(0);
+            app.set_network_add_notes("".into());
         }
     });
 
     let ah_add = app_handle.clone();
     let as_add = app_state.clone();
-    app.on_add_network_rule(move |distro, ip, lport, tport, fw| {
+    app.on_add_network_rule(move |distro, ip, lport, tport, fw, notes| {
         let ah = ah_add.clone();
         let as_ptr = as_add.clone();
         
@@ -46,6 +47,16 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
         if !lport_valid || !tport_valid {
             if let Some(app) = ah.upgrade() {
                 let err_msg = crate::i18n::t("network.proxy_error_port");
+                app.set_network_add_error(err_msg.into());
+            }
+            return;
+        }
+
+        // Notes restriction: same as distro-notes (max 24 chars)
+        let notes_str = notes.to_string();
+        if notes_str.chars().count() > 24 {
+            if let Some(app) = ah.upgrade() {
+                let err_msg = crate::i18n::t("network.rule_notes_error");
                 app.set_network_add_error(err_msg.into());
             }
             return;
@@ -80,6 +91,7 @@ pub fn setup(app: &AppWindow, app_handle: slint::Weak<AppWindow>, app_state: Arc
                 listen_port: listen_port_num,
                 target_port: tport.parse().unwrap_or(0),
                 enable_firewall: fw,
+                notes: notes_str,
             };
             if rule.listen_port > 0 && rule.target_port > 0 {
                 let log_distro = rule.distro_name.clone();

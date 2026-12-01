@@ -94,7 +94,7 @@ Ingles, Pinasimpleng Tsino, Tradisyonal na Tsino, Hindi, Espanyol, Pranses, Arab
 ## 🚀 Mga Pangunahing Tampok at Paggamit
 
 - **Modernong Native na UI**: Intuitive na GUI na may suporta sa dark/light mode, makinis na animation at high-performance rendering na pinapagana ng **Skia**.
-- **System Tray Integration**: Buong tray support (~10MB memory usage), double-click para ipakita/itago at full-featured na right-click menu.
+- **System Tray Integration**: Buong tray support, double-click para ipakita/itago at full-featured na right-click menu.
 - **Smart Startup**: Support sa startup sa boot, minimize sa tray (silent start gamit ang `/silent` parameter) at automatic na pagsasara ng distro kapag umalis.
 - **Pag-iskedyul ng Gawain**: Flexible na pamamahala ng pag-iskedyul ng gawain, sumusuporta sa awtomatikong pag-execute ng mga script at command sa mga WSL instance sa itinakdang oras o agwat para sa automated na operasyon.
 - **Komprehensibong Instance Control**: Simulan, itigil, pilitin ang pagtigil at i-deregister sa isang click. Real-time na status monitoring, detalyadong disk usage at file location.
@@ -103,7 +103,7 @@ Ingles, Pinasimpleng Tsino, Tradisyonal na Tsino, Hindi, Espanyol, Pranses, Arab
 - **Quick Integration**: Buksan ang terminal, VS Code o file manager sa isang click, may suporta sa custom working directory at launch script hooks.
 - **Distro Installation**: Mag-install ng mga Linux distribution sa pamamagitan ng Microsoft Store, GitHub, lokal na mga file (RootFS/VHDX), o mga Online Mirror (na may auto speed-test para piliin ang pinakamabilis na mirror at built-in na RootFS download helper).
 - **Global Security**: Mutex para sa kaligtasan ng simultaneous migration/backup operations at automatic Appx package cleanup kapag nag-aalis.
-- **Napakababang Memory Usage**: Highly optimized na resource efficiency. Silent start (system tray) ay gumagamit lamang ng humigit-kumulang **10MB** memory. Sa window mode, gumagamit ng humigit-kumulang **18MB** (standard na wika tulad ng Ingles, Aleman, atbp.) hanggang **38MB** (malaking character set tulad ng CJK) depende sa complexity ng font.
+- **Napakababang Memory Usage**: Highly optimized na resource efficiency. Silent start (system tray) ay gumagamit lamang ng humigit-kumulang **12MB** memory, habang sa window mode ay humigit-kumulang **20MB**.
 - **Advanced Network Management**: Seamless na pamamahala ng port forwarding (automatic na paggawa ng firewall rules) at global HTTP proxy configuration para sa unified na karanasan sa koneksyon.
 - **USB Device Management**: Malalim na integration sa `usbipd-win`, na nagbibigay-daan sa madaling pag-bind, pag-attach at pamamahala ng mga lokal na USB device para sa lahat ng WSL instance nang direkta mula sa dashboard UI.
 - **Configuration at mga log**: Sa Settings, pamahalaan ang default na install folder, log folder at level, wika ng UI, dark mode, dalas ng update check, autostart at kilos sa pagsasara, pati na ang sidebar.

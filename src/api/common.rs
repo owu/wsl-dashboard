@@ -8,10 +8,13 @@ use tracing::{debug, error, warn, trace};
 use chrono;
 
 use crate::api::models::*;
+use crate::utils::version::UpdateChannel;
 
 // --- Cache storage ---
 
-static LATEST_VERSION_CACHE: LazyLock<std::sync::Mutex<Option<CacheEntry<ReleaseData>>>> = LazyLock::new(|| std::sync::Mutex::new(None));
+// Update check caches are isolated per channel; the two channels must never share one cache entry.
+static LATEST_VERSION_STABLE_CACHE: LazyLock<std::sync::Mutex<Option<CacheEntry<ReleaseData>>>> = LazyLock::new(|| std::sync::Mutex::new(None));
+static LATEST_VERSION_BETA_CACHE:   LazyLock<std::sync::Mutex<Option<CacheEntry<ReleaseData>>>> = LazyLock::new(|| std::sync::Mutex::new(None));
 static HELPER_ABOUT_CACHE:   LazyLock<std::sync::Mutex<Option<CacheEntry<HelperAboutData>>>> = LazyLock::new(|| std::sync::Mutex::new(None));
 static HELPER_DISTRO_CACHE:  LazyLock<std::sync::Mutex<Option<CacheEntry<HelperDistroData>>>> = LazyLock::new(|| std::sync::Mutex::new(None));
 static HELPER_INSTALL_CACHE: LazyLock<std::sync::Mutex<Option<CacheEntry<HelperInstallData>>>> = LazyLock::new(|| std::sync::Mutex::new(None));
@@ -26,35 +29,66 @@ static HELPER_BOOTSTRAP_CACHE: LazyLock<std::sync::Mutex<Option<CacheEntry<Helpe
 static HELPER_SCHEDULER_CACHE: LazyLock<std::sync::Mutex<Option<CacheEntry<HelperSchedulerData>>>> = LazyLock::new(|| std::sync::Mutex::new(None));
 static HELPER_MOUNT_CACHE:  LazyLock<std::sync::Mutex<Option<CacheEntry<HelperMountDiskData>>>> = LazyLock::new(|| std::sync::Mutex::new(None));
 
-// Get wslui latest version
-pub fn wslui_latest_version() -> Result<ReleaseData, String> {
+// Get the cache slot for the given channel.
+fn latest_version_cache(channel: UpdateChannel) -> &'static std::sync::Mutex<Option<CacheEntry<ReleaseData>>> {
+    match channel {
+        UpdateChannel::Stable => &*LATEST_VERSION_STABLE_CACHE,
+        UpdateChannel::Beta => &*LATEST_VERSION_BETA_CACHE,
+    }
+}
+
+// Clear the update check cache of all channels (called by the settings save flow when the channel changes).
+pub fn clear_latest_version_cache() {
+    if let Ok(mut cache) = LATEST_VERSION_STABLE_CACHE.lock() {
+        *cache = None;
+    }
+    if let Ok(mut cache) = LATEST_VERSION_BETA_CACHE.lock() {
+        *cache = None;
+    }
+    debug!("Cleared latest version cache for all channels");
+}
+
+// Get wslui latest version for the given effective channel.
+//
+// The endpoint is chosen by the effective channel (not by the build version):
+// - Stable -> /common/v1/releases/latest
+// - Beta   -> /common/v1/releases/beta
+// Each channel keeps its own cache entry; a failure never falls back to the
+// other channel's endpoint.
+pub fn wslui_latest_version(channel: UpdateChannel) -> Result<ReleaseData, String> {
+    let cache = latest_version_cache(channel);
+
     // 1. Check cache
-    if let Some(data) = try_get_cache(&LATEST_VERSION_CACHE) {
-        debug!("Returning cached latest version data: {:?}", data);
+    if let Some(data) = try_get_cache(cache) {
+        debug!("Returning cached latest version data ({}): {:?}", channel.as_str(), data);
         return Ok(data);
     }
 
     // 2. Fetch from API
+    let path = match channel {
+        UpdateChannel::Stable => "/common/v1/releases/latest",
+        UpdateChannel::Beta => "/common/v1/releases/beta",
+    };
     let client = WslUiClient::new();
-    let result = match client.request_api1_with_timeout::<ReleaseData>("GET", "/common/v1/releases/version", None, Some(10000)) {
+    let result = match client.request_api1_with_timeout::<ReleaseData>("GET", path, None, Some(10000)) {
         Ok((resp, _)) => {
-            debug!("Obtained latest release from wslui: {:?}", resp.data);
+            debug!("Obtained latest release from wslui ({}): {:?}", channel.as_str(), resp.data);
             Ok(resp.data)
         }
         Err(e) => {
-            error!("Failed to get latest release from wslui: {}", e);
+            error!("Failed to get latest release from wslui ({}): {}", channel.as_str(), e);
             Err(e)
         }
     };
 
     match result {
         Ok(ref data) => {
-            set_cache(&LATEST_VERSION_CACHE, data.clone(), CACHE_TTL_LONG);
+            set_cache(cache, data.clone(), CACHE_TTL_LONG);
             result
         }
         Err(ref _e) => {
-            if let Some(stale) = try_get_stale_cache(&LATEST_VERSION_CACHE) {
-                warn!("Request failed, falling back to stale cached latest version");
+            if let Some(stale) = try_get_stale_cache(cache) {
+                warn!("Request failed, falling back to stale cached latest version ({})", channel.as_str());
                 return Ok(stale);
             }
             result
