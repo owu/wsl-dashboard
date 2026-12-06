@@ -10,17 +10,17 @@ Et moderne, højtydende, letvægts og hukommelsesbesparende kontrolpanel til adm
 Bemærk:
 
 - WSL Dashboard distribueres ikke via Microsoft Store.
-- Enhver applikation, der er anført der under navnet "WSL Dashboard", er uautoriseret og kan være forfalsket.
+- Enhver applikation, der er anført i butikken under navnet "WSL Dashboard", er uautoriseret og kan være forfalsket.
 - Venligst download det ikke for at undgå potentielle svindelnumre.
 ```
 
 ---
 
 <p align="left">
-  <a href="https://www.rust-lang.org" target="_blank"><img src="https://img.shields.io/badge/rust-v1.92+-orange.svg" alt="Rust" /></a>
+  <a href="https://www.rust-lang.org" target="_blank"><img src="https://img.shields.io/badge/rust-v1.95+-blue.svg" alt="Rust" /></a>
   <a href="https://slint.dev" target="_blank"><img src="https://img.shields.io/badge/UI-Slint-blue.svg" alt="Slint" /></a>
-  <a href="https://tokio.rs" target="_blank"><img src="https://img.shields.io/badge/Async-Tokio-000000.svg" alt="Tokio" /></a>
-  <a href="https://github.com/microsoft/windows-rs" target="_blank"><img src="https://img.shields.io/badge/OS-Windows-0078D6.svg" alt="Windows" /></a>
+  <a href="https://tokio.rs" target="_blank"><img src="https://img.shields.io/badge/Async-Tokio-blue.svg" alt="Tokio" /></a>
+  <a href="https://github.com/microsoft/windows-rs" target="_blank"><img src="https://img.shields.io/badge/OS-Windows-blue.svg" alt="Windows" /></a>
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License" /></a>
   <a href="https://hellogithub.com/repository/owu/wsl-dashboard" target="_blank"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=cb1edc45846e475da1dae615a4b4f71c&claim_uid=mWIRuYqZo1FUrjE&theme=small" alt="Featured｜HelloGitHub" /></a>
 </p>
